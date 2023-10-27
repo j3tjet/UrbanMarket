@@ -40,17 +40,20 @@ cd <nombre de la carpeta> (para entrar al directorio seleccionado)
 cd .. (para salir del directorio actual e ir atrás)
 ```
 ### Ejecucion del Backend
-Primero, debemos configurar adecuadamente el archivo .env, para ello, debemos copiar el archivo .env.example y renombrarlo a .env. Normalmente ya deberia poseer todo para correr, lo unico que falta seria la APP_KEY, para ello, ejecutamos el siguiente comando:
+
+
+Primero, dentro de la carpeta backend, ejecutamos el siguiente comando:
+```
+composer install
+```
+
+Luego, debemos configurar adecuadamente el archivo .env, para ello, debemos copiar el archivo .env.example y renombrarlo a .env. Normalmente ya deberia poseer todo para correr, lo unico que falta seria la APP_KEY, para ello, ejecutamos el siguiente comando:
 ```
 php artisan key:generate
 ```
 Luego, debemos crear la base de datos, para ello, abrimos el Wamp y nos dirigimos a la opcion de phpMyAdmin, una vez dentro, creamos una base de datos con el nombre que queramos, pero debemos asegurarnos que el nombre de la base de datos sea el mismo que el que pusimos en el archivo .env en la variable DB_DATABASE.
 
 
-Dentro de la carpeta backend, ejecutamos el siguiente comando:
-```
-composer install
-```
 Esto instalará todas las dependencias necesarias para el proyecto.
 Luego ejecutamos el siguiente comando:
 ```
