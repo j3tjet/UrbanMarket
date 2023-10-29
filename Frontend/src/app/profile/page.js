@@ -1,18 +1,26 @@
 import React from 'react';
-import { Typography, Button } from '@mui/material';
+import { Typography, Button, Box } from '@mui/material';
 import NavigationBar from '../components/NavigationBar';
+import TextAvatar from '../components/TextAvatar';
 
 function Profile() {
     return (
-        <div>
+        <Box sx={{display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column'}}>
             <NavigationBar />
-            <Typography variant="h1">
-                Material UI Test Page
+            <TextAvatar />
+            <Typography variant="h6">
+                Nombre:
             </Typography>
-            <Button variant="contained" color="primary" >
-                Click Me!
-            </Button>
-        </div>
+            <Typography variant="h6">
+                Correo electrónico:
+            </Typography>
+            <Typography variant="h6">
+                Número de teléfono:
+            </Typography>
+            <Typography variant="h6">
+                Dirección:
+            </Typography>
+        </Box>
     );
 }
 export default Profile;

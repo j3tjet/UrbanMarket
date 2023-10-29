@@ -133,7 +133,7 @@ const AboutMenu = React.forwardRef(({ focusNext, focusPrevious, ...props }, ref)
             ...(open && theme.variants.plainHover.neutral),
           })}
         >
-          <Person sx={{width: 120}}/>
+          <Person sx={{width: 120, color:'white'}}/>
         </ListItemButton>
         <Popper id={id} open={open} anchorEl={anchorEl} disablePortal keepMounted>
           <List
@@ -282,21 +282,30 @@ export default function ExampleNavigationMenu() {
   const { targets, getTargetProps, setActiveIndex, focusNext, focusPrevious } =
     useRovingIndex();
   return (
-    <Box sx={{ minHeight: 190 }}>
+    <Box sx={{ display: 'flex', alignItems: 'center', height: '100%', backgroundColor:"#16193B"}}>
       <List
         role="menubar"
         orientation="horizontal"
         sx={{
           '--List-radius': '8px',
-          '--List-padding': '4px',
           '--List-gap': '8px',
           '--ListItem-gap': '0px',
+          display: 'flex',
+          alignItems: 'center',
+          height: '100%',
+          padding: '0 8px',
         }}
       >
         <ListItem role="none">
           <ListItemButton
             role="menuitem"
             {...getTargetProps(0)}
+            sx={{
+              minWidth: 'auto',
+              padding: '8px',
+              backgroundColor: 'transparent',
+              color: 'white',
+            }}
             component="a"
             href="#navigation-menu"
           >

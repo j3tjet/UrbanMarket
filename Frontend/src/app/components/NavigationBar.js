@@ -4,7 +4,7 @@ import NavigationMenu from './NavigationMenu';
 
 const Navbar = () => {
     return (
-      <AppBar position="static" sx={{backgroundColor:"#16193B" }}>
+      <AppBar position="static" sx={{backgroundColor:"#16193B", height:70}}>
         <Toolbar>
           <Typography variant="h6" component="div" sx={{ flexGrow: 1}}>
             UrbanMarket
