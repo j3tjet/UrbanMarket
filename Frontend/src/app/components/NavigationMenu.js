@@ -67,12 +67,6 @@ const useRovingIndex = (options) => {
       setActiveIndex(index);
     },
   });
-  
-  const router = useRouter();
-
-  const handleProfileClick = () => {
-    router.push('/profile');
-  }
 
   return {
     activeIndex,
@@ -159,7 +153,7 @@ const AboutMenu = React.forwardRef(({ focusNext, focusPrevious, ...props }, ref)
             }}
           >
             <ListItem role="none">
-              <ListItemButton role="menuitem" {...getTargetProps(0)} onClick={handleProfileClick}>
+              <ListItemButton role="menuitem" {...getTargetProps(0)} >
                 Ver Perfil
               </ListItemButton>
             </ListItem>

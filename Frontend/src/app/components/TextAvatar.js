@@ -7,7 +7,7 @@ export default function InitialAvatars() {
   return <Box sx={{padding:8}}>
     <Avatar sx={{width:160, height:160}}>
       <Typography variant="h2">
-        RE
+        JH
       </Typography>
     </Avatar>
    </Box>
