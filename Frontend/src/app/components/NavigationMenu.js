@@ -14,8 +14,6 @@ import ListItemDecorator from '@mui/joy/ListItemDecorator';
 import HomeRounded from '@mui/icons-material/HomeRounded';
 import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown';
 import Person from '@mui/icons-material/Person';
-import Apps from '@mui/icons-material/Apps';
-import FactCheck from '@mui/icons-material/FactCheck';
 import BookmarkAdd from '@mui/icons-material/BookmarkAdd';
 
 const useRovingIndex = (options) => {
@@ -134,7 +132,7 @@ const AboutMenu = React.forwardRef(({ focusNext, focusPrevious, ...props }, ref)
             ...(open && theme.variants.plainHover.neutral),
           })}
         >
-          About <KeyboardArrowDown />
+          <Person sx={{width: 120}}/>
         </ListItemButton>
         <Popper id={id} open={open} anchorEl={anchorEl} disablePortal keepMounted>
           <List
@@ -153,26 +151,12 @@ const AboutMenu = React.forwardRef(({ focusNext, focusPrevious, ...props }, ref)
           >
             <ListItem role="none">
               <ListItemButton role="menuitem" {...getTargetProps(0)}>
-                <ListItemDecorator>
-                  <Apps />
-                </ListItemDecorator>
-                Overview
+                Ver Perfil
               </ListItemButton>
             </ListItem>
             <ListItem role="none">
               <ListItemButton role="menuitem" {...getTargetProps(1)}>
-                <ListItemDecorator>
-                  <Person />
-                </ListItemDecorator>
-                Administration
-              </ListItemButton>
-            </ListItem>
-            <ListItem role="none">
-              <ListItemButton role="menuitem" {...getTargetProps(2)}>
-                <ListItemDecorator>
-                  <FactCheck />
-                </ListItemDecorator>
-                Facts
+                Cerrar Sesión
               </ListItemButton>
             </ListItem>
           </List>
