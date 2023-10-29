@@ -1,5 +1,6 @@
 "use client"
 import * as React from 'react';
+import { useRouter } from 'next/router';
 import { Popper } from '@mui/base/Popper';
 import { ClickAwayListener } from '@mui/base/ClickAwayListener';
 import Box from '@mui/joy/Box';
@@ -66,6 +67,13 @@ const useRovingIndex = (options) => {
       setActiveIndex(index);
     },
   });
+  
+  const router = useRouter();
+
+  const handleProfileClick = () => {
+    router.push('/profile');
+  }
+
   return {
     activeIndex,
     setActiveIndex,
@@ -151,7 +159,7 @@ const AboutMenu = React.forwardRef(({ focusNext, focusPrevious, ...props }, ref)
             }}
           >
             <ListItem role="none">
-              <ListItemButton role="menuitem" {...getTargetProps(0)}>
+              <ListItemButton role="menuitem" {...getTargetProps(0)} onClick={handleProfileClick}>
                 Ver Perfil
               </ListItemButton>
             </ListItem>

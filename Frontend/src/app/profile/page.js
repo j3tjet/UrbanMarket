@@ -1,24 +1,37 @@
+"use client"
 import React from 'react';
 import { Typography, Button, Box } from '@mui/material';
 import NavigationBar from '../components/NavigationBar';
 import TextAvatar from '../components/TextAvatar';
+import { useQuery } from 'react-query';
 
-function Profile() {
+function Profile({ name, email, phone, address }) {
+    const { isLoading, error, data } = useQuery('profile', () =>
+        fetch(`/api/profile?name=${name}&email=${email}&phone=${phone}&address=${address}`).then((res) => res.json())
+    );
+
+    if (isLoading) {
+        return <div>Loading...</div>;
+    }
+
+    if (error) {
+        return <div>Error: {error.message}</div>;
+    }
     return (
-        <Box sx={{display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column'}}>
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
             <NavigationBar />
             <TextAvatar />
-            <Typography variant="h6">
-                Nombre:
+            <Typography >
+                Nombre: {data.name}
             </Typography>
-            <Typography variant="h6">
-                Correo electrónico:
+            <Typography>
+                Correo electrónico: {data.email}
             </Typography>
-            <Typography variant="h6">
-                Número de teléfono:
+            <Typography>
+                Número de teléfono: {data.phone}
             </Typography>
-            <Typography variant="h6">
-                Dirección:
+            <Typography>
+                Dirección: {data.address}
             </Typography>
         </Box>
     );
