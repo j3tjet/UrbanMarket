@@ -14,6 +14,7 @@ import ListItemDecorator from '@mui/joy/ListItemDecorator';
 import HomeRounded from '@mui/icons-material/HomeRounded';
 import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown';
 import Person from '@mui/icons-material/Person';
+import ShoppingCart from '@mui/icons-material/ShoppingCart';
 import BookmarkAdd from '@mui/icons-material/BookmarkAdd';
 
 const useRovingIndex = (options) => {
@@ -224,7 +225,7 @@ const AdmissionsMenu = React.forwardRef(
               ...(open && theme.variants.plainHover.neutral),
             })}
           >
-            Admissions <KeyboardArrowDown />
+            <ShoppingCart /><KeyboardArrowDown />
           </ListItemButton>
           <Popper id={id} open={open} anchorEl={anchorEl} disablePortal keepMounted>
             <List
@@ -274,6 +275,8 @@ const AdmissionsMenu = React.forwardRef(
     );
   },
 );
+
+
 
 export default function ExampleNavigationMenu() {
   const { targets, getTargetProps, setActiveIndex, focusNext, focusPrevious } =
