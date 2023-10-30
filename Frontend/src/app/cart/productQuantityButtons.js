@@ -15,13 +15,49 @@ const ProductQuantityButtons = ({ product, onQuantityChange }) => {
           onQuantityChange(product.id, newQuantity);
       };
   
-    return (
-      <div>
-        <button onClick={handleIncreaseQuantity}>+</button>
-        <input type="number" value={quantity} />
-        <button onClick={handleDecreaseQuantity}>-</button>
-      </div>
+return (
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+    <button
+      onClick={handleIncreaseQuantity}
+      style={{
+        backgroundColor: '#007bff',
+        color: 'white',
+        border: 'none',
+        borderRadius: '4px',
+        padding: '4px 8px',
+        cursor: 'pointer',
+      }}
+    >
+      +
+    </button>
+    <input
+      type="number"
+      value={quantity}
+      readOnly
+      style={{
+        width: '30px',
+        textAlign: 'center',
+        border: 'none',
+        borderBottom: '1px solid #ccc',
+        fontWeight: 'bold',
+      }}
+    />
+    <button
+      onClick={handleDecreaseQuantity}
+      disabled={quantity <= 0}
+      style={{
+        backgroundColor: quantity <= 0 ? '#ccc' : '#dc3545',
+        color: 'white',
+        border: 'none',
+        borderRadius: '4px',
+        padding: '4px 8px',
+        cursor: quantity <= 0 ? 'not-allowed' : 'pointer',
+      }}
+    >
+      -
+    </button>
+  </div>
     );
-  };
+};
   
   export default ProductQuantityButtons;
