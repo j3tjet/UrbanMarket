@@ -227,3 +227,11 @@
     transform: rotate(0deg);
   }
 }
+
+@font-face {
+  font-family: 'Skeina';
+  src: url('/fonts/Skeina.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
