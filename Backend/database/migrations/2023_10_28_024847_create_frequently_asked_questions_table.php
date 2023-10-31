@@ -16,7 +16,7 @@ class CreateFrequentlyAskedQuestionsTable extends Migration
         Schema::create('frequently_asked_questions', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('answer');
+            $table->text('answer');
             $table->dateTime('date');
             $table->foreignId('user_id')->references('id')->on('users')->onDelete('restrict')->onUpdate('cascade');
             $table->timestamps();
