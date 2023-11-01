@@ -3,34 +3,31 @@ import React, { useEffect, useState } from 'react';
 import { Typography, Button, Box } from '@mui/material';
 import NavigationBar from '../components/NavigationBar';
 import TextAvatar from '../components/TextAvatar';
-import axios from 'axios';
+import axiosInterceptorInstance from '../axios/interceptor';
 
 function Profile() {
-    const [data, setData] = useState({});
-
-    useEffect(() => {
-        const fetchData = async () => {
-            const result = await axios.get('/api/user');
-            setData(result.data);
-        };
-        fetchData();
-    }, []);
-
+    axiosInterceptorInstance.get('/users')
+    .then(response => {
+        console.log(response.data);
+    })
+    .catch(error => {
+        console.error(error);
+    })
     return (
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
+        <Box sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor:'white' }}>
             <NavigationBar />
             <TextAvatar />
-            <Typography >
+            <Typography sx={{color: 'black'}}>
                 Nombre: 
             </Typography>
-            <Typography>
-                {data.name}
+            <Typography sx={{color: 'black'}}>
+                {/*{data.name}*/}
             </Typography>
-            <Typography>
+            <Typography sx={{color: 'black'}}>
                 Correo electrónico:
             </Typography>
-            <Typography>
-                {data.email}
+            <Typography sx={{color: 'black'}}>
+                {/*{data.email}*/}
             </Typography>
         </Box>
     );
