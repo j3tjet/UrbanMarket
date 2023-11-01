@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HelloController;
+use App\Http\Controllers\ReportingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -20,3 +21,9 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
+
+Route::prefix('/reporting')->group(function () {
+    Route::get('/sale/{startDate}/{endDate}', [ReportingController::class, 'getSalesReport']);
+    Route::get('/inventary/{startDate}/{endDate}', [ReportingController::class, 'getInventoryReport']);
+    Route::get('/user/{startDate}/{endDate}', [ReportingController::class, 'getUserReport']);
+});
