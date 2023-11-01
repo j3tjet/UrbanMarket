@@ -72,9 +72,9 @@ Dentro de la carpeta frontend, ejecutamos el siguiente comando:
 yarn install
 ```
 Esto instalará todas las dependencias necesarias para el proyecto.
-Tambien es necesario crear un archivo llamado .env.local, que contendrá lo siguiente:
+Tambien es necesario crear un archivo llamado .env.development, que contendrá lo siguiente:
 ```
-LARAVEL_API_URL=http://localhost:8000/api
+NEXT_PUBLIC_LARAVEL_API_URL=http://localhost:8000/api
 ```
 Luego ejecutamos el siguiente comando:
 ```
