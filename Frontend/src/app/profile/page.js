@@ -29,6 +29,18 @@ function Profile() {
             <Typography sx={{color: 'black'}}>
                 {/*{data.email}*/}
             </Typography>
+            <Typography sx={{color: 'black'}}>
+                Dirección:
+            </Typography>
+            <Typography sx={{color: 'black'}}>
+                {/*{data.direccion}*/}
+            </Typography>
+            <Typography sx={{color: 'black'}}>
+                Teléfono:
+            </Typography>
+            <Typography sx={{color: 'black'}}>
+                {/*{data.phone}*/}
+            </Typography>
         </Box>
     );
 }
