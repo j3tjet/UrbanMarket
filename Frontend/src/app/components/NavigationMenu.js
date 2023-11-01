@@ -17,13 +17,14 @@ import KeyboardArrowDown from '@mui/icons-material/KeyboardArrowDown';
 import Person from '@mui/icons-material/Person';
 import ShoppingCart from '@mui/icons-material/ShoppingCart';
 import BookmarkAdd from '@mui/icons-material/BookmarkAdd';
+import Link from 'next/link';
 
 const useRovingIndex = (options) => {
   const {
     initialActiveIndex = 0,
     vertical = false,
     handlers = {
-      onKeyDown: () => {},
+      onKeyDown: () => { },
     },
   } = options || {};
   const [activeIndex, setActiveIndex] = React.useState(initialActiveIndex);
@@ -132,10 +133,15 @@ const AboutMenu = React.forwardRef(({ focusNext, focusPrevious, ...props }, ref)
             setAnchorEl(event.currentTarget);
           }}
           sx={(theme) => ({
-            ...(open && theme.variants.plainHover.neutral),
+            ...(open && {
+              '&:hover': {
+                backgroundColor: 'red',
+              },
+              ...theme.variants.plainHover.neutral,
+            })
           })}
         >
-          <Person sx={{width: 120, color:'white'}}/>
+          <Person sx={{ width: 120, color: 'white' }} />
         </ListItemButton>
         <Popper id={id} open={open} anchorEl={anchorEl} disablePortal keepMounted>
           <List
@@ -146,6 +152,7 @@ const AboutMenu = React.forwardRef(({ focusNext, focusPrevious, ...props }, ref)
               my: 2,
               boxShadow: 'md',
               borderRadius: 'sm',
+              backgroundColor: '#16193B',
               '--List-radius': '8px',
               '--List-padding': '4px',
               '--ListDivider-gap': '4px',
@@ -153,9 +160,11 @@ const AboutMenu = React.forwardRef(({ focusNext, focusPrevious, ...props }, ref)
             }}
           >
             <ListItem role="none">
-              <ListItemButton role="menuitem" {...getTargetProps(0)} >
-                Ver Perfil
-              </ListItemButton>
+              <Link href="/profile">
+                  <ListItemButton role="menuitem" {...getTargetProps(0)}>
+                    Ver Perfil
+                  </ListItemButton>
+              </Link>
             </ListItem>
             <ListItem role="none">
               <ListItemButton role="menuitem" {...getTargetProps(1)}>
@@ -239,6 +248,7 @@ const AdmissionsMenu = React.forwardRef(
                 boxShadow: 'md',
                 borderRadius: 'sm',
                 minWidth: 180,
+                backgroundColor: '#16193B',
                 '--List-radius': '8px',
                 '--List-padding': '4px',
                 '--ListDivider-gap': '4px',
@@ -284,7 +294,7 @@ export default function ExampleNavigationMenu() {
   const { targets, getTargetProps, setActiveIndex, focusNext, focusPrevious } =
     useRovingIndex();
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', height: '100%', backgroundColor:"#16193B"}}>
+    <Box sx={{ display: 'flex', alignItems: 'center', height: '100%', backgroundColor: "#16193B" }}>
       <List
         role="menubar"
         orientation="horizontal"
