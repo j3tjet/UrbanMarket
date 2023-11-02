@@ -5,43 +5,46 @@ import NavigationBar from '../components/NavigationBar';
 import TextAvatar from '../components/TextAvatar';
 import axiosInterceptorInstance from '../axios/interceptor';
 
+const data = {
+	name: "Jazmín HardCode",
+	email: "jazmin@gmail.com",
+	phone: "1234567890",
+	address: "Calle 123"
+};
+
 function Profile() {
-    axiosInterceptorInstance.get('/users')
-    .then(response => {
-        console.log(response.data);
-    })
-    .catch(error => {
-        console.error(error);
-    })
-    return (
-        <Box sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor:'white' }}>
-            <NavigationBar />
-            <TextAvatar />
-            <Typography sx={{color: 'black'}}>
-                Nombre: 
-            </Typography>
-            <Typography sx={{color: 'black'}}>
-                {/*{data.name}*/}
-            </Typography>
-            <Typography sx={{color: 'black'}}>
-                Correo electrónico:
-            </Typography>
-            <Typography sx={{color: 'black'}}>
-                {/*{data.email}*/}
-            </Typography>
-            <Typography sx={{color: 'black'}}>
-                Dirección:
-            </Typography>
-            <Typography sx={{color: 'black'}}>
-                {/*{data.direccion}*/}
-            </Typography>
-            <Typography sx={{color: 'black'}}>
-                Teléfono:
-            </Typography>
-            <Typography sx={{color: 'black'}}>
-                {/*{data.phone}*/}
-            </Typography>
-        </Box>
-    );
+	const [userData, setUserData] = useState(null);
+
+	useEffect(() => {
+		axiosInterceptorInstance.get('/user')
+			.then(res => {
+				setUserData(res.data[0]);
+			})
+			.catch(err => console.error(err))
+	}, []);
+
+	if (!userData) {
+		return null;
+	}
+	console.log(userData);
+
+	return (
+		<Box sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor: 'white' }}>
+			<NavigationBar />
+			<TextAvatar />
+			<Typography sx={{ color: 'black', fontWeight: 600 }}>
+				Nombre:
+			</Typography>
+			<Typography sx={{ color: 'black', paddingBottom: 4 }}>
+				{userData.name}
+			</Typography>
+			<Typography sx={{ color: 'black', fontWeight: 600 }}>
+				Correo electrónico:
+			</Typography>
+			<Typography sx={{ color: 'black', paddingBottom: 4 }}>
+				{userData.email}
+			</Typography>
+		</Box>
+	);
 }
 export default Profile;
