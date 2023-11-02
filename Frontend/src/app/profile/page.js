@@ -31,7 +31,7 @@ function Profile() {
 	return (
 		<Box sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor: 'white' }}>
 			<NavigationBar />
-			<TextAvatar />
+			<TextAvatar name={userData.name}/>
 			<Typography sx={{ color: 'black', fontWeight: 600 }}>
 				Nombre:
 			</Typography>
