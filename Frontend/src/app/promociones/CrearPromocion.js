@@ -1,70 +1,210 @@
-import { useState } from 'react';
-import { TextField, FormControl, Select, InputLabel, MenuItem, Checkbox, FormControlLabel, Typography } from '@mui/material';
-import { DateRangePicker } from 'react-dates';
-import 'react-dates/initialize';
-import 'react-dates/lib/css/_datepicker.css';
-import CrearPromocion from './promociones/CrearPromocion'; 
+import React from 'react';
+import {
+  TextField,
+  FormControl,
+  Select,
+  MenuItem,
+  Checkbox,
+  FormControlLabel,
+  Typography,
+  Button,
+  Grid,
+} from '@mui/material';
 
 function MiComponente() {
-  const [fechas, setFechas] = useState({ startDate: null, endDate: null });
-  const [focusedInput, setFocusedInput] = useState(null);
-  const [nombre, setNombre] = useState('');
-  const [descripcion, setDescripcion] = useState('');
-  const [limiteUsos, setLimiteUsos] = useState('');
-  const [producto, setProducto] = useState('');
-  const [tipoDescuento, setTipoDescuento] = useState('');
-  const [moneda, setMoneda] = useState('');
-  const [tipoPromocion, setTipoPromocion] = useState(null);
-  const [codigo, setCodigo] = useState('');
+  const [mostrarCodigo, setMostrarCodigo] = React.useState(false);
+  const [tipoPromocion, setTipoPromocion] = React.useState(null);
+
+  const handleTipoPromocionChange = (event) => {
+    const selectedValue = event.target.value;
+    setTipoPromocion(selectedValue);
+    setMostrarCodigo(selectedValue === 'cupon');
+  };
 
   return (
-    <div>
-      <Typography variant="h4" component="h1" gutterBottom>CREAR PROMOCION</Typography>
-      <TextField label="Nombre" value={nombre} onChange={e => setNombre(e.target.value)} />
-      <TextField label="Descripción" multiline value={descripcion} onChange={e => setDescripcion(e.target.value)} />
-      <TextField label="Límite de usos" type="number" value={limiteUsos} onChange={e => setLimiteUsos(e.target.value)} />
+    <div style={{ margin: '14vh' }}>
+      <Typography variant="h4" component="h1" gutterBottom style={{ marginBottom: '6vh' }}>
+        CREAR PROMOCIÓN
+      </Typography>
+      <Grid container>
+        <Grid item xs={6}>
+          <Grid container spacing={2} alignItems="center">
+            <Grid item xs={6}>
+              <Typography variant="subtitle1" style={{ marginBottom: '3vh' }}>Nombre:</Typography>
+            </Grid>
+            <Grid item xs={6}>
+              <TextField fullWidth size="small" placeholder="Ingrese nombre" style={{ marginBottom: '3vh' }} />
+            </Grid>
+          </Grid>
 
-      <FormControl>
-        <InputLabel>Producto</InputLabel>
-        <Select value={producto} onChange={e => setProducto(e.target.value)}>
-          <MenuItem value=""><em>Selecciona un producto</em></MenuItem>
-          {/* agregar los productos */}
-        </Select>
-      </FormControl>
+          <Grid container spacing={2} alignItems="center">
+            <Grid item xs={6}>
+              <Typography variant="subtitle1" style={{ marginBottom: '3vh' }}>Producto:</Typography>
+            </Grid>
+            <Grid item xs={6}>
+              <FormControl fullWidth>
+                <Select style={{ marginBottom: '3vh' }}>
+                  <MenuItem value=""><em>Selecciona un producto</em></MenuItem>
+                  {/* Agregar los productos */}
+                </Select>
+              </FormControl>
+            </Grid>
+          </Grid>
 
-      <TextField label="Tipo de descuento" type="number" value={tipoDescuento} onChange={e => setTipoDescuento(e.target.value)} />
+          <Grid container spacing={2} alignItems="center">
+            <Grid item xs={6}>
+              <Typography variant="subtitle1" style={{ marginBottom: '3vh' }}>Tipo de descuento:</Typography>
+            </Grid>
+            <Grid item xs={4}>
+              <TextField
+                fullWidth
+                size="small"
+                placeholder="Ingrese cantidad"
+                type="number"
+                style={{ marginBottom: '3vh' }}
+              />
+            </Grid>
+            <Grid item xs={2}>
+              <FormControl fullWidth>
+                <Select style={{ marginBottom: '3vh' }}>
+                  <MenuItem value=""><em>Selecciona un tipo de descuento</em></MenuItem>
+                  <MenuItem value="Bs">Bs</MenuItem>
+                  <MenuItem value="%">%</MenuItem>
+                </Select>
+              </FormControl>
+            </Grid>
+          </Grid>
 
-      <FormControl>
-        <InputLabel>Moneda</InputLabel>
-        <Select value={moneda} onChange={e => setMoneda(e.target.value)}>
-          <MenuItem value=""><em>Selecciona una moneda</em></MenuItem>
-          <MenuItem value="Bs">Bs</MenuItem>
-          <MenuItem value="%">%</MenuItem>
-        </Select>
-      </FormControl>
 
-      <FormControlLabel
-        control={<Checkbox checked={tipoPromocion === 'descuento'} onChange={e => setTipoPromocion(e.target.checked ? 'descuento' : null)} />}
-        label="Descuento"
-      />
-      <FormControlLabel
-        control={<Checkbox checked={tipoPromocion === 'cupon'} onChange={e => setTipoPromocion(e.target.checked ? 'cupon' : null)} />}
-        label="Cupón"
-      />
+          <Grid container item xs={12}>
+            <Typography variant="subtitle1" style={{ marginBottom: '3vh' }}>Tiempo de validez:</Typography>
+          </Grid>
 
-      {tipoPromocion === 'cupon' && (
-        <TextField label="Código" value={codigo} onChange={e => setCodigo(e.target.value)} />
-      )}
+          <Grid container spacing={2} alignItems="center">
+            <Grid item xs={6}>
+              <Typography variant="subtitle1" style={{ marginBottom: '3vh' }}>Desde:</Typography>
+            </Grid>
+            <Grid item xs={6}>
+              <TextField
+                fullWidth
+                size="small"
+                type="date"
+                InputLabelProps={{
+                  shrink: true,
+                }}
+                style={{ marginBottom: '3vh' }}
+              />
+            </Grid>
+          </Grid>
 
-      <DateRangePicker
-        startDate={fechas.startDate}
-        startDateId="tu_id_inicio"
-        endDate={fechas.endDate}
-        endDateId="tu_id_fin"
-        onDatesChange={({ startDate, endDate }) => setFechas({ startDate, endDate })}
-        focusedInput={focusedInput}
-        onFocusChange={focusedInput => setFocusedInput(focusedInput)}
-      />
+          <Grid container spacing={2} alignItems="center">
+            <Grid item xs={6}>
+              <Typography variant="subtitle1">Hasta:</Typography>
+            </Grid>
+            <Grid item xs={6}>
+              <TextField
+                fullWidth
+                size="small"
+                type="date"
+                InputLabelProps={{
+                  shrink: true,
+                }}
+              />
+            </Grid>
+          </Grid>
+        </Grid>
+
+        <Grid item xs={6}>
+          <Grid container spacing={2} alignItems="center">
+            <Grid item xs={6}>
+              <Typography variant="subtitle1" style={{ marginBottom: '3vh' }}>Descripción:</Typography>
+            </Grid>
+            <Grid item xs={6}>
+              <TextField
+                fullWidth
+                size="small"
+                placeholder="Ingrese descripción"
+                multiline
+                rows={5}
+                style={{ marginBottom: '3vh' }}
+              />
+            </Grid>
+          </Grid>
+
+          <Grid container spacing={2} alignItems="center">
+            <Grid item xs={6}>
+              <Typography variant="subtitle1" style={{ marginBottom: '3vh' }}>Límite de usos:</Typography>
+            </Grid>
+            <Grid item xs={3}>
+              <TextField
+                fullWidth
+                size="small"
+                placeholder="Ingrese límite"
+                type="number"
+                style={{ marginBottom: '3vh' }}
+              />
+            </Grid>
+          </Grid>
+
+          <Grid container spacing={2} alignItems="center">
+            <Grid item xs={6}>
+              <Typography variant="subtitle1">Tipo de promoción:</Typography>
+            </Grid>
+            <Grid item xs={6} container flexDirection="row">
+              <FormControl component="fieldset">
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={tipoPromocion === 'descuento'}
+                      onChange={handleTipoPromocionChange}
+                      value="descuento"
+                    />
+                  }
+                  label="Descuento"
+                />
+              </FormControl>
+              <FormControl component="fieldset">
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      checked={tipoPromocion === 'cupon'}
+                      onChange={handleTipoPromocionChange}
+                      value="cupon"
+                    />
+                  }
+                  label="Cupón"
+                />
+              </FormControl>
+            </Grid>
+          </Grid>
+
+          {mostrarCodigo && (
+            <Grid container spacing={2} alignItems="center">
+              <Grid item xs={6}>
+                <Typography variant="subtitle1" style={{ marginBottom: '5vh' }}>Código:</Typography>
+              </Grid>
+              <Grid item xs={6}>
+                <TextField
+                  fullWidth
+                  size="small"
+                  placeholder="Ingrese código"
+                  style={{ marginBottom: '5vh' }}
+                />
+              </Grid>
+            </Grid>
+          )}
+          <Grid item xs={12}>
+            <Grid container justifyContent="flex-end" spacing={2} alignItems="center">
+              <Grid item>
+                <Button variant="text">Cancelar</Button>
+              </Grid>
+              <Grid item>
+                <Button variant="contained">Confirmar</Button>
+              </Grid>
+            </Grid>
+          </Grid>
+        </Grid>
+      </Grid>
     </div>
   );
 }
