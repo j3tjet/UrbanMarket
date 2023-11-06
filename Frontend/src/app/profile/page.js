@@ -1,7 +1,6 @@
 "use client"
 import React, { useEffect, useState } from 'react';
 import { Typography, Button, Box } from '@mui/material';
-import NavigationBar from '../components/NavigationBar';
 import TextAvatar from '../components/TextAvatar';
 import axiosInterceptorInstance from '../axios/interceptor';
 
@@ -21,8 +20,7 @@ function Profile() {
 	}
 
 	return (
-		<Box sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor: 'white' }}>
-			<NavigationBar />
+		<Box sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor: 'white'}}>
 			<TextAvatar name={userData.name}/>
 			<Typography sx={{ color: 'black', fontWeight: 600 }}>
 				Nombre:
