@@ -1,22 +1,139 @@
 'use client'
-import { Container, Typography, TextField, Button, Box } from "@mui/material"
+import { useState } from "react";
+import { registerSchema } from "../constants/schemas/register";
+import { Typography, TextField, Button, Box } from "@mui/material"
+
 export default function RegisterPage() {
+
+    const initialValues = {
+        name: '',
+        email: '',
+        password: '',
+        repeatPassword: ''
+    }
+
+    const errorValues = {
+        name: false,
+        nameMessage: '',
+        email: false,
+        emailMessage: '',
+        password: false,
+        passwordMessage: '',
+        repeatPassword: false,
+        repeatPasswordMessage: ''
+    }
+
+    const [data, setData] = useState(initialValues);
+    const [error, setError] = useState(errorValues);
+
+
+    const handleChange = (event) => {
+        validateField(event);
+        setData({
+            ...data,
+            [event.target.name]: event.target.value
+        });
+    }
+
+
+    const validateField = (event) => {
+        const actualData = { ...data, [event.target.name]: event.target.value }
+        registerSchema.validateAt(event.target.name, actualData)
+            .then(() => {
+                setError({
+                    ...error,
+                    [event.target.name]: false,
+                    [event.target.name + 'Message']: ''
+                })
+            })
+            .catch((err) => {
+                setError({
+                    ...error,
+                    [event.target.name]: true,
+                    [event.target.name + 'Message']: err.message
+                })
+            })
+    }
+
+    const validateAndSend = () => {
+        try {
+            registerSchema.validateSync(data, { abortEarly: false });
+            console.log(data)
+        } catch (err) {
+            let newError = { ...errorValues };
+            err.inner.forEach((error) => {
+                newError[error.path] = true;
+                newError[error.path + 'Message'] = error.message;
+            })
+            setError(newError);
+        }
+    }
+
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        validateAndSend();
+    }
+
     return (
-        <Container fixed sx={{
+        <Box component="form" onSubmit={handleSubmit} sx={{
             display: 'flex', flexDirection: 'column', alignItems: 'center',
             justifyContent: 'flex-start', backgroundColor: 'white', minHeight: '100vh', paddingTop: '10%',
             minWidth: '100vw'
         }}>
             <Typography variant="h3" sx={{ color: 'black', marginBottom: '2rem' }}>Registro de Cuenta</Typography>
-            <TextField id="registerName" label="Nombre" variant="outlined" margin="dense" />
-            <TextField id="registerEmail" label="Correo electrónico" variant="outlined" margin="normal" />
-            <TextField id="registerPassword" label="Contraseña" variant="outlined" margin="normal" type="password" />
-            <TextField id="registerRepeatPassword" label="Repetir Contraseña" variant="outlined" margin="normal" type="password" />
+            <TextField
+                id="registerName"
+                name="name"
+                label="Nombre"
+                variant="outlined"
+                margin="dense"
+                helperText={error.nameMessage}
+                error={error.name}
+                value={data.name}
+                onChange={handleChange}
+            />
+            <TextField
+                id="registerEmail"
+                name="email"
+                label="Email"
+                variant="outlined"
+                margin="normal"
+                helperText={error.emailMessage}
+                type="email"
+                onChange={handleChange}
+                error={error.email}
+                value={data.email}
+            />
+            <TextField
+                id="registerPassword"
+                name="password"
+                label="Contraseña"
+                variant="outlined"
+                margin="normal"
+                type="password"
+                helperText={error.passwordMessage}
+                error={error.password}
+                onChange={handleChange}
+                value={data.password}
+            />
+            <TextField
+                id="registerRepeatPassword"
+                name="repeatPassword"
+                label="Repetir Contraseña"
+                variant="outlined"
+                margin="normal"
+                helperText={error.repeatPasswordMessage}
+                type="password"
+                onChange={handleChange}
+                error={error.repeatPassword}
+                value={data.repeatPassword}
+            />
             <Typography variant="body1" sx={{ color: '#E4D8D8', margin: '1rem' }} >Ya tienes una cuenta?
                 <Button variant="text" sx={{ "&:hover": { backgroundColor: 'white' } }}>Click aqui</Button>
             </Typography>
-            <Button variant="contained" sx={{ backgroundColor: '#6788C3' }}>Continuar</Button>
-        </Container>
+            <Button variant="contained" type="submit" sx={{ backgroundColor: '#6788C3' }}>Continuar</Button>
+        </Box>
     )
 
 }
