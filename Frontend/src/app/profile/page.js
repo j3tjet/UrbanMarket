@@ -4,20 +4,13 @@ import { Typography, Button, Box } from '@mui/material';
 import TextAvatar from '../components/TextAvatar';
 import axiosInterceptorInstance from '../axios/interceptor';
 
-const data = {
-	name: "Jazmín HardCode",
-	email: "jazmin@gmail.com",
-	phone: "1234567890",
-	address: "Calle 123"
-};
-
 function Profile() {
 	const [userData, setUserData] = useState(null);
 
 	useEffect(() => {
 		axiosInterceptorInstance.get('/user')
 			.then(res => {
-				setUserData(res.data[0]);
+				setUserData(res.data[0]); // it will have the current user, depending on login
 			})
 			.catch(err => console.error(err))
 	}, []);
@@ -25,7 +18,6 @@ function Profile() {
 	if (!userData) {
 		return null;
 	}
-	console.log(userData);
 
 	return (
 		<Box sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor: 'white' }}>
