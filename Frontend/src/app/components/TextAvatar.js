@@ -4,14 +4,19 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 
 export default function InitialAvatars({name}) {
-  let firstLetter = name.charAt(0);
-  let indexLName = name.indexOf(" ");
-  let secondLetter = name.charAt(indexLName+1);
-  let finalLetter = firstLetter + secondLetter;
+  const [initials, setInitials] = React.useState('');
+
+  React.useEffect (() => {
+    const getInitials = ({name}) => {
+      setInitials(name[0] + name[name.indexOf(" ")+1]);
+    };
+    getInitials({name});
+  }, [name]);
+
   return <Box sx={{padding:8}}>
     <Avatar sx={{width:160, height:160, backgroundColor: '#E4D8D8'}}>
       <Typography variant="h2" sx={{color:'#98436C'}}>
-        {finalLetter}
+       {initials}
       </Typography>
     </Avatar>
    </Box>
