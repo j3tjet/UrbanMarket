@@ -13,15 +13,15 @@ function Profile() {
 				setUserData(res.data[0]); // it will have the current user, depending on login
 			})
 			.catch(err => console.error(err))
-	}, []);
+		if (!userData) {
+			return null;
+		}
+	}, [userData]);
 
-	if (!userData) {
-		return null;
-	}
 
 	return (
 		<Box sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor: 'white' }}>
-			<TextAvatar name={userData.name}/>
+			<TextAvatar name={userData.name} />
 			<Typography sx={{ color: 'black', fontWeight: 600 }}>
 				Nombre:
 			</Typography>
