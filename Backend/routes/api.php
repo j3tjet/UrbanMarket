@@ -20,3 +20,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
+
+Route::middleware('auth:sanctum')->group(function(){
+    Route::post('logout', [App\Http\Controllers\AuthController::class,'logout']);
+});
