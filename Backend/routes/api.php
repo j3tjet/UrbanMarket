@@ -22,5 +22,10 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 Route::get ('/hello', [HelloController::class, 'hello']);
 
-Route::get('usuarioss', [App\Http\Controllers\AuthController::class, 'index']);
-Route::post('login', [App\Http\Controllers\AuthController::class, 'login']);
+Route::controller(UserController::class)->group(function (){
+    Route::get('/user', 'index');
+    Route::post('/user', 'store');
+    Route::get('/user/{id}', 'show');
+    Route::put('/user/{id}', 'update');
+    Route::delete('/user/{id}', 'destroy');
+});
