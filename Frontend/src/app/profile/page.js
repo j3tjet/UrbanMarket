@@ -10,13 +10,14 @@ function Profile() {
 	useEffect(() => {
 		axiosInterceptorInstance.get('/user')
 			.then(res => {
-				setUserData(res.data[0]); // it will have the current user, depending on login
+				setUserData(res.data[1]); // it will have the current user, depending on login
 			})
 			.catch(err => console.error(err))
-		if (!userData) {
-			return null;
-		}
-	}, [userData]);
+	}, []);
+
+	if (!userData) {
+		return null;
+	}
 
 
 	return (
