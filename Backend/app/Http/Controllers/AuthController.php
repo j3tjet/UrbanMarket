@@ -20,7 +20,7 @@ class AuthController extends Controller
 
     public function login(Request $request)
     {
-        if(!Auth::attempt($request->only('name','password'))){
+        if(!Auth::attempt($request->only('email','password'))){
             return response([
                 'message' => 'Invalid credentials'
             ], Response::HTTP_UNAUTHORIZED);
