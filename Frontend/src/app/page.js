@@ -1,14 +1,14 @@
 'use client'
 import Image from 'next/image'
 import styles from './page.module.css'
-import axios from 'axios'
+import axiosInterceptorInstance from './axios/interceptor'
 import { useEffect, useState } from 'react'
 
 export default function Home() {
   const [message, setMessage] = useState('')
 
   useEffect(() => {
-    axios.get('http://localhost:8000/api/hello')
+    axiosInterceptorInstance.get('/hello')
       .then(res => setMessage(res.data.message))
       .catch(err => console.error(err))
   },);
