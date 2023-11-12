@@ -1,0 +1,48 @@
+.modalContenedor{
+    color: blueviolet;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: rgba(182, 181, 181, 0.5);
+    width: 100%;
+    height: 100vh;
+    place-items: center;
+}
+
+.modal{
+    color: black;
+    background-color: #fff;
+    width: 50%;
+    min-width: 200px;
+    border-radius: 8px;
+    position: relative;
+    padding: 3rem;
+}
+
+.contenedorDatos p{
+    text-align: left;
+    margin: 20px;
+}
+
+.contenedorDatos h2{
+    font-size: 35px;
+}
+
+.contenedorBotones{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+.buttonC{
+    background-color: #fff;
+    color: rgb(0, 0, 0);
+    width: 60px    
+}
+
+.buttonC:hover{
+    background-color: rgb(255,0,0);
+    color: rgb(255, 255, 255);
+    border: none;
+}
