@@ -37,8 +37,11 @@
 
 .buttonC{
     background-color: #fff;
+    border: none;
+    border-radius: 8px;
     color: rgb(0, 0, 0);
-    width: 60px    
+    width: 60px;
+    height: 40px;   
 }
 
 .buttonC:hover{
