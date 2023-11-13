@@ -17,7 +17,7 @@ class CreateProductsTable extends Migration
             $table->id();
             $table->string('name');
             $table->string('code')->nullable();
-            $table->string('description');
+            $table->text('description');
             $table->decimal('price');
             $table->integer('stock');
             $table->string('brand');

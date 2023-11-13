@@ -22,3 +22,6 @@ Route::get('/crear', function () {
 });
 
 
+Route::get('/{any}', function () {
+    return view('index');
+})->where('any', '.*');

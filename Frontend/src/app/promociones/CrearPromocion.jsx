@@ -22,51 +22,50 @@ function MiComponente() {
   };
 
   return (
-    <div style={{ margin: '14vh' }}>
+    <div style={{ margin: '12vh' }}>
       <Typography variant="h4" component="h1" gutterBottom style={{ marginBottom: '6vh' }}>
         CREAR PROMOCIÓN
       </Typography>
       <Grid container>
         <Grid item xs={6}>
-          <Grid container spacing={2} alignItems="center">
-            <Grid item xs={6}>
-              <Typography variant="subtitle1" style={{ marginBottom: '3vh' }}>Nombre:</Typography>
+          <Grid container alignItems="center" style={{ marginBottom: '4vh' }}>
+            <Grid item xs={4}>
+              <Typography variant="subtitle1">Nombre:</Typography>
             </Grid>
             <Grid item xs={6}>
-              <TextField fullWidth size="small" placeholder="Ingrese nombre" style={{ marginBottom: '3vh' }} />
+              <TextField fullWidth size="small" placeholder="Ingrese nombre"/>
             </Grid>
           </Grid>
 
-          <Grid container spacing={2} alignItems="center">
-            <Grid item xs={6}>
-              <Typography variant="subtitle1" style={{ marginBottom: '3vh' }}>Producto:</Typography>
-            </Grid>
+          <Grid container alignItems="center" style={{ marginBottom: '4vh' }}>
+            <Grid item xs={4}>
+              <Typography variant="subtitle1">Producto:</Typography>
+            </Grid>            
             <Grid item xs={6}>
               <FormControl fullWidth>
-                <Select style={{ marginBottom: '3vh' }}>
+                <Select>
                   <MenuItem value=""><em>Selecciona un producto</em></MenuItem>
-                  {/* Agregar los productos */}
+                  {/* Agregar las opciones de productos */}
                 </Select>
               </FormControl>
             </Grid>
           </Grid>
 
-          <Grid container spacing={2} alignItems="center">
-            <Grid item xs={6}>
-              <Typography variant="subtitle1" style={{ marginBottom: '3vh' }}>Tipo de descuento:</Typography>
-            </Grid>
+          <Grid container alignItems="center" style={{ marginBottom: '4vh' }}>
             <Grid item xs={4}>
+            <Typography variant="subtitle1">Tipo de descuento:</Typography>
+            </Grid>
+            <Grid item xs={4} style={{ marginRight: '4vh'}}>
               <TextField
                 fullWidth
                 size="small"
                 placeholder="Ingrese cantidad"
                 type="number"
-                style={{ marginBottom: '3vh' }}
               />
             </Grid>
-            <Grid item xs={2}>
+            <Grid item xs={1.5}>
               <FormControl fullWidth>
-                <Select style={{ marginBottom: '3vh' }}>
+                <Select style={{ height: '40px' }}>
                   <MenuItem value=""><em>Selecciona un tipo de descuento</em></MenuItem>
                   <MenuItem value="Bs">Bs</MenuItem>
                   <MenuItem value="%">%</MenuItem>
@@ -75,16 +74,15 @@ function MiComponente() {
             </Grid>
           </Grid>
 
-
-          <Grid container item xs={12}>
-            <Typography variant="subtitle1" style={{ marginBottom: '3vh' }}>Tiempo de validez:</Typography>
+          <Grid container alignItems="center" style={{ marginBottom: '2vh' }}>
+            <Typography variant="subtitle1">Tiempo de validez:</Typography>
           </Grid>
 
-          <Grid container spacing={2} alignItems="center">
-            <Grid item xs={6}>
-              <Typography variant="subtitle1" style={{ marginBottom: '3vh' }}>Desde:</Typography>
+          <Grid container alignItems="center">
+            <Grid item xs={2}>
+              <Typography variant="subtitle1">Desde:</Typography>
             </Grid>
-            <Grid item xs={6}>
+            <Grid item xs={3}>
               <TextField
                 fullWidth
                 size="small"
@@ -92,16 +90,12 @@ function MiComponente() {
                 InputLabelProps={{
                   shrink: true,
                 }}
-                style={{ marginBottom: '3vh' }}
               />
             </Grid>
-          </Grid>
-
-          <Grid container spacing={2} alignItems="center">
-            <Grid item xs={6}>
+            <Grid item xs={2}>
               <Typography variant="subtitle1">Hasta:</Typography>
             </Grid>
-            <Grid item xs={6}>
+            <Grid item xs={3}>
               <TextField
                 fullWidth
                 size="small"
@@ -115,9 +109,9 @@ function MiComponente() {
         </Grid>
 
         <Grid item xs={6}>
-          <Grid container spacing={2} alignItems="center">
-            <Grid item xs={6}>
-              <Typography variant="subtitle1" style={{ marginBottom: '3vh' }}>Descripción:</Typography>
+          <Grid container alignItems="center" style={{ marginBottom: '4vh' }}>
+            <Grid item xs={4}>
+              <Typography variant="subtitle1">Descripción:</Typography>
             </Grid>
             <Grid item xs={6}>
               <TextField
@@ -126,28 +120,26 @@ function MiComponente() {
                 placeholder="Ingrese descripción"
                 multiline
                 rows={5}
-                style={{ marginBottom: '3vh' }}
               />
             </Grid>
           </Grid>
 
-          <Grid container spacing={2} alignItems="center">
-            <Grid item xs={6}>
-              <Typography variant="subtitle1" style={{ marginBottom: '3vh' }}>Límite de usos:</Typography>
+          <Grid container alignItems="center" style={{ marginBottom: '4vh' }}>
+            <Grid item xs={4}>
+              <Typography variant="subtitle1">Límite de usos:</Typography>
             </Grid>
-            <Grid item xs={3}>
+            <Grid item xs={6}>
               <TextField
                 fullWidth
                 size="small"
                 placeholder="Ingrese límite"
                 type="number"
-                style={{ marginBottom: '3vh' }}
               />
             </Grid>
           </Grid>
 
-          <Grid container spacing={2} alignItems="center">
-            <Grid item xs={6}>
+          <Grid container alignItems="center" style={{ marginBottom: '4vh' }}>
+            <Grid item xs={4}>
               <Typography variant="subtitle1">Tipo de promoción:</Typography>
             </Grid>
             <Grid item xs={6} container flexDirection="row">
@@ -179,16 +171,15 @@ function MiComponente() {
           </Grid>
 
           {mostrarCodigo && (
-            <Grid container spacing={2} alignItems="center">
-              <Grid item xs={6}>
-                <Typography variant="subtitle1" style={{ marginBottom: '5vh' }}>Código:</Typography>
+            <Grid container alignItems="center" style={{ marginBottom: '4vh' }}>
+              <Grid item xs={4}>
+                <Typography variant="subtitle1">Código:</Typography>
               </Grid>
               <Grid item xs={6}>
                 <TextField
                   fullWidth
                   size="small"
-                  placeholder="Ingrese código"
-                  style={{ marginBottom: '5vh' }}
+                  placeholder="Ingrese código de cupón"
                 />
               </Grid>
             </Grid>

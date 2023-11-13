@@ -20,3 +20,16 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
+
+Route::controller(DiscountController::class) -> group(function(){
+    Route::get('/discounts','index');
+    Route::post('/discount','store');
+    Route::get('/discount/{id}','show');
+    Route::put('/discount/{id}','update');
+    Route::delete('/discount/{id}','destroy');
+});
+
+Route::controller(PromotionController::class) -> group(function(){
+    Route::get('/promotions','index');
+    Route::get('/productsWithPromotions','show');
+});
