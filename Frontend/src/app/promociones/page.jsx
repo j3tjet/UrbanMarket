@@ -18,7 +18,7 @@ import { Box, Container } from '@mui/system';
 import TextField from '@mui/material/TextField';
 import Autocomplete, { createFilterOptions } from '@mui/material/Autocomplete';
 
-import DatosCupon from '../modalPromociones/DatosCupon';
+import DatosCupon from './DatosCupon';
 
 function createData(id, nombre,producto, tipo_Promocion, acciones) {
   return { id, nombre,producto, tipo_Promocion,acciones };
