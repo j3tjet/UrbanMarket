@@ -3,6 +3,8 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HelloController;
+use App\http\Controllers\DiscountController;
+use App\http\Controllers\PromotionController;
 
 /*
 |--------------------------------------------------------------------------
