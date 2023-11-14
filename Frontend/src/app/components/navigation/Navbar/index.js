@@ -18,9 +18,9 @@ export default function Navbar() {
     }
 
     return (
-        <Box name="NavBar" sx={{ display: 'flex' }}>
+        <Box name="NavBar" sx={{ display: 'flex'}}>
             <AppBar position="fixed">
-                <Toolbar>
+                <Toolbar sx={{backgroundColor:"#16193B"}}>
                     <IconButton
                         color="inherit"
                         aria-label="open drawer"
@@ -33,7 +33,7 @@ export default function Navbar() {
                     >
                         <MenuIcon />
                     </IconButton>
-                    <Typography>UrbanMarket</Typography>
+                    <Typography sx={{ color: '#FFF',  fontFamily:'Skeina', fontSize: '40px', fontWeight: 500}}>UrbanMarket</Typography>
 
                     <Box sx={{ flexGrow: 1 }} />
                     <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
