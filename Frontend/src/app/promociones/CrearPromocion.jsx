@@ -9,6 +9,7 @@ import {
   Typography,
   Button,
   Grid,
+  Box
 } from '@mui/material';
 
 function MiComponente() {
@@ -21,11 +22,21 @@ function MiComponente() {
     setMostrarCodigo(selectedValue === 'cupon');
   };
 
+  const handleSubmit = (e) =>{
+    e.preventDefault();
+    console.log("Submit")
+  };
+  const [name, setName] = React.useState('');
+  const [errorName, setErrorName] = React.useState({error:false,message:"",});
+  const [Description, setDescription] = React.useState('');
+  const [errorDescription, setErrorDescription] = React.useState({errorD:false,messageD:""});
+
   return (
     <div style={{ margin: '12vh' }}>
       <Typography variant="h4" component="h1" gutterBottom style={{ marginBottom: '6vh' }}>
         CREAR PROMOCIÓN
       </Typography>
+      <Box component="form" onSubmit={handleSubmit}>
       <Grid container>
         <Grid item xs={6}>
           <Grid container alignItems="center" style={{ marginBottom: '4vh' }}>
@@ -33,7 +44,19 @@ function MiComponente() {
               <Typography variant="subtitle1">Nombre:</Typography>
             </Grid>
             <Grid item xs={6}>
-              <TextField fullWidth size="small" placeholder="Ingrese nombre"/>
+              <TextField 
+              onChange={(e) =>{
+                setName(e.target.value);
+                if(name.length>50){
+                  setErrorName({error:true,message:"EL titulo excede los 50 caracteres"});
+                }else{
+                  setErrorName({error:false,message:"EL titulo no debe exceder los 50 caracteres"});
+                }
+              }}
+              error={errorName.error}
+              helperText={errorName.message}
+              required
+              fullWidth size="small" placeholder="Ingrese nombre"/>
             </Grid>
           </Grid>
 
@@ -57,6 +80,7 @@ function MiComponente() {
             </Grid>
             <Grid item xs={4} style={{ marginRight: '4vh'}}>
               <TextField
+                required
                 fullWidth
                 size="small"
                 placeholder="Ingrese cantidad"
@@ -84,6 +108,7 @@ function MiComponente() {
             </Grid>
             <Grid item xs={3}>
               <TextField
+                required
                 fullWidth
                 size="small"
                 type="date"
@@ -97,6 +122,7 @@ function MiComponente() {
             </Grid>
             <Grid item xs={3}>
               <TextField
+                required
                 fullWidth
                 size="small"
                 type="date"
@@ -115,6 +141,17 @@ function MiComponente() {
             </Grid>
             <Grid item xs={6}>
               <TextField
+              onChange={(e) =>{
+                setDescription(e.target.value);
+                if(Description.length>2000){
+                  setErrorDescription({errorD:true,messageD:"El titulo excede 2000 caracteres"});
+                }else{
+                  setErrorDescription({errorD:false,messageD:"El titulo no debe exceder 2000 caracteres"});
+                }
+              }}
+                error={errorDescription.errorD}
+                helperText={errorDescription.messageD}
+                required
                 fullWidth
                 size="small"
                 placeholder="Ingrese descripción"
@@ -130,6 +167,7 @@ function MiComponente() {
             </Grid>
             <Grid item xs={6}>
               <TextField
+                required
                 fullWidth
                 size="small"
                 placeholder="Ingrese límite"
@@ -177,6 +215,7 @@ function MiComponente() {
               </Grid>
               <Grid item xs={6}>
                 <TextField
+                  required
                   fullWidth
                   size="small"
                   placeholder="Ingrese código de cupón"
@@ -190,12 +229,13 @@ function MiComponente() {
                 <Button variant="text">Cancelar</Button>
               </Grid>
               <Grid item>
-                <Button variant="contained">Confirmar</Button>
+                <Button variant="contained" type="submit">Confirmar</Button>
               </Grid>
             </Grid>
           </Grid>
         </Grid>
       </Grid>
+      </Box> 
     </div>
   );
 }
