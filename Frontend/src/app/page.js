@@ -5,7 +5,7 @@ import axiosInterceptorInstance from './axios/interceptor'
 import { useEffect, useState } from 'react'
 
 export default function Home() {
-  const [message, setMessage] = useState('holA')
+  const [message, setMessage] = useState('')
 
   useEffect(() => {
     axiosInterceptorInstance.get('/hello')
@@ -17,7 +17,7 @@ export default function Home() {
     <main className={styles.main}>
       <div className={styles.description}>
         <p>
-         {'holA qtal '}
+         {message}
           ,Get started by editing&nbsp;
           <code className={styles.code}>src/app/page.js</code>
         </p>
