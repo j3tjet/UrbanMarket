@@ -2,6 +2,10 @@
 import { useState } from "react";
 import { registerSchema } from "../constants/schemas/register";
 import { Typography, TextField, Button, Box } from "@mui/material"
+import axiosInterceptorInstance from "../axios/interceptor";
+import BackdropRegister from "./backdrop";
+import AlertDialogRegister from "./alertDialog";
+import { REGISTER_MESSAGES } from "../constants/registermessages";
 
 export default function RegisterPage() {
 
@@ -25,7 +29,18 @@ export default function RegisterPage() {
 
     const [data, setData] = useState(initialValues);
     const [error, setError] = useState(errorValues);
+    const [openDialog, setOpenDialog] = useState(false);
+    const [text, setText] = useState();
+    const [openBackdrop, setOpenBackdrop] = useState(false);
 
+    const handleCloseDialog = () => {
+        setOpenDialog(false);
+        setText('');
+    }
+
+    const handleCloseBackdrop = () => {
+        setOpenBackdrop(false);
+    }
 
     const handleChange = (event) => {
         validateField(event);
@@ -55,10 +70,11 @@ export default function RegisterPage() {
             })
     }
 
-    const validateAndSend = () => {
+    const validateAll= () => {
         try {
             registerSchema.validateSync(data, { abortEarly: false });
-            console.log(data)
+            setOpenBackdrop(true);
+            sendData();
         } catch (err) {
             let newError = { ...errorValues };
             err.inner.forEach((error) => {
@@ -69,10 +85,22 @@ export default function RegisterPage() {
         }
     }
 
+    const sendData = () => {
+        axiosInterceptorInstance.post('/user', data).then((response) => {
+            handleCloseBackdrop();
+            setText(REGISTER_MESSAGES.success);
+            setOpenDialog(true);
+        }).catch((error) => {
+            setText(error.response.data.errors.email[0]);
+            setOpenDialog(true);
+        })
+        handleCloseBackdrop();
+    }
+
 
     const handleSubmit = (event) => {
         event.preventDefault();
-        validateAndSend();
+        validateAll();
     }
 
     return (
@@ -132,6 +160,8 @@ export default function RegisterPage() {
             <Typography variant="body1" sx={{ color: '#E4D8D8', margin: '1rem' }} >Ya tienes una cuenta?
                 <Button variant="text" sx={{ "&:hover": { backgroundColor: 'white' } }}>Click aqui</Button>
             </Typography>
+            <AlertDialogRegister handleClose={handleCloseDialog} openDialog={openDialog} text={text} />
+            <BackdropRegister handleClose={handleCloseBackdrop} open={openBackdrop} />
             <Button variant="contained" type="submit" sx={{ backgroundColor: '#6788C3' }}>Continuar</Button>
         </Box>
     )
