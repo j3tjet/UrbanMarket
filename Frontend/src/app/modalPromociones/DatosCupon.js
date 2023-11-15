@@ -1,7 +1,8 @@
 import React, {useState} from 'react';
-import {Modal,TextField,Button} from '@material-ui/core';
+import {Modal} from '@material-ui/core';
 import { StylesProvider, makeStyles } from '@material-ui/core/styles';
 import InputLabel from '@mui/material/InputLabel';
+import Button from '@mui/material/Button';
 
 const useStyles=makeStyles((theme)=>({
     modal: {
@@ -50,18 +51,20 @@ const DatosCupon = ({isOpen,onClos}) => {
         <br/>
         <div align='center'>
                     <Button >Si</Button>
-                    <Button onClick={onClos} >No</Button>
+                    <Button  onClick={onClos} >No</Button>
         </div>
     </div>
   )
 
   return (
-    <div>
+    <>
         <Modal
         open={isOpen}
         onClose={onClos}
-        >{body}</Modal>
-    </div>
+        >{body}
+        
+          </Modal>
+    </>
   )
     
 }

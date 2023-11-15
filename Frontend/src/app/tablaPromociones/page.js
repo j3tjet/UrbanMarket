@@ -35,10 +35,7 @@ const rows = [
   
 ];
 export default function BasicTable() {
-  const [mostrar,setMostrar] = useState(false);
 
-  const mOpen = () => setMostrar(true);
-  const mClose = () => setMostrar(false);
   //en esta contante van los productos
   const data = [
     { title: 'opcion 1', year: 1994 },
@@ -57,11 +54,17 @@ export default function BasicTable() {
   });
   
   const [producto, setProducto] = React.useState('');
+
+  const [mostrar,setMostrar] = useState(false);
+
+  const mOpen = () => setMostrar(true);
+  const mClose = () => setMostrar(false);
   
   const handleChange = (event) => {
     setProducto(event.target.value)};
     return (
       <>
+      
     <h1  align="center"> Gestionar Promocion</h1>
     <CssBaseline />
       <Container fixed>
