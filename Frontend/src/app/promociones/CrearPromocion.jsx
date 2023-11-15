@@ -106,7 +106,7 @@ function MiComponente() {
             <Grid item xs={2}>
               <Typography variant="subtitle1">Desde:</Typography>
             </Grid>
-            <Grid item xs={3}>
+            <Grid item xs={3} style={{ marginRight: '2vh'}}>
               <TextField
                 required
                 fullWidth
