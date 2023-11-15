@@ -4,6 +4,17 @@ import { StylesProvider, makeStyles } from '@material-ui/core/styles';
 import InputLabel from '@mui/material/InputLabel';
 import Button from '@mui/material/Button';
 
+async function loadList(){
+  const bodyJSON = {"id": 8, "name": ""}
+  const res = await fetch('',{
+    body: JSON.stringify(bodyJSON),
+    headers: {"Content-type": "application/json",},
+    method: "POST"
+  })
+  const data = await res.json()
+  return data
+}
+
 const useStyles=makeStyles((theme)=>({
     modal: {
         position: 'absolute',
@@ -19,10 +30,17 @@ const useStyles=makeStyles((theme)=>({
     },
     inputLabel:{
         color: 'black'
+    },
+    boton:{
+      color: "#000",
+      '&:hover':{
+        backgroundColor:'#A02433',
+        color: '#fff',
+      }
     }
 }))
 
-const DatosCupon = ({isOpen,onClos}) => {
+const DatosCupon = ({isOpen,onClose}) => {
   const styles = useStyles();
 
   const body=(
@@ -50,17 +68,17 @@ const DatosCupon = ({isOpen,onClos}) => {
         <h3 align='center'>¿Esta seguro de eliminar esta promocion?</h3>
         <br/>
         <div align='center'>
-                    <Button >Si</Button>
-                    <Button  onClick={onClos} >No</Button>
+                    <Button className={styles.boton} onClick={onClose}>Si</Button>
+                    <Button  className={styles.boton} onClick={onClose} >No</Button>
         </div>
     </div>
   )
 
   return (
     <>
-        <Modal
+        <Modal 
         open={isOpen}
-        onClose={onClos}
+        onClose={onClose}
         >{body}
         
           </Modal>
