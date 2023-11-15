@@ -4,16 +4,14 @@ import { StylesProvider, makeStyles } from '@material-ui/core/styles';
 import InputLabel from '@mui/material/InputLabel';
 import Button from '@mui/material/Button';
 
-async function loadList(){
-  const bodyJSON = {"id": 8, "name": ""}
-  const res = await fetch('',{
-    body: JSON.stringify(bodyJSON),
-    headers: {"Content-type": "application/json",},
-    method: "POST"
-  })
+async function cargarList(id){
+  const url = "" + id
+  const res = await fetch(url)
   const data = await res.json()
   return data
 }
+
+
 
 const useStyles=makeStyles((theme)=>({
     modal: {
@@ -40,7 +38,7 @@ const useStyles=makeStyles((theme)=>({
     }
 }))
 
-const DatosCupon = ({isOpen,onClose}) => {
+const DatosCupon = ({isOpen,onClose,id}) => {
   const styles = useStyles();
 
   const body=(
@@ -49,7 +47,7 @@ const DatosCupon = ({isOpen,onClose}) => {
         <div align='center'>
             <h2>Mostramos datos del cupon</h2>
         </div>
-        <InputLabel className={styles.inputLabel}>Descripción:</InputLabel>
+        <InputLabel className={styles.inputLabel}>Descripción: </InputLabel>
         <br/>
         <InputLabel className={styles.inputLabel}>Categoria:</InputLabel>
         <br/>
@@ -79,8 +77,9 @@ const DatosCupon = ({isOpen,onClose}) => {
         <Modal 
         open={isOpen}
         onClose={onClose}
-        >{body}
-        
+        >
+        {/*   const list = await cargarList(id);  */}
+          {body}
           </Modal>
     </>
   )
