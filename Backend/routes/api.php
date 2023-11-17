@@ -21,4 +21,4 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
-Route::get('/user', [UserController::class, 'user']);
+Route::get('/profile', [UserController::class, 'profile']);

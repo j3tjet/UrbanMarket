@@ -1,6 +1,6 @@
 "use client"
-import React, { useEffect, useState } from 'react';
-import { Typography, Button, Box } from '@mui/material';
+import { useEffect, useState } from 'react';
+import { Typography, Box } from '@mui/material';
 import TextAvatar from '../components/TextAvatar';
 import axiosInterceptorInstance from '../axios/interceptor';
 
@@ -8,7 +8,7 @@ function Profile() {
 	const [userData, setUserData] = useState(null);
 
 	useEffect(() => {
-		axiosInterceptorInstance.get('/user')
+		axiosInterceptorInstance.get('/profile')
 			.then(res => {
 				setUserData(res.data[1]); // it will have the current user, depending on login
 			})

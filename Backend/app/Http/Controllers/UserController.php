@@ -9,7 +9,7 @@ use App\Models\User;
 
 class UserController extends Controller
 {
-    public function user() {
+    public function profile() {
         $users = User::all();
         return response()->json($users);
     }
