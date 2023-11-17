@@ -3,6 +3,8 @@ import Image from 'next/image'
 import styles from './page.module.css'
 import axiosInterceptorInstance from './axios/interceptor'
 import { useEffect, useState } from 'react'
+import BasicModal from './soporte-cliente/agrear-Pregunta'
+
 
 export default function Home() {
   const [message, setMessage] = useState('')
@@ -15,6 +17,7 @@ export default function Home() {
 
   return (
     <main className={styles.main}>
+      <BasicModal/>
       <div className={styles.description}>
         <p>
          {message}
