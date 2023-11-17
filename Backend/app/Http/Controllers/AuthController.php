@@ -43,7 +43,9 @@ class AuthController extends Controller
 
     public function logout(){
         auth()->user()->tokens()->delete();
-        return response()->json(['message' => 'Sesión cerrada correctamente']);
+        return [
+            'message' => 'Logout successful'
+        ];
     }
 
 }

@@ -35,6 +35,7 @@ Route::controller(AuthController::class)->group(function (){
     Route::post('/login', 'login');
 });
 
-Route::middleware(AuthController::class)->group(function(){
-    Route::post('/logout', 'logout');
+Route::middleware('auth:sanctum')->group(function(){
+    Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
 });
+ 
