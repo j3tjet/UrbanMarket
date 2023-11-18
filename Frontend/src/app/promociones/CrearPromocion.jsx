@@ -31,6 +31,21 @@ function MiComponente() {
   const [Description, setDescription] = React.useState('');
   const [errorDescription, setErrorDescription] = React.useState({errorD:false,messageD:""});
 
+  const [limit, setLimit] = React.useState('');
+  const [discount, setDiscount] = React.useState('');
+  const handleChange = (event) => {
+    const inputValue = event.target.value;
+    if (/^(?:[1-9]\d*|)$/.test(inputValue)) {
+      setLimit(inputValue);
+    }
+  };
+  const handleChangeDiscount = (event) => {
+    const inputValue = event.target.value;
+    if (/^(?:[1-9]\d*|)$/.test(inputValue)) {
+      setDiscount(inputValue);
+    }
+  };
+
   return (
     <div style={{ margin: '12vh' }}>
       <Typography variant="h4" component="h1" gutterBottom style={{ marginBottom: '6vh' }}>
@@ -80,6 +95,8 @@ function MiComponente() {
             </Grid>
             <Grid item xs={4} style={{ marginRight: '4vh'}}>
               <TextField
+                value={discount}
+                onChange={handleChangeDiscount}
                 required
                 fullWidth
                 size="small"
@@ -167,6 +184,8 @@ function MiComponente() {
             </Grid>
             <Grid item xs={6}>
               <TextField
+                value={limit}
+                onChange={handleChange}
                 required
                 fullWidth
                 size="small"
