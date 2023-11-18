@@ -6,6 +6,8 @@ import axiosInterceptorInstance from "../axios/interceptor";
 import BackdropRegister from "./backdrop";
 import AlertDialogRegister from "./alertDialog";
 import { REGISTER_MESSAGES } from "../constants/registermessages";
+import { ENDPOINTS } from "../constants/endpoints";
+import { useRouter } from "next/router";
 
 export default function RegisterPage() {
 
@@ -86,15 +88,19 @@ export default function RegisterPage() {
     }
 
     const sendData = () => {
-        axiosInterceptorInstance.post('/user', data).then((response) => {
-            handleCloseBackdrop();
-            setText(REGISTER_MESSAGES.success);
-            setOpenDialog(true);
-        }).catch((error) => {
-            setText(error.response.data.errors.email[0]);
-            setOpenDialog(true);
-        })
-        handleCloseBackdrop();
+        axiosInterceptorInstance.post(ENDPOINTS.user, data)
+            .then(() => {
+                handleCloseBackdrop();
+                setText(REGISTER_MESSAGES.success);
+            })
+            .catch((error) => {
+                setText(error.response.data.errors.email[0]);
+            })
+            .finally(() => {
+                handleCloseBackdrop();
+                setOpenDialog(true);
+                useRouter().push('/login');
+            });
     }
 
 
