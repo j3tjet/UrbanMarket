@@ -4,6 +4,7 @@ import styles from './page.module.css'
 import axiosInterceptorInstance from './axios/interceptor'
 import { useEffect, useState } from 'react'
 import FAQ from './preguntas';
+import BasicModal from './components/soporte-cliente/agregar-pregunta';
 
 const faqData = [
   { question: '¿Pregunta 1?', answer: 'Respuesta 1' },
@@ -28,6 +29,7 @@ export default function Home() {
 
   return (
    <div>
+    <BasicModal></BasicModal>
     <FAQ data={faqData} />
    </div>
    

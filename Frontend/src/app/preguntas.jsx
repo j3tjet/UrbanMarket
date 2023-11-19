@@ -12,7 +12,7 @@ const FAQ = ({ data }) => {
   return (
     
     <div className='faq-Container'>
-      
+
       {data.map((item, index) => (
         <div key={index} className='faq-card'>
           <div className='faq-question'>{item.question}</div>
