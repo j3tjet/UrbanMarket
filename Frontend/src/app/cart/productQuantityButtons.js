@@ -16,46 +16,61 @@ const ProductQuantityButtons = ({ product, onQuantityChange }) => {
       };
   
 return (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0px' }}>
     <button
-      onClick={handleIncreaseQuantity}
-      style={{
-        backgroundColor: '#007bff',
-        color: 'white',
-        border: 'none',
-        borderRadius: '4px',
-        padding: '4px 8px',
-        cursor: 'pointer',
-      }}
+        onClick={handleDecreaseQuantity}
+        disabled={quantity <= 0}
+        style={{
+            backgroundColor: 'transparent',
+            color: 'black',
+            border: '2px solid black',
+            borderRadius: '50%',
+            padding: '4px 6px',
+            cursor: quantity <= 0 ? 'not-allowed' : 'pointer',
+            minWidth: '30px',
+            height: '30px',
+            fontSize: '17px',
+            lineHeight: '1',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+        }}
     >
-      +
+        –
     </button>
     <input
-      type="number"
-      value={quantity}
-      readOnly
-      style={{
-        width: '30px',
-        textAlign: 'center',
-        border: 'none',
-        borderBottom: '1px solid #ccc',
-        fontWeight: 'bold',
-      }}
+        type="text"
+        value={quantity}
+        readOnly
+        style={{
+            width: '30px',
+            textAlign: 'center',
+            border: '0px solid #ccc',
+            padding: '4px 8px',
+            fontSize: '17px',
+            color: '#4B4B4B'
+        }}
     />
     <button
-      onClick={handleDecreaseQuantity}
-      disabled={quantity <= 0}
-      style={{
-        backgroundColor: quantity <= 0 ? '#ccc' : '#dc3545',
-        color: 'white',
-        border: 'none',
-        borderRadius: '4px',
-        padding: '4px 8px',
-        cursor: quantity <= 0 ? 'not-allowed' : 'pointer',
-      }}
+        onClick={handleIncreaseQuantity}
+        style={{
+            backgroundColor: 'black', 
+            color: 'white', 
+            border: '2px solid black',
+            borderRadius: '50%',
+            padding: '4px 6px',
+            cursor: 'pointer',
+            minWidth: '30px',
+            height: '30px',
+            fontSize: '20px',
+            lineHeight: '1',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+        }}
     >
-      -
-    </button>
+        +
+    </button>          
   </div>
     );
 };

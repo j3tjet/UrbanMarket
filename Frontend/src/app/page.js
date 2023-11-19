@@ -3,7 +3,6 @@ import Image from 'next/image'
 import styles from './page.module.css'
 import axiosInterceptorInstance from './axios/interceptor'
 import { useEffect, useState } from 'react'
-import CartButton from './cart/cartButton'
 
 export default function Home() {
   const [message, setMessage] = useState('')
@@ -14,7 +13,6 @@ export default function Home() {
       .catch(err => console.error(err))
   },);
 
-  const itemCount = 2;
   return (
     <main className={styles.main}>
       <div className={styles.description}>
@@ -23,11 +21,8 @@ export default function Home() {
           ,Get started by editing&nbsp;
           <code className={styles.code}>src/app/page.js</code>
         </p>
-        <div>
-        <CartButton itemCount={itemCount} />
-        </div>
 
-        {/* <div>
+        <div>
           <a
             href="https://vercel.com?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
             target="_blank"
@@ -43,7 +38,7 @@ export default function Home() {
               priority
             />
           </a>
-        </div> */}
+        </div>
       </div>
 
       <div className={styles.center}>
