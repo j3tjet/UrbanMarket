@@ -17,7 +17,6 @@ export default function Home() {
 
   return (
     <main className={styles.main}>
-      <BasicModal/>
       <div className={styles.description}>
         <p>
          {message}

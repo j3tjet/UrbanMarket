@@ -80,8 +80,8 @@ export default function BasicModal() {
 
   return (
     <div>
-      <Button onClick={handleOpen}>
-        <svg data-testid={AddIcon}></svg>
+      <Button onClick={handleOpen} startIcon={<AddIcon />}>
+        Agregar
       </Button>
       <Modal
         open={open}
@@ -95,11 +95,11 @@ export default function BasicModal() {
         <TextField  label="Titulo de la pregunta"/>
         <br/>
         <br/>
-        <Textarea aria-label="minimum height" minRows={3} placeholder="Respuesta" />
+        <Textarea aria-label="minimum height" minRows={6} placeholder="Respuesta" />
         <br/>
         <br/>
         <div>
-            <Button sx={"margin-left:30px;"} variant="contained">Cancelar</Button>
+            <Button sx={"margin-left:30px;"} variant="contained" onClick={handleClose}>Cancelar</Button>
             <Button sx={"margin-left:30px;"} variant="outlined">Agregar</Button>
         </div>
         </Box>
