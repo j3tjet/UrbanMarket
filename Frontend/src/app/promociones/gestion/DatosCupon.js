@@ -4,12 +4,12 @@ import { StylesProvider, makeStyles } from '@material-ui/core/styles';
 import InputLabel from '@mui/material/InputLabel';
 import Button from '@mui/material/Button';
 
-async function cargarList(id){
+/* async function cargarList(id){
     const url = "" + id
     const res = await fetch(url)
     const data = await res.json()
     return data
-}
+} */
 
 const useStyles=makeStyles((theme)=>({
     modal: {
