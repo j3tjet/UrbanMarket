@@ -47,7 +47,7 @@ const DatosCupon = ({isOpen,onClose,id}) => {
         <div align='center'>
             <h2>Mostramos datos del cupon</h2>
         </div>
-        <InputLabel className={styles.inputLabel}>Descripción: </InputLabel>
+        <InputLabel className={styles.inputLabel}>Descripción: {id}</InputLabel>
         <br/>
         <InputLabel className={styles.inputLabel}>Categoria:</InputLabel>
         <br/>
