@@ -1,5 +1,6 @@
 
 import SearchBar from "./components/SearchBar";
+import Navbar from "./components/navigation/Navbar"
 
 
 export default function RootLayout({children}) {
@@ -7,6 +8,7 @@ export default function RootLayout({children}) {
     <html lang="en">
       <body>
         <SearchBar />
+        <Navbar />
         {children}
       </body>
     </html>
