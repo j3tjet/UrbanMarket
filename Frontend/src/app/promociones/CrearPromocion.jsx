@@ -46,6 +46,17 @@ function MiComponente() {
     }
   };
 
+  const [initialDate, setInitialDate] = React.useState('');
+  const [finalDate, setFinalDate] = React.useState('');
+  const [errorDate, setErrorDate] = React.useState({error:false,message:"",});
+
+  const handleInitialDateChange = (event) => {
+    setInitialDate(event.target.value);
+  };
+
+  const handleFinalDateChange = (event) => {
+    setFinalDate(event.target.value);
+  };
   return (
     <div style={{ margin: '12vh' }}>
       <Typography variant="h4" component="h1" gutterBottom style={{ marginBottom: '6vh' }}>
@@ -132,6 +143,11 @@ function MiComponente() {
                 InputLabelProps={{
                   shrink: true,
                 }}
+                inputProps={{
+                  min: new Date().toISOString().split('T')[0],
+                }}
+                value={initialDate}
+                onChange={handleInitialDateChange}
               />
             </Grid>
             <Grid item xs={2}>
@@ -146,6 +162,20 @@ function MiComponente() {
                 InputLabelProps={{
                   shrink: true,
                 }}
+                inputProps={{
+                    min: new Date().toISOString().split('T')[0],
+                }}
+                value={finalDate}
+                onChange={handleFinalDateChange}
+                onBlur = {(e) =>{
+                  if (finalDate <= initialDate) {
+                    setErrorDate({error:true,message:"Fecha invalida"});
+                  }else{
+                    setErrorDate({error:false,message:""});
+                  }
+                }}
+                error={errorDate.error}
+                label={errorDate.message}
               />
             </Grid>
           </Grid>
