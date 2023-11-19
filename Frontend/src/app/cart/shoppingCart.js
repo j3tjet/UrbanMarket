@@ -7,17 +7,18 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import HomeIcon from '@mui/icons-material/Home';
 import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
 import ProductQuantityButtons from "./productQuantityButtons";
+import { useCart } from './CartContext';
 
+const ShoppingCart = ({ onQuantityChange }) => {
+    const { cartItems, addToCart, removeFromCart, clearCart } = useCart();
 
-const ShoppingCart = ({ products, onQuantityChange }) => {
     const handleRemoveProduct = (productId) => {
-        // Aquí iría la lógica para eliminar el producto del estado del carrito
-        alert(`Producto ${productId} eliminado.`);
+        removeFromCart(productId);
     };
 
     const handleEmptyCart = () => {
+        clearCart(); // Implementa esta función en tu CartContext
         alert('Carrito vaciado.');
-        // Aquí La lógica para vaciar el carrito
     };
 
     const handleBackToHome = () => {
@@ -77,7 +78,7 @@ const ShoppingCart = ({ products, onQuantityChange }) => {
                 </Grid>
             </Container>
 
-            {products.map(item => (
+            {cartItems.map(item => (
                 <Box key={item.id} sx={{ mt: 1 }}>
                     <Card variant="outlined" sx={{ transition: "0.3s",'&:hover': { backgroundColor: 'rgba(0,0,0,0.00)', transform: 'scale(1.03)' }, borderRadius: '10px', borderWidth:2,}}>
                         <Grid container alignItems="center" sx={{ padding: 1.2 }}> 

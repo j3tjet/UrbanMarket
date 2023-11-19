@@ -3,9 +3,91 @@ import Image from 'next/image'
 import styles from './page.module.css'
 import axiosInterceptorInstance from './axios/interceptor'
 import { useEffect, useState } from 'react'
+import { CartProvider } from './cart/CartContext';
+import ProductCard from './cart/ProductCard'; 
 
 export default function Home() {
   const [message, setMessage] = useState('')
+  const [products] = useState([
+    {
+        id: 1,
+        name: "PineCrafted Storage Crate",
+        productCode: "PSC001",
+        description: "Handcrafted with a rustic finish",
+        price: 79.99,
+        stockAmount: 50,
+        productBrand: "PineCrafted",
+        provider: "EcoSupplier Ltd.",
+        image: "https://i.pinimg.com/474x/fc/33/54/fc335416308e75362661703a86b54f40.jpg",
+        categoryId: 101,
+        quantity: 4
+    },
+    {
+        id: 2,
+        name: "EcoBamboo Cutting Board",
+        productCode: "EBCB001",
+        description: "Sustainable and Durable",
+        price: 32.49,
+        stockAmount: 120,
+        productBrand: "EcoBamboo",
+        provider: "GreenWood Suppliers",
+        image: "https://i.pinimg.com/474x/fc/33/54/fc335416308e75362661703a86b54f40.jpg",
+        categoryId: 102,
+        quantity: 6
+    },
+    {
+        id: 3,
+        name: "PineCrafted Storage Crate",
+        productCode: "PSC001",
+        description: "Handcrafted with a rustic finish",
+        price: 79.99,
+        stockAmount: 50,
+        productBrand: "PineCrafted",
+        provider: "EcoSupplier Ltd.",
+        image: "https://i.pinimg.com/474x/fc/33/54/fc335416308e75362661703a86b54f40.jpg",
+        categoryId: 101,
+        quantity: 4
+    },
+    {
+        id: 4,
+        name: "EcoBamboo Cutting Board",
+        productCode: "EBCB001",
+        description: "Sustainable and Durable",
+        price: 32.49,
+        stockAmount: 120,
+        productBrand: "EcoBamboo",
+        provider: "GreenWood Suppliers",
+        image: "https://i.pinimg.com/474x/fc/33/54/fc335416308e75362661703a86b54f40.jpg",
+        categoryId: 102,
+        quantity: 6
+    },
+    {
+        id: 5,
+        name: "PineCrafted Storage Crate",
+        productCode: "PSC001",
+        description: "Handcrafted with a rustic finish",
+        price: 79.99,
+        stockAmount: 50,
+        productBrand: "PineCrafted",
+        provider: "EcoSupplier Ltd.",
+        image: "https://i.pinimg.com/474x/fc/33/54/fc335416308e75362661703a86b54f40.jpg",
+        categoryId: 101,
+        quantity: 4
+    },
+    {
+        id: 6,
+        name: "EcoBamboo Cutting Board",
+        productCode: "EBCB001",
+        description: "Sustainable and Durable",
+        price: 32.49,
+        stockAmount: 120,
+        productBrand: "EcoBamboo",
+        provider: "GreenWood Suppliers",
+        image: "https://i.pinimg.com/474x/fc/33/54/fc335416308e75362661703a86b54f40.jpg",
+        categoryId: 102,
+        quantity: 6
+    }
+]);
 
   useEffect(() => {
     axiosInterceptorInstance.get('/hello')
@@ -14,95 +96,27 @@ export default function Home() {
   },);
 
   return (
-    <main className={styles.main}>
-      <div className={styles.description}>
-        <p>
-         {message}
-          ,Get started by editing&nbsp;
-          <code className={styles.code}>src/app/page.js</code>
-        </p>
+    <CartProvider>
+      <main className={styles.main}>
 
-        <div>
-          <a
-            href="https://vercel.com?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            By{' '}
-            <Image
-              src="/vercel.svg"
-              alt="Vercel Logo"
-              className={styles.vercelLogo}
-              width={100}
-              height={24}
-              priority
-            />
-          </a>
+        <div className={styles.grid}>
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
-      </div>
 
-      <div className={styles.center}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js Logo"
-          width={180}
-          height={37}
-          priority
-        />
-      </div>
-
-      <div className={styles.grid}>
-        <a
-          href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Docs <span>-&gt;</span>
-          </h2>
-          <p>Find in-depth information about Next.js features and API.</p>
-        </a>
-
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Learn <span>-&gt;</span>
-          </h2>
-          <p>Learn about Next.js in an interactive course with&nbsp;quizzes!</p>
-        </a>
-
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Templates <span>-&gt;</span>
-          </h2>
-          <p>Explore the Next.js 13 playground.</p>
-        </a>
-
-        <a
-          href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          className={styles.card}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <h2>
-            Deploy <span>-&gt;</span>
-          </h2>
-          <p>
-            Instantly deploy your Next.js site to a shareable URL with Vercel.
-          </p>
-        </a>
-      </div>
-    </main>
+        <div className={styles.center}>
+          <Image
+            className={styles.logo}
+            src="/next.svg"
+            alt="Next.js Logo"
+            width={180}
+            height={37}
+            priority
+          />
+        </div>
+        
+      </main>
+    </CartProvider>
   )
 }
