@@ -5,6 +5,8 @@ import axiosInterceptorInstance from './axios/interceptor'
 import { useEffect, useState } from 'react'
 import FAQ from './preguntas';
 import BasicModal from './components/soporte-cliente/agregar-pregunta';
+import SearchBar from "./components/SearchBar";
+import { Box } from "@mui/material";
 
 const faqData = [
   { question: '¿Pregunta 1?', answer: 'Respuesta 1' },
@@ -28,10 +30,11 @@ export default function Home() {
   // },);
 
   return (
-   <div>
+    <Box sx={ {margin: "10rem"  }}>
     <BasicModal></BasicModal>
+    <SearchBar />
     <FAQ data={faqData} />
-   </div>
+   </Box>
    
   )
 }
