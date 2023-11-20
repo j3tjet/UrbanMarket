@@ -1,4 +1,6 @@
+'use client'
 import React from 'react';
+import axios from 'axios';
 import {
   TextField,
   FormControl,
@@ -13,6 +15,7 @@ import {
 } from '@mui/material';
 
 function MiComponente() {
+  
   const [mostrarCodigo, setMostrarCodigo] = React.useState(false);
   const [tipoPromocion, setTipoPromocion] = React.useState(null);
 
@@ -24,9 +27,37 @@ function MiComponente() {
 
   const handleSubmit = (e) =>{
     e.preventDefault();
-    console.log("Submit")
+    //console.log("Submit")
+      // Realiza la llamada a Axios
+      axios.post("http://127.0.0.1:8000/api/discount", {
+        name,
+        description:Description,
+        type_discount:discount,
+        use_max:limit,
+        date_start:initialDate,
+        value:10,
+        date_end:finalDate,
+        cupon:0,
+      })
+        .then(response => {
+        })
+        .catch(error => {
+          console.error("Error al crear promocion:", error);
+        });
   };
+
+  React.useEffect(() => {
+    getProducts()
+    console.log(products)
+  })
+
+  const getProducts = async() => {
+    await axios.get("http://127.0.0.1:8000/api/productsWithPromotions").then(response => { 
+      setProducts(response)
+    })
+  }
   const [name, setName] = React.useState('');
+  const [products, setProducts] = React.useState([]);
   const [errorName, setErrorName] = React.useState({error:false,message:"",});
   const [Description, setDescription] = React.useState('');
   const [errorDescription, setErrorDescription] = React.useState({errorD:false,messageD:""});
@@ -94,7 +125,7 @@ function MiComponente() {
               <FormControl fullWidth>
                 <Select>
                   <MenuItem value=""><em>Selecciona un producto</em></MenuItem>
-                  {/* Agregar las opciones de productos */}
+                  
                 </Select>
               </FormControl>
             </Grid>
