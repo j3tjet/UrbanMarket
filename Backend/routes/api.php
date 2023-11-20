@@ -22,3 +22,5 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 Route::get ('/hello', [HelloController::class, 'hello']);
 Route::get('/profile', [UserController::class, 'profile']);
+
+Route::put('/agregar-pregunta',[PreguntaController::class, "agregar"]);
