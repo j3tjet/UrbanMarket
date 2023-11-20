@@ -31,25 +31,37 @@ function MiComponente() {
       // Realiza la llamada a Axios
       axios.post("http://127.0.0.1:8000/api/discount", {
         name,
-        description:Description,
-        type_discount:discount,
-        use_max:limit,
-        date_start:initialDate,
+        description,
+        type_discount,
+        use_max,
+        date_start,
         value:10,
-        date_end:finalDate,
+        date_end,
         cupon:0,
       })
         .then(response => {
+          setName('');
+          setProducts([]);
+          setErrorName({ error: false, message: "" });
+          setDescription('');
+          setErrorDescription({ errorD: false, messageD: "" });
+          setLimit('');
+          setDiscount('');
+          setInitialDate('');
+          setFinalDate('');
+          setErrorDate({ error: false, message: "" });
+          setMostrarCodigo(false);
+          setTipoPromocion(null);
         })
         .catch(error => {
           console.error("Error al crear promocion:", error);
         });
   };
 
-  React.useEffect(() => {
-    getProducts()
-    console.log(products)
-  })
+  //React.useEffect(() => {
+  //  getProducts()
+  //  console.log(products)
+  //})
 
   const getProducts = async() => {
     await axios.get("http://127.0.0.1:8000/api/productsWithPromotions").then(response => { 
@@ -59,11 +71,11 @@ function MiComponente() {
   const [name, setName] = React.useState('');
   const [products, setProducts] = React.useState([]);
   const [errorName, setErrorName] = React.useState({error:false,message:"",});
-  const [Description, setDescription] = React.useState('');
+  const [description, setDescription] = React.useState('');
   const [errorDescription, setErrorDescription] = React.useState({errorD:false,messageD:""});
 
-  const [limit, setLimit] = React.useState('');
-  const [discount, setDiscount] = React.useState('');
+  const [use_max, setLimit] = React.useState('');
+  const [type_discount, setDiscount] = React.useState('');
   const handleChange = (event) => {
     const inputValue = event.target.value;
     if (/^(?:[1-9]\d*|)$/.test(inputValue)) {
@@ -77,8 +89,8 @@ function MiComponente() {
     }
   };
 
-  const [initialDate, setInitialDate] = React.useState('');
-  const [finalDate, setFinalDate] = React.useState('');
+  const [date_start, setInitialDate] = React.useState('');
+  const [date_end, setFinalDate] = React.useState('');
   const [errorDate, setErrorDate] = React.useState({error:false,message:"",});
 
   const handleInitialDateChange = (event) => {
@@ -137,7 +149,7 @@ function MiComponente() {
             </Grid>
             <Grid item xs={4} style={{ marginRight: '4vh'}}>
               <TextField
-                value={discount}
+                value={type_discount}
                 onChange={handleChangeDiscount}
                 required
                 fullWidth
@@ -177,7 +189,7 @@ function MiComponente() {
                 inputProps={{
                   min: new Date().toISOString().split('T')[0],
                 }}
-                value={initialDate}
+                value={date_start}
                 onChange={handleInitialDateChange}
               />
             </Grid>
@@ -196,10 +208,10 @@ function MiComponente() {
                 inputProps={{
                     min: new Date().toISOString().split('T')[0],
                 }}
-                value={finalDate}
+                value={date_end}
                 onChange={handleFinalDateChange}
                 onBlur = {(e) =>{
-                  if (finalDate <= initialDate) {
+                  if (date_end <= date_start) {
                     setErrorDate({error:true,message:"Fecha invalida"});
                   }else{
                     setErrorDate({error:false,message:""});
@@ -221,7 +233,7 @@ function MiComponente() {
               <TextField
               onChange={(e) =>{
                 setDescription(e.target.value);
-                if(Description.length>2000){
+                if(description.length>2000){
                   setErrorDescription({errorD:true,messageD:"El titulo excede 2000 caracteres"});
                 }else{
                   setErrorDescription({errorD:false,messageD:"El titulo no debe exceder 2000 caracteres"});
@@ -245,7 +257,7 @@ function MiComponente() {
             </Grid>
             <Grid item xs={6}>
               <TextField
-                value={limit}
+                value={use_max}
                 onChange={handleChange}
                 required
                 fullWidth
