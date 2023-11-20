@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
@@ -27,11 +28,19 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        $user = new User();
-        $user->name = $request->input('name');
-        $user->email = $request->input('email');
-        $user->password = bcrypt($request->input('password'));
-        $user->save();
+        $request->validate([
+            'name' => 'required|string',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string',
+        ], [
+            'email.unique' => 'El correo electrónico ya está registrado. Por favor, elige otro.',
+        ]);
+        
+        return User::create([
+            'name' => $request->input('name'),
+            'email' => $request->input('email'),
+            'password' => bcrypt($request->input('password')),
+        ]);
     }
 
     /**
@@ -79,4 +88,10 @@ class UserController extends Controller
         $user = User::destroy($id);
         return $user;
     }
+  
+    public function profile() {
+        $users = User::all();
+        return response()->json($users);
+    }
 }
+
