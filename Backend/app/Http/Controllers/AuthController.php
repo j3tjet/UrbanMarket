@@ -9,6 +9,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Hash;
 use Tymon\JWTAuth\Facades\JWTAuth;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Validator;
 
 class AuthController extends Controller
 {
@@ -33,11 +35,21 @@ class AuthController extends Controller
         return response([
             'message' => 'Success',
             'token' => $token,
-            'user' => $user,
         ]);
     }  
     public function user(){
         return Auth::user();
     }
 
+    public function logout(){
+        auth()->user()->tokens()->delete();
+        return [
+            'message' => 'Logout successful'
+        ];
+    }
+
 }
+
+
+
+
