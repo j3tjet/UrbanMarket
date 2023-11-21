@@ -20,7 +20,7 @@ const FAQ = ({ faqs }) => {
           <div className="faq-question">{faqs.title}</div>
           <div className="faq-answer">{faqs.answer}</div>
           <div>
-            <Button sx={'color:red'} aria-label="delete" onClick={()=>{
+            <Button sx={'color: #ffff'} aria-label="delete" onClick={()=>{
               const apiUrl = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
               axiosInterceptorInstance.delete(apiUrl+"/"+faqs.id)
                 .then(response => {
