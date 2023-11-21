@@ -261,10 +261,6 @@ const Reports = () => {
                 name: "Fecha fin",
                 value: endDate
             },
-            {
-                name: "Fecha fin",
-                value: endDate
-            },
         ];
         const tableHeads = ["Nombre", "E-mail", "Celular", "Cant. Compras", "# Productos", "Total", "Categoria"];
         pdf(pdfInfo, filters, tableHeads, data);
