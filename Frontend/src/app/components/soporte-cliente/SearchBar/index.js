@@ -30,7 +30,7 @@ export default function SearchBar({ data, setData,initialData }) {
   return (
     <Box sx={{ display: "flex", padding: "0.5rem" }}>
       <IconButton type="submit" aria-label="search">
-        <SearchIcon style={{ fill: "blue" }} />
+        <SearchIcon style={{ fill: "rgb(51,87,155)" }} />
       </IconButton>
       <TextField
         fullWidth
