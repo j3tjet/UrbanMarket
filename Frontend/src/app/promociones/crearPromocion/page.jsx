@@ -68,11 +68,15 @@ function MiComponente() {
   const [errorDescription, setErrorDescription] = React.useState({errorD:false,messageD:""});
   const [tipoPromocion, setTipoPromocion] = React.useState(null);
   const [mostrarCodigo, setMostrarCodigo] = React.useState(false);
-
   const [use_max, setLimit] = React.useState('');
   const [value, setValue] = React.useState('');
   const [code, setCode] = React.useState('');
   const [type_discount, setSelectType] = React.useState(0);
+  const [date_start, setInitialDate] = React.useState('');
+  const [date_end, setFinalDate] = React.useState('');
+  const [errorDate, setErrorDate] = React.useState({error:false,message:"",});
+  const [discount, setDiscount] = React.useState(0);
+  const [cupon, setCupon] = React.useState(0);
 
   const handleChange = (event) => {
     const inputValue = event.target.value;
@@ -97,12 +101,6 @@ function MiComponente() {
   const handleChangeTipoDescuento = (event) => {
     setSelectType(event.target.value === "Bs" ? 0 : 1);
   };
-
-  const [date_start, setInitialDate] = React.useState('');
-  const [date_end, setFinalDate] = React.useState('');
-  const [errorDate, setErrorDate] = React.useState({error:false,message:"",});
-  const [discount, setDiscount] = React.useState(0);
-  const [cupon, setCupon] = React.useState(0);
 
   const handleTipoPromocionChange = (event) => {
     const selectedValue = event.target.value;
@@ -138,19 +136,23 @@ function MiComponente() {
               <Typography variant="subtitle1">Nombre:</Typography>
             </Grid>
             <Grid item xs={6}>
-              <TextField 
-              onChange={(e) =>{
+            <TextField 
+              value={name}
+              onChange={(e) => {
                 setName(e.target.value);
-                if(name.length>50){
+                if(name.length > 50){
                   setErrorName({error:true,message:"EL titulo excede los 50 caracteres"});
-                }else{
+                } else {
                   setErrorName({error:false,message:"EL titulo no debe exceder los 50 caracteres"});
                 }
               }}
               error={errorName.error}
               helperText={errorName.message}
               required
-              fullWidth size="small" placeholder="Ingrese nombre"/>
+              fullWidth
+              size="small"
+              placeholder="Ingrese nombre"
+              />
             </Grid>
           </Grid>
 
@@ -257,15 +259,16 @@ function MiComponente() {
               <Typography variant="subtitle1">Descripción:</Typography>
             </Grid>
             <Grid item xs={6}>
-              <TextField
-              onChange={(e) =>{
-                setDescription(e.target.value);
-                if(description.length>2000){
-                  setErrorDescription({errorD:true,messageD:"El titulo excede 2000 caracteres"});
-                }else{
-                  setErrorDescription({errorD:false,messageD:"El titulo no debe exceder 2000 caracteres"});
-                }
-              }}
+            <TextField
+                value={description}
+                onChange={(e) => {
+                  setDescription(e.target.value);
+                  if(description.length > 2000){
+                    setErrorDescription({errorD:true,messageD:"El titulo excede 2000 caracteres"});
+                  } else {
+                    setErrorDescription({errorD:false,messageD:"El titulo no debe exceder 2000 caracteres"});
+                  }
+                }}
                 error={errorDescription.errorD}
                 helperText={errorDescription.messageD}
                 required
@@ -274,7 +277,8 @@ function MiComponente() {
                 placeholder="Ingrese descripción"
                 multiline
                 rows={5}
-              />
+                />
+
             </Grid>
           </Grid>
 
