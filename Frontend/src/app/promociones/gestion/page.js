@@ -15,12 +15,10 @@ import SvgIcon from '@mui/material/SvgIcon';
 import CssBaseline from '@mui/material/CssBaseline';
 import { Box, Container } from '@mui/system';
 import TextField from '@mui/material/TextField';
-
+import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import DatosCupon from '../DatosCupon';
-//import DatosCupon from './DatosCupon';
-
 
 
 
@@ -35,17 +33,12 @@ const TableFilter = () => {
     setMostrar(!mostrar);
   }
  
-  /*
-  const [mostrar,setMostrar] = useState(false);
-
-  const abrirCerrarModal = () => {
-    setMostrar(!mostrar);
-  }*/
+  
 
   useEffect(() => {
-    // Aquí realiza la llamada a tu API usando Axios y actualiza el estado 'data'
    
-    axios.get('http://127.0.0.1:8000/api/discounts')
+   
+    axios.get('http://127.0.0.1:8000/api/promotions')
       .then(response => {
         setData(response.data);
         setFilteredData(response.data); 
@@ -58,16 +51,21 @@ const TableFilter = () => {
 
   const handleSearch = () => {
     
-    // Filtra los datos según el término de búsqueda
-    const filtered = data.filter(item =>searchTerm==="cupón"?(item.type_discount===1):(item.type_discount===0));
-    
-    setFilteredData(filtered);
+    const filtered = data.filter(item =>{if (searchTerm === 'cupón') {
+                             return item.type_discount === 0;
+                          } else if (searchTerm === 'descuento') {
+                              return item.type_discount === 1;
+                          } else {
+                             return true; 
+    }
+    });
+   setFilteredData(filtered);
          
   };
   const handleSearchProduct = () => {
-    // Filtra los datos según el término de búsqueda
+    
     const filtered = data.filter(item =>
-      item.description.toLowerCase().includes(searchProduct.toLowerCase())
+    item.productName.toLowerCase().includes(searchProduct.toLowerCase())
     );
     setFilteredData(filtered);
   };
@@ -78,12 +76,13 @@ const TableFilter = () => {
    <>
    
     <h1  align="center"> Gestionar Promoción</h1>
-    <CssBaseline />
+    ¨{/*+<CssBaseline />*/}
       <Container fixed>
-        <Box align="center"sx={{ color: "#2A2A46", fontSize: 24, fontWeight: 'medium', }} >
-        <Box  align= "center" sx={{ Width: 580 }}>
+        
+      { /*<Box  align= "center" sx={{ Width: 580 }}>*/}
        
         <TableRow>
+          
              <TableCell>
              Tipo de promocion
              </TableCell>
@@ -103,6 +102,11 @@ const TableFilter = () => {
                                
                       
         </TableCell>
+        <TableCell>
+        <IconButton onClick={() =>  handleSearch()}>
+                                        <SvgIcon><path  fill="#0000FF"d="M18.125,15.804l-4.038-4.037c0.675-1.079,1.012-2.308,1.01-3.534C15.089,4.62,12.199,1.75,8.584,1.75C4.815,1.75,1.982,4.726,2,8.286c0.021,3.577,2.908,6.549,6.578,6.549c1.241,0,2.417-0.347,3.44-0.985l4.032,4.026c0.167,0.166,0.43,0.166,0.596,0l1.479-1.478C18.292,16.234,18.292,15.968,18.125,15.804 M8.578,13.99c-3.198,0-5.716-2.593-5.733-5.71c-0.017-3.084,2.438-5.686,5.74-5.686c3.197,0,5.625,2.493,5.64,5.624C14.242,11.548,11.621,13.99,8.578,13.99 M16.349,16.981l-3.637-3.635c0.131-0.11,0.721-0.695,0.876-0.884l3.642,3.639L16.349,16.981z"></path></SvgIcon>
+                                       </IconButton>
+        </TableCell>
             
           <TableCell>
                    Productos     
@@ -120,23 +124,28 @@ const TableFilter = () => {
         
                                 }}
                                 />
-                               
-                      
+        </TableCell>
+        <TableCell>
+        <IconButton onClick={() =>   handleSearchProduct()}>
+                                        <SvgIcon><path  fill="#0000FF"d="M18.125,15.804l-4.038-4.037c0.675-1.079,1.012-2.308,1.01-3.534C15.089,4.62,12.199,1.75,8.584,1.75C4.815,1.75,1.982,4.726,2,8.286c0.021,3.577,2.908,6.549,6.578,6.549c1.241,0,2.417-0.347,3.44-0.985l4.032,4.026c0.167,0.166,0.43,0.166,0.596,0l1.479-1.478C18.292,16.234,18.292,15.968,18.125,15.804 M8.578,13.99c-3.198,0-5.716-2.593-5.733-5.71c-0.017-3.084,2.438-5.686,5.74-5.686c3.197,0,5.625,2.493,5.64,5.624C14.242,11.548,11.621,13.99,8.578,13.99 M16.349,16.981l-3.637-3.635c0.131-0.11,0.721-0.695,0.876-0.884l3.642,3.639L16.349,16.981z"></path>
+                                        </SvgIcon>
+        </IconButton>
         </TableCell>
                    
-              <TableCell>
+        <TableCell>
                 < Button   variant="outlined" onClick={console.log("ventana crear promocion")
                 }> Añadir
                  <SvgIcon  >
                   <path fill="#2E2EFE"  
-                         d="M13.388,9.624h-3.011v-3.01c0-0.208-0.168-0.377-0.376-0.377S9.624,6.405,9.624,6.613v3.01H6.613c-0.208,0-0.376,0.168-0.376,0.376s0.168,0.376,0.376,0.376h3.011v3.01c0,0.208,0.168,0.378,0.376,0.378s0.376-0.17,0.376-0.378v-3.01h3.011c0.207,0,0.377-0.168,0.377-0.376S13.595,9.624,13.388,9.624z M10,1.344c-4.781,0-8.656,3.875-8.656,8.656c0,4.781,3.875,8.656,8.656,8.656c4.781,0,8.656-3.875,8.656-8.656C18.656,5.219,14.781,1.344,10,1.344z M10,17.903c-4.365,0-7.904-3.538-7.904-7.903S5.635,2.096,10,2.096S17.903,5.635,17.903,10S14.365,17.903,10,17.903z" ></path></SvgIcon>
+                         d="M13.388,9.624h-3.011v-3.01c0-0.208-0.168-0.377-0.376-0.377S9.624,6.405,9.624,6.613v3.01H6.613c-0.208,0-0.376,0.168-0.376,0.376s0.168,0.376,0.376,0.376h3.011v3.01c0,0.208,0.168,0.378,0.376,0.378s0.376-0.17,0.376-0.378v-3.01h3.011c0.207,0,0.377-0.168,0.377-0.376S13.595,9.624,13.388,9.624z M10,1.344c-4.781,0-8.656,3.875-8.656,8.656c0,4.781,3.875,8.656,8.656,8.656c4.781,0,8.656-3.875,8.656-8.656C18.656,5.219,14.781,1.344,10,1.344z M10,17.903c-4.365,0-7.904-3.538-7.904-7.903S5.635,2.096,10,2.096S17.903,5.635,17.903,10S14.365,17.903,10,17.903z" ></path>
+                </SvgIcon>
                 </Button>
-            </TableCell>
+       </TableCell>
             
             
       </TableRow>
-     </Box>
-     </Box>
+       { /*</Box>*/ }
+   
       
      
 <TableContainer  sx={{ border: 1 }}  component={Paper}>
@@ -158,12 +167,12 @@ const TableFilter = () => {
              
             >
               <TableCell component="th" scope="row">
-                {row.id}
+                {row.discount_id}
               </TableCell>
               <TableCell align="center" 
-                    >{row.name}</TableCell>
-              <TableCell align="center">{row.description}</TableCell>
-              <TableCell align="center">{row.type_discount===1?("cupón"):("descuento")}</TableCell>
+                    >{row.discountName}</TableCell>
+              <TableCell align="center">{row.productName}</TableCell>
+              <TableCell align="center">{row.type_discount===0?("cupón"):("descuento")}</TableCell>
              
               <TableCell aling="center">
            
