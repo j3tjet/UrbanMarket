@@ -27,6 +27,14 @@
   .faq-question {
     
     font-weight: bold;
+    font-size: 30px;
+    font-family: Arial;
     padding-bottom: 15px;
     
+  }
+  .faq-answer{
+    font-family: sans-serif;
+    font-weight: bold;
+    padding-left: 5px;
+
   }
