@@ -3,7 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HelloController;
-
+use App\Http\Controllers\ProductController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -20,5 +20,4 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
-Route::get('/ViewProduct', [ProductController::class, 'create'])->name('create');
-Route::post('/registerProduct', [ProductController::class, 'store'])->name('register');
+Route::post('/create-product', [ProductController::class, 'store']);

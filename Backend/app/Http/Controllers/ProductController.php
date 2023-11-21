@@ -1,7 +1,9 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Validator;
+use DateTime;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -18,41 +20,45 @@ class ProductController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create() //get->endpoint
-    {
-        return view('create');
-    }
-
-    /**
      * Store a newly created resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request) //POST -> endpoint
-    {
-        $request -> validate([
-            'name' => 'required|string|max:255',
-            'code' => 'nullable|string',
-            'descripcion' => 'required|string',
-            'price' => 'required|regex:/^\d+(\.\d{1,2})?$/',
-            'stock' => 'required|integer',
-            'brand' => 'required|string:max100',
-            'provider' => 'nullable|string',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg',
+    {   
+        $product = new Product;
+        $product -> name = $request -> name;
+        $product -> code = $request -> code;
+        $product -> description = $request -> description;
+        $product -> price = $request -> price;
+        $product -> stock = $request -> stock;
+        $product -> brand = $request -> brand;
+        $product -> provider = $request -> provider;
+        $product->image = $request->input('image');
+        if($request->hasfile('image'))
+        {
+            $imagen = $request->file('image');
 
-        ]);
+            if ($imagen->getMimeType() != 'image/jpeg'
+                && $imagen->getMimeType() != 'image/png'
+                && $imagen->getMimeType() != 'image/tiff'
+                && $imagen->getMimeType() != 'image/bmp'
+                && $imagen->getMimeType() != 'image/jpg'
+                )
+            {
+                return 'image';
+            }
+        
 
-
-        Product::create($request->all());
-
-        return redirect()->route('index')->with('success', 'Nuevo producto registrado exitosamente.');
+            $product -> image = base64_encode(file_get_contents($imagen->path()));
+        }
+        $product -> category_id = $request -> category_id;
+        $product -> updated_at = $request -> updated_at;
+        $product -> created_at = $request -> created_at;
+        $product->save();
+        return response()->json(['message' => 'Product created successfully'], 201);
     }
-
     /**
      * Display the specified resource.
      *

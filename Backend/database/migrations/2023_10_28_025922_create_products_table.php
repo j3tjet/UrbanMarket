@@ -22,7 +22,7 @@ class CreateProductsTable extends Migration
             $table->integer('stock');
             $table->string('brand');
             $table->string('provider')->nullable();
-            $table->string('image');
+            $table->string('image')->default('default.jpg');
             $table->foreignId('category_id')->references('id')->on('categories')->onDelete('restrict')->onUpdate('cascade');
             $table->timestamps();
         });
