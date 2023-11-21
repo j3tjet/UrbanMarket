@@ -15,16 +15,6 @@ import {
 } from '@mui/material';
 
 function MiComponente() {
-  
-  const [mostrarCodigo, setMostrarCodigo] = React.useState(false);
-  const [tipoPromocion, setTipoPromocion] = React.useState(null);
-
-  const handleTipoPromocionChange = (event) => {
-    const selectedValue = event.target.value;
-    setTipoPromocion(selectedValue);
-    setMostrarCodigo(selectedValue === 'cupon');
-  };
-
   const handleSubmit = (e) =>{
     e.preventDefault();
     //console.log("Submit")
@@ -35,9 +25,11 @@ function MiComponente() {
         type_discount,
         use_max,
         date_start,
-        value:10,
+        value,
         date_end,
-        cupon:0,
+        discount,
+        cupon,
+        code,
       })
         .then(response => {
           setName('');
@@ -46,7 +38,8 @@ function MiComponente() {
           setDescription('');
           setErrorDescription({ errorD: false, messageD: "" });
           setLimit('');
-          setDiscount('');
+          setValue('');
+          setSelectType('');
           setInitialDate('');
           setFinalDate('');
           setErrorDate({ error: false, message: "" });
@@ -73,25 +66,55 @@ function MiComponente() {
   const [errorName, setErrorName] = React.useState({error:false,message:"",});
   const [description, setDescription] = React.useState('');
   const [errorDescription, setErrorDescription] = React.useState({errorD:false,messageD:""});
-
+  const [tipoPromocion, setTipoPromocion] = React.useState(null);
+  const [mostrarCodigo, setMostrarCodigo] = React.useState(false);
   const [use_max, setLimit] = React.useState('');
-  const [type_discount, setDiscount] = React.useState('');
+  const [value, setValue] = React.useState('');
+  const [code, setCode] = React.useState('');
+  const [type_discount, setSelectType] = React.useState(0);
+  const [date_start, setInitialDate] = React.useState('');
+  const [date_end, setFinalDate] = React.useState('');
+  const [errorDate, setErrorDate] = React.useState({error:false,message:"",});
+  const [discount, setDiscount] = React.useState(0);
+  const [cupon, setCupon] = React.useState(0);
+
   const handleChange = (event) => {
     const inputValue = event.target.value;
     if (/^(?:[1-9]\d*|)$/.test(inputValue)) {
       setLimit(inputValue);
     }
   };
-  const handleChangeDiscount = (event) => {
+  const handleChangeValue = (event) => {
     const inputValue = event.target.value;
     if (/^(?:[1-9]\d*|)$/.test(inputValue)) {
-      setDiscount(inputValue);
+      setValue(inputValue);
     }
   };
 
-  const [date_start, setInitialDate] = React.useState('');
-  const [date_end, setFinalDate] = React.useState('');
-  const [errorDate, setErrorDate] = React.useState({error:false,message:"",});
+  const handleChangeCode = (event) => {
+    const inputValue = event.target.value;
+    if (/^[0-9a-zA-Z]+$/.test(inputValue)) {
+      setCode(inputValue);
+    }
+  };  
+
+  const handleChangeTipoDescuento = (event) => {
+    setSelectType(event.target.value === "Bs" ? 0 : 1);
+  };
+
+  const handleTipoPromocionChange = (event) => {
+    const selectedValue = event.target.value;
+    setTipoPromocion(selectedValue);
+    setMostrarCodigo(selectedValue === 'cupon');
+    
+    if (selectedValue === 'descuento') {
+      setDiscount(1);
+      setCupon(0);
+    } else if (selectedValue === 'cupon') {
+      setCupon(1);
+      setDiscount(0);
+    }
+  };
 
   const handleInitialDateChange = (event) => {
     setInitialDate(event.target.value);
@@ -113,19 +136,23 @@ function MiComponente() {
               <Typography variant="subtitle1">Nombre:</Typography>
             </Grid>
             <Grid item xs={6}>
-              <TextField 
-              onChange={(e) =>{
+            <TextField 
+              value={name}
+              onChange={(e) => {
                 setName(e.target.value);
-                if(name.length>50){
+                if(name.length > 50){
                   setErrorName({error:true,message:"EL titulo excede los 50 caracteres"});
-                }else{
+                } else {
                   setErrorName({error:false,message:"EL titulo no debe exceder los 50 caracteres"});
                 }
               }}
               error={errorName.error}
               helperText={errorName.message}
               required
-              fullWidth size="small" placeholder="Ingrese nombre"/>
+              fullWidth
+              size="small"
+              placeholder="Ingrese nombre"
+              />
             </Grid>
           </Grid>
 
@@ -149,8 +176,8 @@ function MiComponente() {
             </Grid>
             <Grid item xs={4} style={{ marginRight: '4vh'}}>
               <TextField
-                value={type_discount}
-                onChange={handleChangeDiscount}
+                value={value}
+                onChange={handleChangeValue}
                 required
                 fullWidth
                 size="small"
@@ -160,10 +187,12 @@ function MiComponente() {
             </Grid>
             <Grid item xs={1.5}>
               <FormControl fullWidth>
-                <Select style={{ height: '40px' }}>
-                  <MenuItem value=""><em>Selecciona un tipo de descuento</em></MenuItem>
-                  <MenuItem value="Bs">Bs</MenuItem>
-                  <MenuItem value="%">%</MenuItem>
+                <Select style={{ height: '40px' }}
+                value={type_discount} 
+                onChange={handleChangeTipoDescuento}
+                >
+                  <MenuItem value={0}>Bs</MenuItem>
+                  <MenuItem value={1}>%</MenuItem>
                 </Select>
               </FormControl>
             </Grid>
@@ -230,15 +259,16 @@ function MiComponente() {
               <Typography variant="subtitle1">Descripción:</Typography>
             </Grid>
             <Grid item xs={6}>
-              <TextField
-              onChange={(e) =>{
-                setDescription(e.target.value);
-                if(description.length>2000){
-                  setErrorDescription({errorD:true,messageD:"El titulo excede 2000 caracteres"});
-                }else{
-                  setErrorDescription({errorD:false,messageD:"El titulo no debe exceder 2000 caracteres"});
-                }
-              }}
+            <TextField
+                value={description}
+                onChange={(e) => {
+                  setDescription(e.target.value);
+                  if(description.length > 2000){
+                    setErrorDescription({errorD:true,messageD:"El titulo excede 2000 caracteres"});
+                  } else {
+                    setErrorDescription({errorD:false,messageD:"El titulo no debe exceder 2000 caracteres"});
+                  }
+                }}
                 error={errorDescription.errorD}
                 helperText={errorDescription.messageD}
                 required
@@ -247,7 +277,8 @@ function MiComponente() {
                 placeholder="Ingrese descripción"
                 multiline
                 rows={5}
-              />
+                />
+
             </Grid>
           </Grid>
 
@@ -273,30 +304,30 @@ function MiComponente() {
               <Typography variant="subtitle1">Tipo de promoción:</Typography>
             </Grid>
             <Grid item xs={6} container flexDirection="row">
-              <FormControl component="fieldset">
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      checked={tipoPromocion === 'descuento'}
-                      onChange={handleTipoPromocionChange}
-                      value="descuento"
-                    />
-                  }
-                  label="Descuento"
-                />
-              </FormControl>
-              <FormControl component="fieldset">
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      checked={tipoPromocion === 'cupon'}
-                      onChange={handleTipoPromocionChange}
-                      value="cupon"
-                    />
-                  }
-                  label="Cupón"
-                />
-              </FormControl>
+            <FormControl component="fieldset">
+               <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={tipoPromocion === 'descuento'}
+                    onChange={handleTipoPromocionChange}
+                    value="descuento"
+                  />
+                }
+                label="Descuento"
+               />
+             </FormControl>
+             <FormControl component="fieldset">
+               <FormControlLabel
+                control={
+                  <Checkbox
+                    checked={tipoPromocion === 'cupon'}
+                    onChange={handleTipoPromocionChange}
+                    value="cupon"
+                  />
+                }
+                label="Cupón"
+               />
+             </FormControl>
             </Grid>
           </Grid>
 
@@ -307,6 +338,8 @@ function MiComponente() {
               </Grid>
               <Grid item xs={6}>
                 <TextField
+                  value={code}
+                  onChange={handleChangeCode}
                   required
                   fullWidth
                   size="small"
