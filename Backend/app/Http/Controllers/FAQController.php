@@ -68,4 +68,15 @@ class FAQController extends Controller
             return response()->json(['mensaje' => 'Error desconocido: ' . $e->getMessage(), 'error' => true]);
         }
     }
+
+    public function delete($id)
+    {
+        try {
+            $faq =frequently_asked_questions::find($id);
+            $faq->delete();
+            return response()->json(['mensaje' => 'Eliminado exitosamente', 'error' => false]);
+        } catch (QueryException $e) {
+            return $e->getMessage();
+        }
+    }
 }

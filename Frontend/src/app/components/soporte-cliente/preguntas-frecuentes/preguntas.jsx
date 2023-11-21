@@ -1,9 +1,11 @@
 // components/FAQ.js
 // import axios from 'axios';
-import axios from "../../../axios/interceptor";
+import axiosInterceptorInstance from "../../../axios/interceptor";
 import styles from "./preguntas.css";
 import { useEffect, useState } from "react";
 import Modal from "../editar-pregunta";
+import { Button } from "@mui/material";
+import DeleteIcon from '@mui/icons-material/Delete';
 
 const FAQ = ({ faqs }) => {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -17,6 +19,21 @@ const FAQ = ({ faqs }) => {
           </div>
           <div className="faq-question">{faqs.title}</div>
           <div className="faq-answer">{faqs.answer}</div>
+          <div>
+            <Button sx={'color:red'} aria-label="delete" onClick={()=>{
+              const apiUrl = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
+              axiosInterceptorInstance.delete(apiUrl+"/"+faqs.id)
+                .then(response => {
+                    console.log('Pregunta frecuente creada exitosamente:', response.data);
+                    window.location.reload();
+                })
+                .catch(error => {
+                    console.error('Error al crear la pregunta frecuente:', error);
+                });
+            }}>
+              <DeleteIcon />
+            </Button>
+          </div>
         </div>
       ))}
     </div>

@@ -28,3 +28,4 @@ Route::post('/agregar-pregunta',[FAQController::class, "store"]);
 Route::get('/faqs',[FAQController::class, "getFaq"]);
 
 Route::post('/editar-pregunta/{id}',[FAQController::class, "update"]);
+Route::delete('/{id}',[FAQController::class, "delete"]);
