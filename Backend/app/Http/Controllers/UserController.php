@@ -89,9 +89,5 @@ class UserController extends Controller
         return $user;
     }
   
-    public function profile() {
-        $users = User::all();
-        return response()->json($users);
-    }
 }
 
