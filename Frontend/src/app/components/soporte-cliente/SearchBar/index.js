@@ -4,32 +4,35 @@ import IconButton from "@mui/material/IconButton";
 import SearchIcon from "@mui/icons-material/Search";
 import React, { useState } from 'react';
 
-export default function SearchBar({ faqs, setfaqs,initialData }) {
+export default function SearchBar({ faqs, setFaqs,initialData }) {
   const [searchTerm, setSearchTerm] = useState('')
   
   const handleSearch = (event) => {
     const value = event.target.value;
-    setSearchTerm(value)
+    setSearchTerm(value);
+  
     if (value === '') {
-      setfaqs(initialData);
+      setFaqs(initialData);
     } else {
-    const filterQuestions = faqs.filter(quest => {
-      const questionLowerCase = quest.question.toLowerCase();
-      const searchLetters = new Set(value.toLowerCase());
-      for (const letter of searchLetters) {
-        if (!questionLowerCase.includes(letter)) {
-          return false; 
+      const searchWords = value.toLowerCase().split(' ');
+  
+      const filterQuestions = faqs.filter(quest => {
+        const questionWords = quest.title.toLowerCase().split(' ');
+  
+        for (const word of searchWords) {
+          if (!questionWords.some(questionWord => questionWord.includes(word))) {
+            return false;
+          }
         }
-      }
-      return true; 
-    });
-    
-    
-    setfaqs(filterQuestions)
+        return true;
+      });
+  
+      setFaqs(filterQuestions);
     }
   };
+  
   return (
-    <Box sx={{ display: "flex", padding: "0.5rem" }}>
+    <Box sx={{ display: "flex", padding: "0.5rem", margin:'5rem'}}>
       <IconButton type="submit" aria-label="search">
         <SearchIcon style={{ fill: "rgb(51,87,155)" }} />
       </IconButton>

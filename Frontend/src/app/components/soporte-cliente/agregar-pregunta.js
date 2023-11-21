@@ -1,9 +1,9 @@
 import * as React from 'react';
 import axiosInterceptorInstance from '../../axios/interceptor'
-import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Modal from '@mui/material/Modal';
+import Box from '@mui/material/Box';
 import { TextareaAutosize as BaseTextareaAutosize } from '@mui/base/TextareaAutosize';
 import { styled } from '@mui/system';
 import AddIcon from '@mui/icons-material/Add';
@@ -78,9 +78,11 @@ export default function BasicModal() {
 
   return (
     <div>
+      <Box sx={{margin:'5rem'}}>
       <Button onClick={handleOpen} startIcon={<AddIcon />}>
         Agregar
       </Button>
+      </Box>
       <Modal
         open={open}
         onClose={handleClose}
