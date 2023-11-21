@@ -7,8 +7,7 @@ import BackdropRegister from "./backdrop";
 import AlertDialogRegister from "./alertDialog";
 import { REGISTER_MESSAGES } from "../constants/registermessages";
 import { ENDPOINTS } from "../constants/endpoints";
-import { useRouter } from "next/router";
-import { red } from "@mui/material/colors";
+import { useRouter } from "next/navigation";
 
 export default function RegisterPage() {
     const router = useRouter();

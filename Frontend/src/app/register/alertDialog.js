@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Button, Dialog, DialogActions, DialogTitle, DialogContent, DialogContentText } from "@mui/material";
 
 export default function AlertDialogRegister({ handleClose, text, openDialog}) {
