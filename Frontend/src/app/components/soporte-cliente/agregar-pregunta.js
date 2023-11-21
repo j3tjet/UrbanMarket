@@ -160,11 +160,10 @@ function ChildModal(props) {
     padding: "5px 20px 13px 20px",
     background: "#fff",
     borderRadius:"5px"}}>
-          <h2 id="child-modal-title">{error?"Error":"Creardo Exitosamente"}</h2>
+          <h2 id="child-modal-title">{error?"Error":"Creado Exitosamente"}</h2>
 
           <Button variant="contained" color={error?"error":"success"}onClick={()=>{
-            handleClose();
-            props.handleClose();
+            window.location.reload();
           }}>ok</Button>
         </Box>
       </Modal>
