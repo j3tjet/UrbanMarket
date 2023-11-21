@@ -1,6 +1,6 @@
 import { Badge, IconButton, Tooltip } from '@mui/material';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import Link from 'next/link';
+// import Link from 'next/link';
 export default function Cart({ itemCount = 1 }) {
     return (
         <IconButton>
