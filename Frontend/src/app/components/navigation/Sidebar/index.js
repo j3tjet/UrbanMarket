@@ -2,11 +2,44 @@ import { Box, Divider, Drawer, IconButton, ListItemButton, ListItem, ListItemIco
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import Link from "next/link";
 import SellIcon from '@mui/icons-material/Sell';
+import PeopleIcon from '@mui/icons-material/People';
+import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
+import InventoryIcon from '@mui/icons-material/Inventory';
+import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import { useRouter } from 'next/navigation'
 
 export default function Sidebar({ open, handleDrawerState }) {
     const drawerWidth = "200px";
     const router = useRouter();
+
+    const reportingOptions = [
+        {
+            optionName: "Usuarios",
+            icon: ManageAccountsIcon,
+            route: ""
+        },
+        {
+            optionName: "Clientes",
+            icon: PeopleIcon,
+            route: "/reportes/clientes"
+        },
+        {
+            optionName: "Ventas",
+            icon: SellIcon,
+            route: ""
+        },
+        {
+            optionName: "Inventarios",
+            icon: InventoryIcon,
+            route: ""
+        },
+        {
+            optionName: "Ingresos",
+            icon: AttachMoneyIcon,
+            route: ""
+        },
+    ];
+
     return (
         <Drawer
             variant="permanent"
@@ -29,28 +62,30 @@ export default function Sidebar({ open, handleDrawerState }) {
 
             {open && <Typography sx={{ margin: '0.2rem' }}>Administracion y Analisis</Typography>}
             <ListItem disablePadding sx={{ display: 'block' }}>
-                    <ListItemButton
-                        sx={{
-                            minHeight: 48,
-                            justifyContent: open ? 'initial' : 'center',
-                            px: 2.5,
-                        }}
-                        //Use the onClick to navigate to the page
-                        //onClick={() => { router.push('/sales') }}
-                    >
-
-                        <ListItemIcon
+                {reportingOptions.map(option => {
+                    return (
+                        <ListItemButton
                             sx={{
-                                minWidth: 0,
-                                mr: open ? 3 : 'auto',
-                                justifyContent: 'center',
+                                minHeight: 48,
+                                justifyContent: open ? 'initial' : 'center',
+                                px: 2.5,
                             }}
+                            //Use the onClick to navigate to the page
+                            onClick={() => { router.push(option.route) }}
                         >
-                            <SellIcon />
-                        </ListItemIcon>
-
-                        <ListItemText sx={{ opacity: open ? 1 : 0 }} >Ventas</ListItemText>
-                    </ListItemButton>
+                            <ListItemIcon
+                                sx={{
+                                    minWidth: 0,
+                                    mr: open ? 3 : 'auto',
+                                    justifyContent: 'center',
+                                }}
+                            >
+                                <option.icon />
+                            </ListItemIcon>
+                            <ListItemText sx={{ opacity: open ? 1 : 0 }} >{option.optionName}</ListItemText>
+                        </ListItemButton>
+                    );
+                })}
             </ListItem>
             <Divider />
         </Drawer>

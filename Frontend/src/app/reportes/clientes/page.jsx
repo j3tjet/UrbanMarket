@@ -22,9 +22,7 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import dayjs from 'dayjs';
 import Grid from '@mui/material/Grid';
 import { visuallyHidden } from '@mui/utils';
-import jsPDF from 'jspdf';
-import 'jspdf-autotable';
-
+import pdf from '../pdfGenerator';
 
 const Reports = () => {
     const [order, setOrder] = React.useState('desc');
@@ -103,9 +101,10 @@ const Reports = () => {
         if (text === "") {
             matchData = sourceData;
         } else {
+            let useData = [];
             matchData = sourceData.filter(client => {
-                let clientName = client.name.toLowerCase();
-                return clientName.includes(text.toLowerCase())
+                let clientData = client.name.toLowerCase() + " " + client.email.toLowerCase();
+                return clientData.includes(text.toLowerCase())
             });
         }
         setData(matchData);
@@ -252,27 +251,23 @@ const Reports = () => {
     };
     
     const generatePdf = () => {
-        const doc = new jsPDF();
-        const tableColumn = ["Nombre", "E-mail", "Celular", "Cant. Compras", "# Productos", "Total", "Categoria"];
-        const tableRows = [];
-
-        data.forEach(client => {
-            const clientData = [
-                client.name,
-                client.email,
-                client.phone,
-                client.numBuys,
-                client.totalProducts,
-                client.total,
-                client.category
-            ];
-            tableRows.push(clientData);
-        });
-        doc.text("Reporte de Clientes", 14, 15);
-        doc.text(`Fecha inicio: ${startDate}`, 14, 25);
-        doc.text(`Fecha fin: ${endDate}`, 80, 25);       
-        doc.autoTable(tableColumn, tableRows, { startY: 40 });
-        doc.save("reporte_clientes.pdf");
+        let pdfInfo = {title: "Reporte de clientes", fileName: "reporte_clientes"};
+        let filters = [
+            {
+                name: "Fecha inicio",
+                value: startDate
+            },
+            {
+                name: "Fecha fin",
+                value: endDate
+            },
+            {
+                name: "Fecha fin",
+                value: endDate
+            },
+        ];
+        const tableHeads = ["Nombre", "E-mail", "Celular", "Cant. Compras", "# Productos", "Total", "Categoria"];
+        pdf(pdfInfo, filters, tableHeads, data);
     };
     
     return (
