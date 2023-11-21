@@ -28,9 +28,6 @@ Route::get('/hello', [HelloController::class, 'hello']);
 
 
 Route::prefix('/reporting')->group(function () {
-    Route::get('/sale/{startDate}/{endDate}', [ReportingController::class, 'getSalesReport']);
-    Route::get('/inventary/{startDate}/{endDate}', [ReportingController::class, 'getInventoryReport']);
-    Route::get('/user/{startDate}/{endDate}', [ReportingController::class, 'getUserReport']);
     Route::get('/economicReport', [ReportingController::class, 'getEconomicReport']);
     Route::get('/ordersYears', [ReportingController::class, 'getOrdersYears']);
 });

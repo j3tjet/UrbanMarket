@@ -17,31 +17,6 @@ class ReportingController extends Controller
         return view('reporting.index');
     }
 
-    public function getSalesReport($startDate, $endDate)
-    {
-        $sales = Order::with('selectionDetails.product', 'user')
-            ->whereBetween('created_at', [$startDate, $endDate])
-            ->get();
-        return response()->json($sales);
-    }
-
-    public function getInventoryReport($startDate, $endDate)
-    {
-        $inventories = Product::with(['inventories', 'selectionDetails.order' => function ($query) use ($startDate, $endDate) {
-            $query->where('payment_status', 1)
-                ->whereBetween('created_at', [$startDate, $endDate]);
-        }])->get();
-        return response()->json($inventories);
-    }
-
-    public function getUserReport($startDate, $endDate)
-    {
-        $users = User::with(['orders' => function ($query) use ($startDate, $endDate) {
-            $query->where('payment_status', 1)
-                ->whereBetween('created_at', [$startDate, $endDate]);
-        }])->get();
-        return response()->json($users);
-    }
     public function getEconomicReport(Request $request)
     {
         $typeReport = $request['typeReport'];
@@ -51,11 +26,19 @@ class ReportingController extends Controller
             $data = $typeReport == 'month'
                 ? $this->getEconomicReportForMonth($year)
                 : $this->getEconomicReportForYear();
-            $res = ['success' => true, 'data' => $data];
+            $res = ['success' => true, 'data' => $data, 'total'=> $this->getTotal($data)];
         } catch (Error $e) {
             $res = ['success' => false, 'error' => $e];
         }
         return $res;
+    }
+    private function getTotal($data)
+    {
+        $total = 0;
+        foreach($data as $d){
+            $total += $d['total'];
+        }
+        return $total;
     }
 
     private function getEconomicReportForYear()
