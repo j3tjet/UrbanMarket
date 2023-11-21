@@ -23,12 +23,13 @@ function EconomicReport(){
    const [availableYears, setAvailableYears] = useState([]);
    const [yearSelected, setYearSelected] = useState();
    const [typeReport, setTypeReport] = useState('month');
+   const [total, setTotal] = useState();
    const getData = async (params={}) =>{
-         const res =  await axiosInterceptorInstance.get(ENDPOINTS.economicReport,{params:params});
-         if(res.status === 200){
-            console.log(res.data.data);
-            setData(res.data.data);
-         }
+      const res =  await axiosInterceptorInstance.get(ENDPOINTS.economicReport,{params:params});
+      if(res.status === 200){
+         setData(res.data.data);
+         setTotal(res.data.total);
+      }
    }
    const getAvailableYears = async () =>{
       const res = await axiosInterceptorInstance.get(ENDPOINTS.ordersYear);
@@ -49,8 +50,8 @@ function EconomicReport(){
    
    return(
    <>
-   <Container maxWidth={'lg'}>
-   <Stack spacing={5}>
+   <Container maxWidth={'lg'} sx={{paddingLeft:'200px'}}>
+   <Stack spacing={5} marginTop={'64px'}>
       <Typography variant="h4">Reporte de Ingresos</Typography>
       <Stack direction={'row'} spacing={3}>
          <Select label='Tipo de informe' defaultValue={'month'} onChange={(e)=>setTypeReport(e.target.value)}>
@@ -70,7 +71,7 @@ function EconomicReport(){
             </Select>
          }
       </Stack>
-      <TableContainer sx={{borderWidth:'2px',borderStyle:'groove',width:'80%'}} >
+      <TableContainer sx={{borderWidth:'2px',borderStyle:'groove'}} >
          <Table sx={{}}>
             <TableHead sx={{backgroundColor:'#C4C4C4'}}>
                <TableRow >
@@ -86,8 +87,8 @@ function EconomicReport(){
                {
                   data.map((element,index)=>(
                      <TableRow key={index}>
-                        <TableCell sx={{ textAlign: 'center' }}>{typeReport==='month'?MONTHS[element.month]:element.year}</TableCell>
-                        <TableCell sx={{ textAlign: 'center' }}>{element.total}</TableCell>
+                        <TableCell sx={{ textAlign: 'center' }}>{typeReport==='month'?MONTHS[element.month-1]:element.year}</TableCell>
+                        <TableCell sx={{ textAlign: 'center' }}>{`${element.total} Bs`}</TableCell>
                      </TableRow>
                   ))
                }
@@ -95,7 +96,12 @@ function EconomicReport(){
             </TableBody>
          </Table>
       </TableContainer>
-      <Box></Box>
+         <Box alignSelf={'end'} sx={{ backgroundColor:'#C4C4C4',padding:'20px'}}>
+            <Typography fontWeight={'25px'}>
+               {'Total:    '}
+               {`     ${total} Bs`}
+            </Typography>
+         </Box>
    </Stack>
    </Container>
    </>
