@@ -8,11 +8,10 @@ function Profile() {
 	const [userData, setUserData] = useState(null);
 
 	useEffect(() => {
-		axiosInterceptorInstance.get('/profile')
-			.then(res => {
-				setUserData(res.data[1]); // it will have the current user, depending on login
-			})
-			.catch(err => console.error(err))
+		const {user} = JSON.parse(localStorage.getItem('user'));
+		console.log(user);
+		console.log(typeof user.name);
+		setUserData(user?.id ? user : null);
 	}, []);
 
 	return (
