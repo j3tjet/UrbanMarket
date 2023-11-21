@@ -11,10 +11,12 @@ import {
    Stack,
    Typography,
    Container,
+   Box
  } from "@mui/material";
- import axiosInterceptorInstance from "@/app/axios/interceptor";
+import axiosInterceptorInstance from "@/app/axios/interceptor";
 import { useEffect, useState } from "react";
 import { ENDPOINTS } from "@/app/constants/endpoints";
+import { MONTHS } from "@/app/constants/months";
 
 function EconomicReport(){
    const [data, setData] = useState([]);
@@ -68,14 +70,14 @@ function EconomicReport(){
             </Select>
          }
       </Stack>
-      <TableContainer >
-         <Table>
-            <TableHead>
-               <TableRow>
-                  <TableCell>
+      <TableContainer sx={{borderWidth:'2px',borderStyle:'groove',width:'80%'}} >
+         <Table sx={{}}>
+            <TableHead sx={{backgroundColor:'#C4C4C4'}}>
+               <TableRow >
+                  <TableCell sx={{ textAlign: 'center' }}>
                      {typeReport==='month'?'Mes':'Año'}
                   </TableCell>
-                  <TableCell>
+                  <TableCell sx={{ textAlign: 'center' }}>
                      {'Subtotal'}
                   </TableCell>
                </TableRow>
@@ -84,8 +86,8 @@ function EconomicReport(){
                {
                   data.map((element,index)=>(
                      <TableRow key={index}>
-                        <TableCell>{typeReport==='month'?element.month:element.year}</TableCell>
-                        <TableCell>{element.total}</TableCell>
+                        <TableCell sx={{ textAlign: 'center' }}>{typeReport==='month'?MONTHS[element.month]:element.year}</TableCell>
+                        <TableCell sx={{ textAlign: 'center' }}>{element.total}</TableCell>
                      </TableRow>
                   ))
                }
@@ -93,6 +95,7 @@ function EconomicReport(){
             </TableBody>
          </Table>
       </TableContainer>
+      <Box></Box>
    </Stack>
    </Container>
    </>
