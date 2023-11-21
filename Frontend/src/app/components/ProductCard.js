@@ -1,9 +1,23 @@
 import React from 'react';
-import { useCart } from './CartContext';
+import { useCart } from '../contexts/CartContext';
 import { Card, CardMedia, CardContent, CardActions, Button, Typography } from '@mui/material';
 
 const ProductCard = ({ product }) => {
-    const { addToCart } = useCart();
+    const { cartItems, addToCart } = useCart();
+
+    const handleAddToCart = () => {
+        const existingProduct = cartItems.find(item => item.id === product.id);
+        
+        if (existingProduct) {
+            if (existingProduct.quantity < product.stockAmount) {
+                addToCart(product);
+            } else {
+                alert("No hay suficiente stock disponible");
+            }
+        } else {
+            addToCart(product);
+        }
+    };
 
     return (
         <Card className="product-card" sx={{ maxWidth: 345, m: 2 }}>
@@ -25,7 +39,7 @@ const ProductCard = ({ product }) => {
                 </Typography>
             </CardContent>
             <CardActions>
-                <Button size="small" onClick={() => addToCart(product)}>
+                <Button size="small" onClick={handleAddToCart}>
                     Añadir al Carrito
                 </Button>
             </CardActions>

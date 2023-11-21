@@ -1,7 +1,7 @@
 'use client'
 import React from 'react';
-import ShoppingCart from "./shoppingCart.js";
-import { CartProvider } from './CartContext.js';
+import ShoppingCart from "../components/shoppingCart.js";
+import { CartProvider } from '../contexts/CartContext.js';
 
 export default function CarritoPage() {
         
