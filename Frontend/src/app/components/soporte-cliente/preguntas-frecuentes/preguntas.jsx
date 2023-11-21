@@ -3,6 +3,7 @@
 import axios from '../../../axios/interceptor'
 import styles from './preguntas.css'
 import { useEffect, useState } from 'react';
+import Modal from '../editar-pregunta';
 
 const FAQ = ({faqs}) => {
   const [activeIndex, setActiveIndex] = useState(null);
@@ -16,6 +17,7 @@ const FAQ = ({faqs}) => {
         <div key={faqs.id} className='faq-card'>
           <div className='faq-question'>{faqs.title}</div>
           <div className='faq-answer'>{faqs.answer}</div>
+          <div className='faq-edit'><Modal id={faqs.id} title={faqs.title} answer={faqs.answer}></Modal></div>
         </div>
       ))}
     </div>
