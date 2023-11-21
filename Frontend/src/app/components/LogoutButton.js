@@ -1,19 +1,14 @@
-
-import React from 'react';
-import {MenuItem } from "@mui/material"
+import { MenuItem } from "@mui/material"
 import axiosInterceptorInstance from '../axios/interceptor';
+import { ENDPOINTS } from "../constants/endpoints";
+
 
 const LogoutButton = () => {
   const handleLogout = async () => {
     try {
-      const token = localStorage.getItem('token');
-      const headers = {
-        Authorization: `Bearer ${token}`,
-      };
-      await axiosInterceptorInstance.post('/logout', {}, { headers });
-      console.log('Logout successful');
+      axiosInterceptorInstance.post(ENDPOINTS.logout);
     } catch (error) {
-      console.error('Error during logout:', error);
+
     }
   };
 
