@@ -44,7 +44,6 @@ Route::get('/profile', [UserController::class, 'profile']);
 
 
 Route::controller(AuthController::class)->group(function (){
-    Route::get('/login', 'index');
     Route::post('/login', 'login');
 });
 
