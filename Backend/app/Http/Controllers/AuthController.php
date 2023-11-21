@@ -35,7 +35,6 @@ class AuthController extends Controller
         return response([
             'message' => 'Success',
             'token' => $token,
-            'user' => $user,
         ]);
     }  
     public function user(){
