@@ -7,10 +7,10 @@ import BackdropRegister from "./backdrop";
 import AlertDialogRegister from "./alertDialog";
 import { REGISTER_MESSAGES } from "../constants/registermessages";
 import { ENDPOINTS } from "../constants/endpoints";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 
 export default function RegisterPage() {
-
+    const router = useRouter();
     const initialValues = {
         name: '',
         email: '',
@@ -99,7 +99,7 @@ export default function RegisterPage() {
             .finally(() => {
                 handleCloseBackdrop();
                 setOpenDialog(true);
-                useRouter().push('/login');
+                redirectToLogin();
             });
     }
 
@@ -107,6 +107,10 @@ export default function RegisterPage() {
     const handleSubmit = (event) => {
         event.preventDefault();
         validateAll();
+    }
+
+    const redirectToLogin = () => {
+        router.push('/login');
     }
 
     return (
@@ -164,7 +168,7 @@ export default function RegisterPage() {
                 value={data.repeatPassword}
             />
             <Typography variant="body1" sx={{ color: '#E4D8D8', margin: '1rem' }} >Ya tienes una cuenta?
-                <Button variant="text" sx={{ "&:hover": { backgroundColor: 'white' } }}>Click aqui</Button>
+                <Button variant="text" onClick={redirectToLogin} sx={{ "&:hover": { backgroundColor: 'white' } }}>Click aqui</Button>
             </Typography>
             <AlertDialogRegister handleClose={handleCloseDialog} openDialog={openDialog} text={text} />
             <BackdropRegister handleClose={handleCloseBackdrop} open={openBackdrop} />
