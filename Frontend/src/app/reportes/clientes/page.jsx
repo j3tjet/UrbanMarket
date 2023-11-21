@@ -22,6 +22,9 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import dayjs from 'dayjs';
 import Grid from '@mui/material/Grid';
 import { visuallyHidden } from '@mui/utils';
+import jsPDF from 'jspdf';
+import 'jspdf-autotable';
+
 
 const Reports = () => {
     const [order, setOrder] = React.useState('desc');
@@ -247,7 +250,31 @@ const Reports = () => {
     const handleChangeDense = (event) => {
         setDense(event.target.checked);
     };
+    
+    const generatePdf = () => {
+        const doc = new jsPDF();
+        const tableColumn = ["Nombre", "E-mail", "Celular", "Cant. Compras", "# Productos", "Total", "Categoria"];
+        const tableRows = [];
 
+        data.forEach(client => {
+            const clientData = [
+                client.name,
+                client.email,
+                client.phone,
+                client.numBuys,
+                client.totalProducts,
+                client.total,
+                client.category
+            ];
+            tableRows.push(clientData);
+        });
+        doc.text("Reporte de Clientes", 14, 15);
+        doc.text(`Fecha inicio: ${startDate}`, 14, 25);
+        doc.text(`Fecha fin: ${endDate}`, 80, 25);       
+        doc.autoTable(tableColumn, tableRows, { startY: 40 });
+        doc.save("reporte_clientes.pdf");
+    };
+    
     return (
         <Container style={{ marginTop: "10vh" }}>
             <Box sx={{ width: '100%' }}>
@@ -348,7 +375,7 @@ const Reports = () => {
                         label="Espaciado de filas denso"
                         style={{ width: '88%' }}
                     />
-                    <Button variant="outlined">Generar PDF</Button>
+                    <Button variant="outlined" onClick={generatePdf}>Generar PDF</Button>
                 </Box>
             </Box>
         </Container>
