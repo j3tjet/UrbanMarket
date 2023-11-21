@@ -29,8 +29,6 @@ Route::controller(UserController::class)->group(function (){
     Route::put('/user/{id}', 'update');
     Route::delete('/user/{id}', 'destroy');
 });
-Route::get('/profile', [UserController::class, 'profile']);
-
 
 Route::controller(AuthController::class)->group(function (){
     Route::get('/login', 'index');

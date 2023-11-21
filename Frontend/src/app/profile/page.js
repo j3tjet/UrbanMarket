@@ -2,15 +2,12 @@
 import { useEffect, useState } from 'react';
 import { Typography, Box } from '@mui/material';
 import TextAvatar from '../components/TextAvatar';
-import axiosInterceptorInstance from '../axios/interceptor';
 
 function Profile() {
 	const [userData, setUserData] = useState(null);
 
 	useEffect(() => {
-		const {user} = JSON.parse(localStorage.getItem('user'));
-		console.log(user);
-		console.log(typeof user.name);
+		const { user } = JSON.parse(localStorage.getItem('user'));
 		setUserData(user?.id ? user : null);
 	}, []);
 
