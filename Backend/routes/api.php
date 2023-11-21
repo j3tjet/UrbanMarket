@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HelloController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\ReportingController;
 
 /*
@@ -27,3 +28,12 @@ Route::prefix('/reporting')->group(function () {
     Route::get('/inventary/{startDate}/{endDate}', [ReportingController::class, 'getInventoryReport']);
     Route::get('/user/{startDate}/{endDate}', [ReportingController::class, 'getUserReport']);
 });
+Route::controller(UserController::class)->group(function (){
+    Route::get('/user', 'index');
+    Route::post('/user', 'store');
+    Route::get('/user/{id}', 'show');
+    Route::put('/user/{id}', 'update');
+    Route::delete('/user/{id}', 'destroy');
+});
+Route::get('/profile', [UserController::class, 'profile']);
+
