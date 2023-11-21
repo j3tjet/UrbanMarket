@@ -1,34 +1,66 @@
 "use client"
 import { Container, Typography, Paper, TextField, Button, Grid, Box, Select, MenuItem, InputLabel, Input } from '@mui/material';
 import { useState } from 'react';
-
+import { ENDPOINTS } from '../constants/endpoints';
+import axiosInterceptorInstance from '../axios/interceptor';
 function ProductRegistration() {
-  const [producto, setProducto] = useState({
-    nombre: '',
-    marca: '',
-    precio: '',
-    categoria: '',
-    codigo: '',
-    imagenProducto: null,
-    descripcion: '',
+  const [product, setProduct] = useState({
+    name: '',
+    code: '',
+    description:'',
+    price:0,
+    stock:0,
+    brand:'',
+    provider:'',
+    image:'',
+    category_id:0,
+    updated_at:"2023-10-30",
+    created_at:"2023-10-30"
   });
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
     
     // Si es un campo de archivo, actualiza la imagenProducto
-    if (name === 'imagenProducto') {
-      setProducto((prevProducto) => ({ ...prevProducto, [name]: files[0] }));
+    if (name === 'image') {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+
+      reader.onload = function () {
+        const base64String = reader.result.split(",")[1];
+        setProduct((prevProducto) => ({
+          ...prevProducto,
+          [name]: base64String,
+        }));
+      };
+
+      reader.readAsDataURL(file);
     } else {
-      setProducto((prevProducto) => ({ ...prevProducto, [name]: value }));
+      setProduct((prevProducto) => ({ ...prevProducto, [name]: value }));
     }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     // Aquí puedes realizar la lógica para enviar los datos del producto al servidor
-    console.log('Datos del nuevo producto:', producto);
+    console.log('Datos del nuevo producto:', product);
     // También puedes agregar aquí la lógica para redirigir a la página de detalles del producto, etc.
+    axiosInterceptorInstance.post(ENDPOINTS.registerProduct, 
+      {name: product.name,
+      code: product.code,
+      description: product.description,
+      price: product.price,
+      stock:product.stock,
+      brand:product.brand,
+      provider:product.provider,
+      image:"imagen",
+      category_id:product.category_id,
+      updated_at:"2023-10-30",
+      created_at:"2023-10-30"}
+      )
+    .then(() => {
+  
+    })
   };
 
   return (
@@ -43,51 +75,51 @@ function ProductRegistration() {
             <Grid item xs={6}>
               <TextField
                 label="Nombre de producto"
-                name="nombre"
+                name="name"
                 fullWidth
                 margin="normal"
                 variant="outlined"
-                value={producto.nombre}
+                value={product.name}
                 onChange={handleChange}
                 sx={{ marginBottom: 0 }}
               />
               <TextField
                 label="Código de producto"
-                name="codigo"
+                name="code"
                 fullWidth
                 margin="normal"
                 variant="outlined"
-                value={producto.codigo}
+                value={product.code}
                 onChange={handleChange}
                 sx={{ marginBottom: 0 }}
               />
               <TextField
                 label="Precio de producto"
-                name="precio"
+                name="price"
                 fullWidth
                 margin="normal"
                 variant="outlined"
-                value={producto.precio}
+                value={product.price}
                 onChange={handleChange}
                 sx={{ marginBottom: 0 }}
               />
               <TextField
                 label="Marca de producto"
-                name="marca"
+                name="brand"
                 fullWidth
                 margin="normal"
                 variant="outlined"
-                value={producto.marca}
+                value={product.brand}
                 onChange={handleChange}
                 sx={{ marginBottom: 0 }}
               />
               <TextField
                 label="Proveedor"
-                name="proveedor"
+                name="provider"
                 fullWidth
                 margin="normal"
                 variant="outlined"
-                value={producto.proveedor}
+                value={product.provider}
                 onChange={handleChange}
                 sx={{ marginBottom: 0 }}
               />
@@ -96,16 +128,16 @@ function ProductRegistration() {
               <Select
                 labelId="categoria-label"
                 id="categoria"
-                name="categoria"
+                name="category_id"
                 fullWidth
-                value={producto.categoria}
+                value={product.category_id}
                 onChange={handleChange}
                 label="Categoría"
                 sx={{ marginBottom: 0 }}
               >
-                <MenuItem value="electronica">Electrónica</MenuItem>
-                <MenuItem value="ropa">Ropa</MenuItem>
-                <MenuItem value="hogar">Hogar</MenuItem>
+                <MenuItem value="1">Electrónica</MenuItem>
+                <MenuItem value="1">Ropa</MenuItem>
+                <MenuItem value="1">Hogar</MenuItem>
               </Select>
               
             </Grid>
@@ -116,7 +148,7 @@ function ProductRegistration() {
                 <Input
                     type="file"
                     accept="image/*"
-                    name="imagenProducto"
+                    name="image"
                     onChange={handleChange}
                     sx={{ marginTop: 1, marginBottom: 1 }}
                 />
@@ -126,11 +158,11 @@ function ProductRegistration() {
               </Box>
               <TextField
                 label="Cantidad"
-                name="cantidad"
+                name="stock"
                 fullWidth
                 margin="normal"
                 variant="outlined"
-                value={producto.proveedor}
+                value={product.stock}
                 onChange={handleChange}
                 sx={{ marginBottom: 0 }}
               />
@@ -139,13 +171,13 @@ function ProductRegistration() {
             <Grid item xs={12}>
               <TextField
                 label="Descripción"
-                name="descripcion"
+                name="description"
                 fullWidth
                 multiline
                 rows={2}
                 margin="normal"
                 variant="outlined"
-                value={producto.descripcion}
+                value={product.description}
                 onChange={handleChange}
                 sx={{ marginTop: 0.5 }}
               />
