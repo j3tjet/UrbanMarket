@@ -29,7 +29,7 @@ export default function Page() {
   return (
     <Box sx={ {margin: "10rem"  }}>
     <BasicModal></BasicModal>
-      <SearchBar data={faqs} setData={setFaqs} initialData={data} />
+      <SearchBar faqs={faqs} setFaqs={setFaqs} initialData={data} />
       <FAQ faqs={faqs} />
    </Box>
    

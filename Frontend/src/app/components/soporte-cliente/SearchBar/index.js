@@ -4,15 +4,16 @@ import IconButton from "@mui/material/IconButton";
 import SearchIcon from "@mui/icons-material/Search";
 import React, { useState } from 'react';
 
-export default function SearchBar({ data, setData,initialData }) {
-  const [searchTerm, setSearchTerm]= useState('')
+export default function SearchBar({ faqs, setfaqs,initialData }) {
+  const [searchTerm, setSearchTerm] = useState('')
+  
   const handleSearch = (event) => {
     const value = event.target.value;
     setSearchTerm(value)
     if (value === '') {
-      setData(initialData);
+      setfaqs(initialData);
     } else {
-    const filterQuestions = data.filter(quest => {
+    const filterQuestions = faqs.filter(quest => {
       const questionLowerCase = quest.question.toLowerCase();
       const searchLetters = new Set(value.toLowerCase());
       for (const letter of searchLetters) {
@@ -24,7 +25,7 @@ export default function SearchBar({ data, setData,initialData }) {
     });
     
     
-    setData(filterQuestions)
+    setfaqs(filterQuestions)
     }
   };
   return (
