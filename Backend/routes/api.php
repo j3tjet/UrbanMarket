@@ -22,6 +22,11 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
+Route::get('/profile', [UserController::class, 'profile']);
+Route::controller(AuthController::class)->group(function (){
+    Route::get('/login', 'index');
+    Route::post('/login', 'login');
+});
 Route::controller(UserController::class)->group(function (){
     Route::get('/user', 'index');
     Route::post('/user', 'store');
@@ -33,7 +38,6 @@ Route::get('/profile', [UserController::class, 'profile']);
 
 
 Route::controller(AuthController::class)->group(function (){
-    Route::get('/login', 'index');
     Route::post('/login', 'login');
 });
 
