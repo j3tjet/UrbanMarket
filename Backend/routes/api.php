@@ -20,3 +20,5 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
+Route::get('/ViewProduct', [ProductController::class, 'create'])->name('create');
+Route::post('/registerProduct', [ProductController::class, 'store'])->name('register');

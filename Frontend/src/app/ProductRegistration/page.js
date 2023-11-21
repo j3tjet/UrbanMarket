@@ -34,7 +34,7 @@ function ProductRegistration() {
   return (
     <Container maxWidth="80%" sx={{ marginTop: 4, width: '70%' }}>
       <Paper sx={{ padding: '5%', paddingTop: '2%', paddingBottom: '2%' }}>
-        <Typography variant="h4" gutterBottom>
+        <Typography variant="h1" gutterBottom  sx={{color:'#3B5540', fontSize: '32px'}}>
         Registrar producto
         </Typography>
 
@@ -112,7 +112,7 @@ function ProductRegistration() {
 
             {/* Centro: Cuadro para subir imagen */}
             <Grid item xs={6} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', }}>
-              <Box sx={{ border:'1px solid', padding: '5%', height: '350px'}}>
+              <Box sx={{ border:'1px solid #C4C4C4', padding: '5%', height: '365px', borderRadius: '4px'}}>
                 <Input
                     type="file"
                     accept="image/*"
@@ -124,6 +124,16 @@ function ProductRegistration() {
                     Sube la imagen del producto
                 </Typography>
               </Box>
+              <TextField
+                label="Cantidad"
+                name="cantidad"
+                fullWidth
+                margin="normal"
+                variant="outlined"
+                value={producto.proveedor}
+                onChange={handleChange}
+                sx={{ marginBottom: 0 }}
+              />
             </Grid>
 
             <Grid item xs={12}>
@@ -142,13 +152,13 @@ function ProductRegistration() {
             </Grid>
           </Grid>
 
-          <Box sx={{ marginTop: 2, }}>
-          <Button type="submit" variant="contained" sx={{backgroundColor: '#D33838', borderRadius: '20px', width: '200px', '&:hover': {
+          <Box sx={{ marginTop: 2, width: '100%', display: 'flex', justifyContent: 'space-around' }}>
+          <Button type="submit" variant="contained" sx={{backgroundColor: '#D33838', borderRadius: '15px',height: '50px', width: '200px', '&:hover': {
                 backgroundColor: '#1976D2', // Cambia al color que desees al pasar el mouse
               }, }} >
               Cancelar
             </Button>
-            <Button type="submit" variant="contained" sx={{backgroundColor: '#6788C3', borderRadius: '20px', width: '200px', '&:hover': {
+            <Button type="submit" variant="contained" sx={{backgroundColor: '#6788C3' , borderRadius: '15px',height: '50px', width: '200px', '&:hover': {
                 backgroundColor: '#32569B', // Cambia al color que desees al pasar el mouse
               }, }} >
               Registrar
