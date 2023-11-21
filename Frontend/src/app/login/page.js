@@ -84,7 +84,7 @@ export default function LoginPage() {
             console.log(response);
             const { token } = response.data;
             localStorage.setItem('token', token);
-            localStorage.setItem('user', JSON.stringify(data));
+            localStorage.setItem('user', JSON.stringify(response.data));
 
         }).catch((error) => {
             setText(LOGIN_MESSAGES.errorLogin);
