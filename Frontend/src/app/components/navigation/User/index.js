@@ -1,6 +1,7 @@
 'use client'
 import { Avatar, Icon, IconButton, Menu, MenuItem } from "@mui/material"
 import { useState } from "react";
+import Logout from '../../LogoutButton'
 
 export default function User() {
     const [anchorEl, setAnchorEl] = useState(null);
@@ -53,7 +54,7 @@ export default function User() {
                     anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
                 >
                     <MenuItem onClick={handleClose}>Perfil</MenuItem>
-                    <MenuItem onClick={handleClose}>Cerrar sesión</MenuItem>
+                    <Logout/>
                 </Menu>
             </IconButton>
 
