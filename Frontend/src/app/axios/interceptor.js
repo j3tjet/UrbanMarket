@@ -7,10 +7,7 @@ const axiosInterceptorInstance = axios.create({
 
 axiosInterceptorInstance.interceptors.request.use(
   (config) => {
-        const accessToken = JSON.parse(localStorage.getItem("token"));
-    if (accessToken) {
-      if (config.headers) config.headers.token = accessToken;
-    }
+  
     return config;
   },
   (error) => {

@@ -94,12 +94,11 @@ export default function RegisterPage() {
                 setText(REGISTER_MESSAGES.success);
             })
             .catch((error) => {
-                setText(error.response.data.errors.email[0]);
+
             })
             .finally(() => {
                 handleCloseBackdrop();
                 setOpenDialog(true);
-                useRouter().push('/login');
             });
     }
 

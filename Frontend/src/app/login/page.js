@@ -6,6 +6,7 @@ import axiosInterceptorInstance from "../axios/interceptor";
 import BackdropLogin from "./backdrop";
 import AlertDialogLogin from "./alertDialog";
 import { LOGIN_MESSAGES } from "../constants/loginmessages"
+import { ENDPOINTS } from "../constants/endpoints";
 
 export default function LoginPage() {
 
@@ -61,8 +62,8 @@ export default function LoginPage() {
                 })
             })
     }
-    
-    const validateAll= () => {
+
+    const validateAll = () => {
         try {
             loginSchema.validateSync(data, { abortEarly: false });
             setOpenBackdrop(true);
@@ -78,18 +79,21 @@ export default function LoginPage() {
     }
 
     const sendData = () => {
-        axiosInterceptorInstance.post('/user', data).then((response) => {
+        axiosInterceptorInstance.post(ENDPOINTS.login, data).then((response) => {
             handleCloseBackdrop();
-            setText(LOGIN_MESSAGES.success);
-            setOpenDialog(true);
+            console.log(response);
+            const { token } = response.data;
+            localStorage.setItem('token', token);
+            localStorage.setItem('user', JSON.stringify(data));
+
         }).catch((error) => {
-            setText(error.response.data.errors.email[0]);
+            setText(LOGIN_MESSAGES.errorLogin);
             setOpenDialog(true);
         })
         handleCloseBackdrop();
     }
 
-    
+
     const handleSubmit = (event) => {
         event.preventDefault();
         validateAll();
@@ -127,9 +131,6 @@ export default function LoginPage() {
                 value={data.password}
             />
             <Typography variant="body1" sx={{ color: '#E4D8D8', margin: '1rem' }} >¿No tienes una cuenta?
-                <Button variant="text" sx={{ "&:hover": { backgroundColor: 'white' } }}>Click aquí</Button>
-            </Typography>
-            <Typography variant="body1" sx={{ color: '#E4D8D8', margin: '0rem' }} >¿Olvidaste tu contraseña?
                 <Button variant="text" sx={{ "&:hover": { backgroundColor: 'white' } }}>Click aquí</Button>
             </Typography>
             <AlertDialogLogin handleClose={handleCloseDialog} openDialog={openDialog} text={text} />
