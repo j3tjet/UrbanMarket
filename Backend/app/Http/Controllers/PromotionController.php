@@ -10,7 +10,12 @@ class PromotionController extends Controller
 {
     public function index(){
         $promotions = DB::select('CALL select_products_with_promotions_all()');
-        return compact('promotions');
+        return $promotions;
+    }
+
+    public function indexProducts(){
+        $promotions = DB::select('CALL select_products()');
+        return $promotions;
     }
 
     public function show(Request $request)

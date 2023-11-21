@@ -33,5 +33,7 @@ Route::controller(DiscountController::class) -> group(function(){
 
 Route::controller(PromotionController::class) -> group(function(){
     Route::get('/promotions','index');
+    Route::get('/promotionProducts','indexProducts');
     Route::post('/productsWithPromotions','show');
 });
+

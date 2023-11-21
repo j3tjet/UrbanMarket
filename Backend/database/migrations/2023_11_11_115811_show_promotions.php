@@ -16,7 +16,7 @@ class ShowPromotions extends Migration
     {
         $procedure = "
         DROP PROCEDURE IF EXISTS select_products_with_promotions_all;
-        CREATE DEFINER=`root`@`localhost` PROCEDURE `select_products_with_promotions_all`()
+        CREATE PROCEDURE `select_products_with_promotions_all`()
         BEGIN
         SELECT discounts.id as discount_id, discounts.name as discountName, products.name as productName, discounts.cupon
         FROM products, discounts, promotions where promotions.discount_id = discounts.id and promotions.product_id = products.id
