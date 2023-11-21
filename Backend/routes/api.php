@@ -25,3 +25,4 @@ Route::get ('/hello', [HelloController::class, 'hello']);
 Route::get('/profile', [UserController::class, 'profile']);
 
 Route::post('/agregar-pregunta',[FAQController::class, "store"]);
+Route::get('/faqs',[FAQController::class, "getFaq"]);

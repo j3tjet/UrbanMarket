@@ -17,7 +17,7 @@
     /* border: 1px solid #333; */
     border-radius: 5px;
     background-color: rgb(104, 104, 196);
-    color: black;
+    color: white;
     text-align:left;
   
   
@@ -27,6 +27,14 @@
   .faq-question {
     
     font-weight: bold;
+    font-size: 30px;
+    font-family: Arial;
     padding-bottom: 15px;
     
+  }
+  .faq-answer{
+    font-family: sans-serif;
+    font-weight: bold;
+    padding-left: 5px;
+
   }

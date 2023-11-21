@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 
 class FAQController extends Controller
 {
+
+
     public function store(Request $request)
     {
         try {
@@ -30,6 +32,16 @@ class FAQController extends Controller
             }
             
             return response()->json(['mensaje' => 'Error desconocido: ' . $e->getMessage(), 'error' => true]);
+        }
+    }
+    public function getFaq()
+    {
+        try {   
+            $faqs = frequently_asked_questions::all();
+
+            return response()->json(['faqs' => $faqs]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Error desconocido: ' . $e->getMessage()], 500);
         }
     }
 }
