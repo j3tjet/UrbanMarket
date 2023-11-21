@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HelloController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\FAQController;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,4 +24,4 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::get ('/hello', [HelloController::class, 'hello']);
 Route::get('/profile', [UserController::class, 'profile']);
 
-Route::put('/agregar-pregunta',[PreguntaController::class, "agregar"]);
+Route::post('/agregar-pregunta',[FAQController::class, "store"]);

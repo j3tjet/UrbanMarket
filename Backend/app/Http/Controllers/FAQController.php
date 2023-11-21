@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Support\Facades\Auth;
+use App\Models\frequently_asked_questions;
+use Illuminate\Http\Request;
+
+class FAQController extends Controller
+{
+    public function store(Request $request)
+    {
+        try {
+            $faq = new frequently_asked_questions();
+
+            $faq->title = $request->title;
+            $faq->answer = $request->answer;
+            $faq->date= now();
+            $faq->user_id="1";
+            $faq->save();
+            
+            return response()->json(['mensaje' => 'Pregunta frecuente creada exitosamente', 'error' => false]);
+        } catch (\Exception $e) {
+            if ($e instanceof QueryException) {
+                if ($e->errorInfo[1] == 1062) {
+                    return response()->json(['mensaje' => 'La pregunta frecuente ya existe', 'error' => true]);
+                } elseif ($e->errorInfo[1] == 1048) {
+                    return response()->json(['mensaje' => 'Error: No se ha proporcionado un campo necesario', 'error' => true]);
+                }
+            }
+            
+            return response()->json(['mensaje' => 'Error desconocido: ' . $e->getMessage(), 'error' => true]);
+        }
+    }
+}

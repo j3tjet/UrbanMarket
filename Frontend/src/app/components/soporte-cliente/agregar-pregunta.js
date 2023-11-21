@@ -1,4 +1,5 @@
 import * as React from 'react';
+import axiosInterceptorInstance from '../../axios/interceptor'
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
@@ -92,15 +93,32 @@ export default function BasicModal() {
         <Box sx={style}>
         <h1 >Pregunta frecuente</h1>
         <br/>
-        <TextField  label="Titulo de la pregunta"/>
+        <TextField id='titulo' label="Titulo de la pregunta"/>
         <br/>
         <br/>
-        <Textarea aria-label="minimum height" minRows={6} placeholder="Respuesta" />
+        <Textarea id='respuesta' aria-label="minimum height" minRows={6} placeholder="Respuesta" />
         <br/>
         <br/>
         <div>
             <Button sx={"margin-left:30px;"} variant="contained" onClick={handleClose}>Cancelar</Button>
-            <Button sx={"margin-left:30px;"} variant="outlined">Agregar</Button>
+            <Button sx={"margin-left:30px;"} variant="outlined" onClick={()=>{
+              let title= document.getElementById("titulo").value;
+              let answer=document.getElementById("respuesta").value;
+              const questionData = {
+                title: title,
+                answer: answer,
+            };
+            
+            axiosInterceptorInstance.post('http://127.0.0.1:8000/api/agregar-pregunta', questionData)
+                .then(response => {
+                    // Aquí puedes manejar la respuesta si es necesario
+                    console.log('Pregunta frecuente creada exitosamente:', response.data);
+                })
+                .catch(error => {
+                    // Aquí manejas los errores en caso de que la solicitud falle
+                    console.error('Error al crear la pregunta frecuente:', error);
+                });
+            }}>Agregar</Button>
         </div>
         </Box>
       </Modal>
