@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HelloController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\AuthController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,4 +22,22 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
+Route::controller(UserController::class)->group(function (){
+    Route::get('/user', 'index');
+    Route::post('/user', 'store');
+    Route::get('/user/{id}', 'show');
+    Route::put('/user/{id}', 'update');
+    Route::delete('/user/{id}', 'destroy');
+});
 Route::get('/profile', [UserController::class, 'profile']);
+
+
+Route::controller(AuthController::class)->group(function (){
+    Route::get('/login', 'index');
+    Route::post('/login', 'login');
+});
+
+Route::middleware('auth:sanctum')->group(function(){
+    Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
+});
+ 
