@@ -7,6 +7,7 @@ const LogoutButton = () => {
   const handleLogout = async () => {
     try {
       axiosInterceptorInstance.post(ENDPOINTS.logout);
+      window.location.href = '/login';
     } catch (error) {
 
     }
