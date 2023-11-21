@@ -31,6 +31,5 @@ Route::controller(UserController::class)->group(function (){
     Route::delete('/user/{id}', 'destroy');
 });
 Route::controller(AuthController::class)->group(function (){
-    Route::get('/login', 'index');
     Route::post('/login', 'login');
 });

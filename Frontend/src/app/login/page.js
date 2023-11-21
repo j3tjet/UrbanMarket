@@ -78,7 +78,7 @@ export default function LoginPage() {
     }
 
     const sendData = () => {
-        axiosInterceptorInstance.post('/user', data).then((response) => {
+        axiosInterceptorInstance.post('/login', data).then((response) => {
             handleCloseBackdrop();
             setText(LOGIN_MESSAGES.success);
             setOpenDialog(true);
