@@ -9,17 +9,14 @@ import { styled } from '@mui/system';
 import AddIcon from '@mui/icons-material/Add';
 
 const style = {
-    color: "black",
-    display: "block",
+  width:"500px",
   position: 'absolute',
   top: '50%',
   left: '50%',
   transform: 'translate(-50%, -50%)',
   bgcolor: 'background.paper',
-  border: '2px solid black',
   boxShadow: 24,
   p: 4,
-  
 };
 
 export default function BasicModal() {
@@ -51,7 +48,7 @@ export default function BasicModal() {
 
   const Textarea = styled(BaseTextareaAutosize)(
     ({ theme }) => `
-    width: 320px;
+    width: 500px;
     font-family: IBM Plex Sans, sans-serif;
     font-size: 0.875rem;
     font-weight: 400;
@@ -93,35 +90,84 @@ export default function BasicModal() {
         <Box sx={style}>
         <h1 >Pregunta frecuente</h1>
         <br/>
-        <TextField id='titulo' label="Titulo de la pregunta"/>
+        <TextField sx={{width:"100%"}} id='titulo' label="Titulo de la pregunta"/>
         <br/>
         <br/>
-        <Textarea id='respuesta' aria-label="minimum height" minRows={6} placeholder="Respuesta" />
+        <Textarea sx={{width:'95%'}} id='respuesta' aria-label="minimum height" minRows={6} placeholder="Respuesta" />
         <br/>
         <br/>
         <div>
             <Button sx={"margin-left:30px;"} variant="contained" onClick={handleClose}>Cancelar</Button>
-            <Button sx={"margin-left:30px;"} variant="outlined" onClick={()=>{
-              let title= document.getElementById("titulo").value;
-              let answer=document.getElementById("respuesta").value;
-              const questionData = {
-                title: title,
-                answer: answer,
-            };
-            
-            axiosInterceptorInstance.post('http://127.0.0.1:8000/api/agregar-pregunta', questionData)
-                .then(response => {
-                    // Aquí puedes manejar la respuesta si es necesario
-                    console.log('Pregunta frecuente creada exitosamente:', response.data);
-                })
-                .catch(error => {
-                    // Aquí manejas los errores en caso de que la solicitud falle
-                    console.error('Error al crear la pregunta frecuente:', error);
-                });
-            }}>Agregar</Button>
+            <ChildModal sx={"margin-right:40px;"} handleClose={handleClose} />
         </div>
         </Box>
       </Modal>
     </div>
+  );
+}
+
+function ChildModal(props) {
+  const [open, setOpen] = React.useState(false);
+  const [message,setmessage]= React.useState("");
+  const [error,setError] = React.useState(true);
+
+  const handleOpen = () => {
+    setOpen(true);
+  };
+
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const agregarPregunta=()=>{
+    
+    let title= document.getElementById("titulo").value;
+    let answer=document.getElementById("respuesta").value;
+    const apiUrl = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
+    const questionData = {
+      title: title,
+      answer: answer,
+      //cambiar con props.id_usuario
+      user_id: "1",
+  };
+  
+  axiosInterceptorInstance.post(apiUrl+'/agregar-pregunta', questionData)
+      .then(response => {
+          setError(false);
+          console.log('Pregunta frecuente creada exitosamente:', response.data);
+          handleOpen();
+      })
+      .catch(error => {
+        setError(true);
+          console.error('Error al crear la pregunta frecuente:', error);
+          handleOpen();
+      });
+  }
+
+  return (
+    <React.Fragment>
+      <Button sx={"margin-left:30px;"} variant="outlined" onClick={agregarPregunta}>Agregar</Button>
+      <Modal
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="child-modal-title"
+        aria-describedby="child-modal-description"
+      >
+        <Box sx={{ width: "250px",
+    position: "absolute",
+    top: '40%',
+  left: '40%',
+    padding: "5px 20px 13px 20px",
+    background: "#fff",
+    borderRadius:"5px"}}>
+          <h2 id="child-modal-title">{error?"Error":"Creardo Exitosamente"}</h2>
+
+          <Button variant="contained" color={error?"error":"success"}onClick={()=>{
+            handleClose();
+            props.handleClose();
+          }}>ok</Button>
+        </Box>
+      </Modal>
+    </React.Fragment>
   );
 }
