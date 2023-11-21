@@ -12,7 +12,8 @@ const FAQ = () => {
   useEffect(() => {
     const fetchFaqs = async () => {
       try {
-        const response = await axios.get('http://127.0.0.1:8000/api/faqs');
+        const apiUrl = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
+        const response = await axios.get(apiUrl+'/faqs');
         setFaqs(response.data.faqs);
       } catch (error) {
         console.log("data",faqs)
