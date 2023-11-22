@@ -1,5 +1,4 @@
 'use client'
-import React from 'react';
 import { QRCode } from 'react-qr-code';
 import createTheme from '@mui/material';
 import {
@@ -12,7 +11,7 @@ import {
   Grid
 } from "@mui/material";
 
-const Mokup = () => {
+const pagoQR = () => {
   const idOrder = 1;
   const apiURL = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
 
@@ -67,4 +66,4 @@ const Mokup = () => {
   );
 };
 
-export default Mokup;
+export default pagoQR;
