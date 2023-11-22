@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+
 use Illuminate\Http\Request;
 use App\Models\Order;
 use App\Models\Product;
@@ -9,6 +10,8 @@ use App\Models\User;
 use App\Models\SelectionDetail;
 use Illuminate\Support\Facades\DB;
 use Error;
+use Illuminate\Database\QueryException;
+
 
 class ReportingController extends Controller
 {
@@ -16,6 +19,7 @@ class ReportingController extends Controller
     {
         return view('reporting.index');
     }
+
 
     public function getEconomicReport(Request $request)
     {
@@ -70,6 +74,53 @@ class ReportingController extends Controller
             return response()->json(['success'=>true,'data' => $years]);
         } catch (Error $e) {
             return response()->json(['success' => false,'error' => $e]);
+
+    public function getSalesReport($startDate, $endDate)
+    {
+        $sales = SelectionDetail::with(['product', 'order', 'order.user'])->whereHas(
+            'order',
+            function ($query) use ($startDate, $endDate) {
+                $query->where('payment_status', 1)
+                    ->whereBetween('created_at', [$startDate, $endDate]);
+            }
+        )
+            ->get();
+
+        return response()->json($sales);
+    }
+
+    public function getInventoryReport($startDate, $endDate)
+    {
+        $inventories = Product::with(['inventories', 'selectionDetails.order' => function ($query) use ($startDate, $endDate) {
+            $query->where('payment_status', 1)
+                ->whereBetween('created_at', [$startDate, $endDate]);
+        }])->get();
+        return response()->json($inventories);
+    }
+
+    public function getUserReport($startDate, $endDate)
+    {
+        $users = User::with(['orders' => function ($query) use ($startDate, $endDate) {
+            $query->where('payment_status', 1)
+                ->whereBetween('created_at', [$startDate, $endDate]);
+        }])->get();
+        return response()->json($users);
+    }
+
+    public function getUserRegisterReport()
+    {
+        $users = User::where('is_admin', 0)->get();
+        return response()->json($users);
+    }
+
+    public function destroyUserRegistred($id)
+    {
+        try {
+            $user = User::find($id);
+            $user->delete();
+            return response()->json(['message' => 'Usuario eliminado exitosamente']);
+        } catch (QueryException $e) {
+            return response()->json(['message' => $e->getMessage()]);
         }
     }
 }
