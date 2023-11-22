@@ -1,6 +1,6 @@
 'use client'
 import axiosInterceptorInstance from '../../axios/interceptor'
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { Button, Container, TextField } from '@mui/material';
 import Box from '@mui/material/Box';
 import Table from '@mui/material/Table';
@@ -24,11 +24,11 @@ import EnhancedTableHead from './enhancedTableHead';
 import { ENDPOINTS } from '@/app/constants/endpoints';
 
 const Reports = () => {
-    const [order, setOrder] = React.useState('desc');
-    const [orderBy, setOrderBy] = React.useState('name');
-    const [page, setPage] = React.useState(0);
-    const [dense, setDense] = React.useState(false);
-    const [rowsPerPage, setRowsPerPage] = React.useState(10);
+    const [order, setOrder] = useState('desc');
+    const [orderBy, setOrderBy] = useState('name');
+    const [page, setPage] = useState(0);
+    const [dense, setDense] = useState(false);
+    const [rowsPerPage, setRowsPerPage] = useState(10);
     const [startDate, setStartDate] = useState(dayjs().subtract(1, 'month').format('YYYY-MM-DD'));
     const [endDate, setEndDate] = useState(dayjs().format('YYYY-MM-DD'));
     const [data, setData] = useState([]);
@@ -117,7 +117,7 @@ const Reports = () => {
         setOrderBy(property);
     };
 
-    const visibleRows = React.useMemo(
+    const visibleRows = useMemo(
         () =>
             stableSort(data, getComparator(order, orderBy)).slice(
                 page * rowsPerPage,
