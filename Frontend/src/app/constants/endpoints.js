@@ -1,12 +1,21 @@
 export const ENDPOINTS = {
     hello: '/hello',
     user: '/user',
+    profile: '/profile', 
+    logout: '/logout',
     profile: '/profile',
+    reports: '/reportes',
+    clientReport: '/reportes/clientes', 
+    clientReportData: '/reporting/user/',
+    inventaryReport: '/reportes/inventarios',
+    inventaryReportData: '/reporting/inventary/',
     login: '/login',
     logout: '/logout',
     addFAQ: '/agregar-pregunta',
     editFAQ: '/editar-pregunta/',
     deleteFAQ: '/',
-    FAQS: '/faqs'
+    FAQS: '/faqs',
+    ordersYear:'reporting/ordersYears',
+    economicReport:'reporting/economicReport',
     //añadir todos los endpoints que se necesiten
 }
