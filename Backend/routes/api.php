@@ -27,6 +27,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 Route::get ('/hello', [HelloController::class, 'hello']);
 
+
 Route::post('/agregar-pregunta',[FAQController::class, "store"]);
 Route::get('/faqs',[FAQController::class, "getFaq"]);
 
@@ -58,4 +59,3 @@ Route::controller(AuthController::class)->group(function (){
 Route::middleware('auth:sanctum')->group(function(){
     Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
 });
- 

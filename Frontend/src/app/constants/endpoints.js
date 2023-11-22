@@ -10,6 +10,7 @@ export const ENDPOINTS = {
     userDelete: '/reporting/user/',
     inventaryReport: '/reportes/inventarios',
     inventaryReportData: '/reporting/inventary/',
+    saleReportData: '/reporting/sale/',
     login: '/login',
     logout: '/logout',
     addFAQ: '/agregar-pregunta',

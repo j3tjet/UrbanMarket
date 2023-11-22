@@ -20,7 +20,7 @@ const reportingOptions = [
     {
         optionName: "Ventas",
         icon: SellIcon,
-        route: ""
+        route: "/reportes/ventas"
     },
     {
         optionName: "Inventarios",
@@ -30,7 +30,7 @@ const reportingOptions = [
     {
         optionName: "Ingresos",
         icon: AttachMoneyIcon,
-        route: ""
+        route: "/reportes/economicReport"
     },
 ];
 
