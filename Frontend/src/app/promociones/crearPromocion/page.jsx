@@ -48,6 +48,7 @@ function CrearPromocion() {
           console.error("Error al crear promocion:", error);
         });
   };
+  
   React.useEffect(() => {
     axios.get('http://127.0.0.1:8000/api/promotions/product')
         .then(response => {
@@ -58,12 +59,6 @@ function CrearPromocion() {
         });
   }, []);
  
-
-  const getProducts = async() => {
-    await axios.get("http://127.0.0.1:8000/api/productsWithPromotions").then(response => { 
-      setProducts(response)
-    })
-  }
   const [name, setName] = React.useState('');
   const [products, setProducts] = React.useState([]);
   const [errorName, setErrorName] = React.useState({error:false,message:"",});
