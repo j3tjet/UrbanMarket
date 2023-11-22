@@ -7,10 +7,8 @@ import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
-import TableHead from '@mui/material/TableHead';
 import TablePagination from '@mui/material/TablePagination';
 import TableRow from '@mui/material/TableRow';
-import TableSortLabel from '@mui/material/TableSortLabel';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import Paper from '@mui/material/Paper';
@@ -21,8 +19,9 @@ import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import dayjs from 'dayjs';
 import Grid from '@mui/material/Grid';
-import { visuallyHidden } from '@mui/utils';
 import pdf from '../pdfGenerator';
+import EnhancedTableHead from './enhancedTableHead';
+import { ENDPOINTS } from '@/app/constants/endpoints';
 
 const Reports = () => {
     const [order, setOrder] = React.useState('desc');
@@ -40,17 +39,13 @@ const Reports = () => {
     }, []);
 
     const getData = async () => {
-        const res = await axiosInterceptorInstance.get('/reporting/inventary/' + startDate + '/' + endDate);
+        const res = await axiosInterceptorInstance.get(ENDPOINTS.inventaryReportData + startDate + '/' + endDate);
         if (res.status == 200) {
             let data = await res.data;
-            console.log(data);
             data = processData(data);
-            console.log(data);
             setSourceData(data);
             setData(data);
-        } else {
-            console.log("Fetch data error")
-        }
+        }  
     }
 
     const generateReport = () => {
@@ -87,7 +82,6 @@ const Reports = () => {
             processedData.push(
                 getProductJSON(inventary.id, inventary.name, totalQuantity, totalAmount, dateInventorie, inventary.stock));
         });
-        console.log(processedData);
         return processedData;
     };
 
@@ -116,76 +110,6 @@ const Reports = () => {
         }
         setData(matchData);
     };
-
-    const headCells = [
-        {
-            id: 'name',
-            numeric: false,
-            disablePadding: true,
-            label: 'Producto',
-        },
-        {
-            id: 'quantity',
-            numeric: true,
-            disablePadding: false,
-            label: 'Cantidad Adquirida',
-        },
-        {
-            id: 'amount',
-            numeric: true,
-            disablePadding: false,
-            label: 'Cantidad Vendida',
-        },
-        {
-            id: 'buyDate',
-            numeric: true,
-            disablePadding: false,
-            label: 'Fecha de Recepcion',
-        },
-        {
-            id: 'stock',
-            numeric: true,
-            disablePadding: false,
-            label: 'Cantidad Actual',
-        },
-        
-    ];
-
-    function EnhancedTableHead(props) {
-        const { order, orderBy, onRequestSort } =
-            props;
-        const createSortHandler = (property) => (event) => {
-            onRequestSort(event, property);
-        };
-
-        return (
-            <TableHead>
-                <TableRow>
-                    {headCells.map((headCell) => (
-                        <TableCell
-                            key={headCell.id}
-                            align={headCell.numeric ? 'right' : 'left'}
-                            padding='normal'
-                            sortDirection={orderBy === headCell.id ? order : false}
-                        >
-                            <TableSortLabel
-                                active={orderBy === headCell.id}
-                                direction={orderBy === headCell.id ? order : 'asc'}
-                                onClick={createSortHandler(headCell.id)}
-                            >
-                                {headCell.label}
-                                {orderBy === headCell.id ? (
-                                    <Box component="span" sx={visuallyHidden}>
-                                        {order === 'desc' ? 'sorted descending' : 'sorted ascending'}
-                                    </Box>
-                                ) : null}
-                            </TableSortLabel>
-                        </TableCell>
-                    ))}
-                </TableRow>
-            </TableHead>
-        );
-    }
 
     const handleRequestSort = (event, property) => {
         const isAsc = orderBy === property && order === 'asc';

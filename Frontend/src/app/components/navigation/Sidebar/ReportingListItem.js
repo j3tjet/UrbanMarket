@@ -26,7 +26,7 @@ const reportingOptions = [
     {
         optionName: "Inventarios",
         icon: InventoryIcon,
-        route: ""
+        route: ENDPOINTS.inventaryReport
     },
     {
         optionName: "Ingresos",
