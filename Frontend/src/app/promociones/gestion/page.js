@@ -18,7 +18,7 @@ import TextField from '@mui/material/TextField';
 import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
-import DatosCupon from '../DatosCupon';
+import DatosCupon from './DatosCupon';
 
 
 
@@ -191,7 +191,7 @@ const TableFilter = () => {
                  <DatosCupon isOpen={mostrar} onClose={abrirCerrarModal} id={6} />
                   
                </Stack>
-              {/* <DatosCupon  isOpen={mostrar} onClose={abrirCerrarModal} id={row.id}/>*/}
+             
 
                </TableCell>
              
