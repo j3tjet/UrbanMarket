@@ -5,7 +5,8 @@ import BasicModal from '../components/soporte-cliente/agregar-pregunta';
 import SearchBar from "../components/soporte-cliente/SearchBar";
 import { Box } from "@mui/material";
 import axiosInterceptorInstance from '../axios/interceptor'
-import {ENDPOINTS} from '../constants/endpoints'
+import { ENDPOINTS } from '../constants/endpoints'
+import styles from './page.module.css'
 
 export default function Page() {
   const {user} = JSON.parse(localStorage.getItem('user'));
