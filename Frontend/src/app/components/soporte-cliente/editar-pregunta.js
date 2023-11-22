@@ -1,4 +1,4 @@
-import * as React from 'react';
+import {useState} from 'react';
 import axiosInterceptorInstance from '../../axios/interceptor'
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -7,6 +7,7 @@ import Modal from '@mui/material/Modal';
 import { TextareaAutosize as BaseTextareaAutosize } from '@mui/base/TextareaAutosize';
 import { styled } from '@mui/system';
 import AddIcon from '@mui/icons-material/Add';
+import {ENDPOINTS} from '../../constants/endpoints'
 
 const style = {
   width:"500px",
@@ -19,12 +20,10 @@ const style = {
   p: 4,
 };
 
-let ans = 'a'
 
 export default function BasicModal(props) {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
   const handleOpen = () =>{ 
-    console.log(props.id);
     setOpen(true);}
   const handleClose = () => setOpen(false);
 
@@ -111,9 +110,9 @@ export default function BasicModal(props) {
 }
 
 function ChildModal(props) {
-  const [open, setOpen] = React.useState(false);
-  const [message,setmessage]= React.useState("");
-  const [error,setError] = React.useState(true);
+  const [open, setOpen] = useState(false);
+  const [message,setmessage]= useState("");
+  const [error,setError] = useState(true);
 
   const handleOpen = () => {
     setOpen(true);
@@ -127,16 +126,14 @@ function ChildModal(props) {
     
     let title= document.getElementById("title").value;
     let answer=document.getElementById("answer").value;
-    const apiUrl = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
+
     const questionData = {
       title: title,
       answer: answer,
-      //cambiar con props.id_usuario
-      user_id: "1",
      
   };
   
-  axiosInterceptorInstance.post(apiUrl+'/editar-pregunta/'+props.id, questionData)
+  axiosInterceptorInstance.post(ENDPOINTS.editFAQ+props.id, questionData)
       .then(response => {
           setError(false);
           console.log('Pregunta frecuente editada exitosamente:', response.data);
@@ -150,7 +147,7 @@ function ChildModal(props) {
   }
 
   return (
-    <React.Fragment>
+    <>
       <Button sx={"margin-left:30px;"} variant="outlined" onClick={agregarPregunta}>Editar</Button>
       <Modal
         open={open}
@@ -172,6 +169,6 @@ function ChildModal(props) {
           }}>ok</Button>
         </Box>
       </Modal>
-    </React.Fragment>
+    </>
   );
 }

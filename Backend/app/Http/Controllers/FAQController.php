@@ -52,7 +52,6 @@ class FAQController extends Controller
             $faq->title = $request->title;
             $faq->answer = $request->answer;
             $faq->date= now();
-            $faq->user_id= $request->user_id;
             $faq->save();
             
             return response()->json(['mensaje' => 'Pregunta frecuente creada exitosamente', 'error' => false]);

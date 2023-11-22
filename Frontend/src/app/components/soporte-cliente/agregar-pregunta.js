@@ -21,7 +21,7 @@ const style = {
   p: 4,
 };
 
-export default function BasicModal() {
+export default function BasicModal(props) {
   const [open, setOpen] = useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
@@ -102,7 +102,7 @@ export default function BasicModal() {
 
         <div>
             <Button sx={"margin-left:30px;"} variant="contained" onClick={handleClose}>Cancelar</Button>
-            <ChildModal sx={"margin-right:40px;"} handleClose={handleClose} />
+            <ChildModal id={props.user_id} sx={"margin-right:40px;"} handleClose={handleClose} />
         </div>
         </Box>
       </Modal>
@@ -130,11 +130,10 @@ function ChildModal(props) {
     const questionData = {
       title: title,
       answer: answer,
-      //cambiar con props.id_usuario
-      user_id: "1",
+      user_id: props.id,
   };
   
-  axiosInterceptorInstance.post(ENDPOINTS.agregarPregunta, questionData)
+  axiosInterceptorInstance.post(ENDPOINTS.addFAQ, questionData)
       .then(response => {
           setError(false);
           handleOpen();

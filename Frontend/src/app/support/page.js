@@ -4,17 +4,17 @@ import FAQ from '../components/soporte-cliente/preguntas-frecuentes/preguntas';
 import BasicModal from '../components/soporte-cliente/agregar-pregunta';
 import SearchBar from "../components/soporte-cliente/SearchBar";
 import { Box } from "@mui/material";
-import axios from '../axios/interceptor'
+import axiosInterceptorInstance from '../axios/interceptor'
+import {ENDPOINTS} from '../constants/endpoints'
 
 export default function Page() {
-  
+  const {user} = JSON.parse(localStorage.getItem('user'));
   const [data, setData] = useState([]);
   const [faqs, setFaqs] = useState([]);
   useEffect(() => {
     const fetchFaqs = async () => {
       try {
-        const apiUrl = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
-        const response = await axios.get(apiUrl+'/faqs');
+        const response = await axiosInterceptorInstance.get(ENDPOINTS.FAQS);
         setFaqs(response.data.faqs);
         setData(response.data.faqs);
       } catch (error) {
@@ -28,9 +28,9 @@ export default function Page() {
 
   return (
     <Box sx={ {margin: "10rem"  }}>
-    <BasicModal></BasicModal>
+      {user.is_admin==1?<BasicModal user_id={user.id}></BasicModal>:""}
       <SearchBar faqs={faqs} setFaqs={setFaqs} initialData={data} />
-      <FAQ faqs={faqs} />
+      <FAQ admin={user.is_admin} faqs={faqs} />
    </Box>
    
   )
