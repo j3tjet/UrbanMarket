@@ -22,6 +22,7 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import dayjs from 'dayjs';
 import Grid from '@mui/material/Grid';
 import { visuallyHidden } from '@mui/utils';
+import pdf from '../pdfGenerator';
 
 const Reports = () => {
     const [order, setOrder] = React.useState('desc');
@@ -84,15 +85,16 @@ const Reports = () => {
 
             dateInventorie = dateInventorie== 'none' ? '': dayjs(dateInventorie).format("DD-MM-YYYY");
             processedData.push(
-                getProductJSON(inventary.name, totalQuantity, totalAmount, dateInventorie, inventary.stock));
+                getProductJSON(inventary.id, inventary.name, totalQuantity, totalAmount, dateInventorie, inventary.stock));
         });
         console.log(processedData);
         return processedData;
     };
 
-    const getProductJSON = ( name, quantity, amount, buyDate, stock) => {
+    const getProductJSON = ( id, name, quantity, amount, buyDate, stock) => {
         let inventorieData =
         {
+            id: id,
             name: name,
             quantity: quantity,
             amount: amount,
@@ -243,6 +245,21 @@ const Reports = () => {
     const handleChangeDense = (event) => {
         setDense(event.target.checked);
     };
+    const generatePdf = () => {
+        let pdfInfo = {title: "Reporte de inventarios", fileName: "reporte_inventarios"};
+        let filters = [
+            {
+                name: "Fecha inicio",
+                value: startDate
+            },
+            {
+                name: "Fecha fin",
+                value: endDate
+            },
+        ];
+        const tableHeads = ["Producto", "Cant. Adquirida", "Cant. Vendida", "Fecha de Recepcion", "Cant. Actual"];
+        pdf(pdfInfo, filters, tableHeads, data);
+    };
 
     return (
         <Container style={{ marginTop: "10vh" }}>
@@ -342,7 +359,7 @@ const Reports = () => {
                         label="Espaciado de filas denso"
                         style={{ width: '88%' }}
                     />
-                    <Button variant="outlined">Generar PDF</Button>
+                    <Button variant="outlined" onClick={generatePdf}>Generar PDF</Button>
                 </Box>
             </Box>
         </Container>
