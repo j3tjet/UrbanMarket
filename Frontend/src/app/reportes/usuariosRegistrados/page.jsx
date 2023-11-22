@@ -19,11 +19,6 @@ import dayjs from "dayjs";
 import Grid from "@mui/material/Grid";
 import pdf from "../pdfGenerator";
 import { ENDPOINTS } from "../../constants/endpoints";
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
-import DialogTitle from "@mui/material/DialogTitle";
 
 const Reports = () => {
   const [order, setOrder] = useState("desc");
@@ -181,7 +176,7 @@ const Reports = () => {
             id="tableTitle"
             component="div"
           >
-            Informe de clientes
+            Informe de usuarios registrados
           </Typography>
           <Toolbar>
             <Grid container spacing={2}></Grid>
