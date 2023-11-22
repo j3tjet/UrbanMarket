@@ -1,12 +1,14 @@
-import * as React from 'react';
+import {useState} from 'react';
 import axiosInterceptorInstance from '../../axios/interceptor'
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Modal from '@mui/material/Modal';
 import Box from '@mui/material/Box';
+import { Typography} from '@mui/material';
 import { TextareaAutosize as BaseTextareaAutosize } from '@mui/base/TextareaAutosize';
 import { styled } from '@mui/system';
 import AddIcon from '@mui/icons-material/Add';
+import {ENDPOINTS} from '../../constants/endpoints'
 
 const style = {
   width:"500px",
@@ -20,7 +22,7 @@ const style = {
 };
 
 export default function BasicModal() {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
@@ -48,12 +50,13 @@ export default function BasicModal() {
 
   const Textarea = styled(BaseTextareaAutosize)(
     ({ theme }) => `
+    margin-top:20px;
+    margin-bottom: 20px;
     width: 500px;
     font-family: IBM Plex Sans, sans-serif;
     font-size: 0.875rem;
     font-weight: 400;
     line-height: 1.5;
-    padding: 8px 12px;
     border-radius: 8px;
     color: ${theme.palette.mode === 'dark' ? grey[300] : grey[900]};
     background: ${theme.palette.mode === 'dark' ? grey[900] : '#fff'};
@@ -90,14 +93,13 @@ export default function BasicModal() {
         aria-describedby="modal-modal-description"
       >
         <Box sx={style}>
-        <h1 >Pregunta frecuente</h1>
-        <br/>
-        <TextField sx={{width:"100%"}} id='titulo' label="Titulo de la pregunta"/>
-        <br/>
-        <br/>
-        <Textarea sx={{width:'95%'}} id='respuesta' aria-label="minimum height" minRows={6} placeholder="Respuesta" />
-        <br/>
-        <br/>
+        <Typography variant="h4" gutterBottom>
+         Pregunta frecuente
+      </Typography>
+
+        <TextField sx={{width:"100%",margi:'50px'}} id='titulo' label="Titulo de la pregunta"/>
+        <Textarea  id='respuesta' aria-label="minimum height" minRows={6} placeholder="Respuesta" />
+
         <div>
             <Button sx={"margin-left:30px;"} variant="contained" onClick={handleClose}>Cancelar</Button>
             <ChildModal sx={"margin-right:40px;"} handleClose={handleClose} />
@@ -109,9 +111,9 @@ export default function BasicModal() {
 }
 
 function ChildModal(props) {
-  const [open, setOpen] = React.useState(false);
-  const [message,setmessage]= React.useState("");
-  const [error,setError] = React.useState(true);
+  const [open, setOpen] = useState(false);
+  const [message,setmessage]= useState("");
+  const [error,setError] = useState(true);
 
   const handleOpen = () => {
     setOpen(true);
@@ -125,7 +127,6 @@ function ChildModal(props) {
     
     let title= document.getElementById("titulo").value;
     let answer=document.getElementById("respuesta").value;
-    const apiUrl = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
     const questionData = {
       title: title,
       answer: answer,
@@ -133,21 +134,19 @@ function ChildModal(props) {
       user_id: "1",
   };
   
-  axiosInterceptorInstance.post(apiUrl+'/agregar-pregunta', questionData)
+  axiosInterceptorInstance.post(ENDPOINTS.agregarPregunta, questionData)
       .then(response => {
           setError(false);
-          console.log('Pregunta frecuente creada exitosamente:', response.data);
           handleOpen();
       })
       .catch(error => {
         setError(true);
-          console.error('Error al crear la pregunta frecuente:', error);
           handleOpen();
       });
   }
 
   return (
-    <React.Fragment>
+    <>
       <Button sx={"margin-left:30px;"} variant="outlined" onClick={agregarPregunta}>Agregar</Button>
       <Modal
         open={open}
@@ -169,6 +168,6 @@ function ChildModal(props) {
           }}>ok</Button>
         </Box>
       </Modal>
-    </React.Fragment>
+    </>
   );
 }

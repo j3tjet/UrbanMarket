@@ -3,6 +3,7 @@ export const ENDPOINTS = {
     user: '/user',
     profile: '/profile',
     login: '/login',
-    logout: '/logout' 
+    logout: '/logout',
+    agregarPregunta: '/agregar-pregunta' 
     //añadir todos los endpoints que se necesiten
 }
