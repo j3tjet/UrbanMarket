@@ -36,6 +36,7 @@ class ReportingController extends Controller
         }
         return $res;
     }
+
     private function getTotal($data)
     {
         $total = 0;
@@ -54,6 +55,7 @@ class ReportingController extends Controller
             ->get();
         return $report;
     }
+
     private function getEconomicReportForMonth($year)
     {
         $report =  Order::join('selection_details', 'orders.id', '=', 'selection_details.order_id')
@@ -64,6 +66,7 @@ class ReportingController extends Controller
             ->get();
         return $report;
     }
+    
     public function getOrdersYears()
     {
         try {
@@ -74,6 +77,8 @@ class ReportingController extends Controller
             return response()->json(['success'=>true,'data' => $years]);
         } catch (Error $e) {
             return response()->json(['success' => false,'error' => $e]);
+        }
+    }
 
     public function getSalesReport($startDate, $endDate)
     {
