@@ -157,7 +157,6 @@ const ShoppingCart = ({ onQuantityChange }) => {
 };
 
 ShoppingCart.propTypes = {
-    products: PropTypes.array.isRequired,
     onQuantityChange: PropTypes.func.isRequired
 };
 

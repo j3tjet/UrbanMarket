@@ -13,6 +13,9 @@ export const useCart = () => useContext(CartContext);
 
 export const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState(() => {
+        if (typeof window === 'undefined') {
+            return [];
+        }
         const localData = localStorage.getItem('cartItems');
         return localData ? JSON.parse(localData) : [];
     });
