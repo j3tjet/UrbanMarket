@@ -127,16 +127,13 @@ function ChildModal(props) {
     
     let title= document.getElementById("title").value;
     let answer=document.getElementById("answer").value;
-    const apiUrl = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
     const questionData = {
       title: title,
       answer: answer,
       //cambiar con props.id_usuario
       user_id: "1",
-     
   };
-  
-  axiosInterceptorInstance.post(apiUrl+'/editar-pregunta/'+props.id, questionData)
+  axiosInterceptorInstance.post('/editar-pregunta/'+props.id, questionData)
       .then(response => {
           setError(false);
           console.log('Pregunta frecuente editada exitosamente:', response.data);
