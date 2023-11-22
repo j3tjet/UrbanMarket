@@ -123,9 +123,11 @@ function CrearPromocion() {
   };
   return (
     <Box style={{ margin: '12vh' }}>
-      <Typography variant="h4" component="h1" gutterBottom style={{ marginBottom: '6vh' }}>
+      <Box display="flex" justifyContent="center" alignItems="center" style={{ height: '8vh', marginBottom: '3vh'}}>
+      <Typography variant="h4" component="h1" gutterBottom>
         CREAR PROMOCIÓN
       </Typography>
+      </Box>
       <Box component="form" onSubmit={handleSubmit}>
       <Grid container>
         <Grid item xs={6}>
@@ -223,7 +225,7 @@ function CrearPromocion() {
               />
             </Grid>
             <Grid item xs={2}>
-              <Typography variant="subtitle1">Hasta:</Typography>
+              <Typography variant="subtitle1" >Hasta:</Typography>
             </Grid>
             <Grid item xs={3}>
               <TextField
@@ -233,7 +235,7 @@ function CrearPromocion() {
                 type="date"
                 InputLabelProps={{
                   shrink: true,
-                }}
+                }} 
                 inputProps={{
                     min: new Date().toISOString().split('T')[0],
                 }}
