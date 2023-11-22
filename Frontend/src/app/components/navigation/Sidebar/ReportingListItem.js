@@ -5,7 +5,6 @@ import InventoryIcon from '@mui/icons-material/Inventory';
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import SellIcon from '@mui/icons-material/Sell';
 import { useRouter } from 'next/navigation'
-import { ENDPOINTS } from '@/app/constants/endpoints';
 
 const reportingOptions = [
     {
@@ -16,7 +15,7 @@ const reportingOptions = [
     {
         optionName: "Clientes",
         icon: PeopleIcon,
-        route: ENDPOINTS.clientReport
+        route: '/reportes/clientes'
     },
     {
         optionName: "Ventas",
@@ -26,7 +25,7 @@ const reportingOptions = [
     {
         optionName: "Inventarios",
         icon: InventoryIcon,
-        route: ""
+        route: '/reportes/inventarios'
     },
     {
         optionName: "Ingresos",
