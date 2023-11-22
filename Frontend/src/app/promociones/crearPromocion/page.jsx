@@ -122,7 +122,7 @@ function CrearPromocion() {
     setFinalDate(event.target.value);
   };
   return (
-    <div style={{ margin: '12vh' }}>
+    <Box style={{ margin: '12vh' }}>
       <Typography variant="h4" component="h1" gutterBottom style={{ marginBottom: '6vh' }}>
         CREAR PROMOCIÓN
       </Typography>
@@ -361,7 +361,7 @@ function CrearPromocion() {
         </Grid>
       </Grid>
       </Box> 
-    </div>
+    </Box>
   );
 }
 
