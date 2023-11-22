@@ -9,7 +9,7 @@ const LogoutButton = () => {
   const handleLogout = async () => {
     try {
       await axiosInterceptorInstance.post(ENDPOINTS.logout);
-      router.push('/login');
+      router.push('/');
     } catch (error) {
     }
   };
