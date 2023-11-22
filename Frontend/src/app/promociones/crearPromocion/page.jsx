@@ -14,11 +14,9 @@ import {
   Box
 } from '@mui/material';
 
-function MiComponente() {
+function CrearPromocion() {
   const handleSubmit = (e) =>{
     e.preventDefault();
-    //console.log("Submit")
-      // Realiza la llamada a Axios
       axios.post("http://127.0.0.1:8000/api/discount", {
         name,
         description,
@@ -50,11 +48,16 @@ function MiComponente() {
           console.error("Error al crear promocion:", error);
         });
   };
-
-  //React.useEffect(() => {
-  //  getProducts()
-  //  console.log(products)
-  //})
+  React.useEffect(() => {
+    axios.get('http://127.0.0.1:8000/api/promotions/product')
+        .then(response => {
+            setProducts(response.data);
+        })
+        .catch(error => {
+            console.error('Error fetching product names', error);
+        });
+  }, []);
+ 
 
   const getProducts = async() => {
     await axios.get("http://127.0.0.1:8000/api/productsWithPromotions").then(response => { 
@@ -163,8 +166,10 @@ function MiComponente() {
             <Grid item xs={6}>
               <FormControl fullWidth>
                 <Select>
-                  <MenuItem value=""><em>Selecciona un producto</em></MenuItem>
-                  
+                <MenuItem value=""><em>Selecciona un producto</em></MenuItem>
+                    {products.map((product) => ( 
+                  <MenuItem key={product.id} value={product.id}>{product.name}</MenuItem>
+                ))}
                 </Select>
               </FormControl>
             </Grid>
@@ -365,4 +370,4 @@ function MiComponente() {
   );
 }
 
-export default MiComponente;
+export default CrearPromocion;
