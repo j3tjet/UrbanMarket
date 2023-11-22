@@ -22,6 +22,19 @@ const ShoppingCart = ({ onQuantityChange }) => {
     const handleBackToHome = () => {
         window.location.href = '/';
     };
+    const totalmount = () => {
+        let totalPrice = 0;
+    
+        cartItems.forEach(item => {
+            totalPrice += item.price * item.quantity;
+        });
+    
+        // Redondear a dos cifras significativas
+        const roundedTotal = Number(totalPrice.toFixed(2));
+    
+        return roundedTotal;
+    };
+    
 
     return (
         <Paper  elevation={3} sx={{ padding: 10, maxWidth: '900px', margin: '0 auto', height: '100vh'}}
@@ -35,7 +48,7 @@ const ShoppingCart = ({ onQuantityChange }) => {
                     <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#000000', marginLeft: 1 }}>
                         Tu Carrito de Compras
                     </Typography>
-                </Grid>
+                </Grid>                
                 <Grid item xs={3} container justifyContent="center">
                     <Button
                         variant="contained"
@@ -57,6 +70,7 @@ const ShoppingCart = ({ onQuantityChange }) => {
                     </Button>
                 </Grid>
             </Grid>
+            
             {/* Product List Header */}
             <Container sx={{ width: '95%', mx: 'auto', mt: 5, mb: 0 }}>
                 <Grid container justifyContent="space-between" alignItems="center">
@@ -111,6 +125,19 @@ const ShoppingCart = ({ onQuantityChange }) => {
                     </Card>
                 </Box>
             ))}
+{/* Total Mount */}
+<Grid container alignItems="center">
+                <Grid item xs={5}>
+                    <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#000000', marginLeft: 1 }}>
+                        Monto Total
+                    </Typography>
+                </Grid>     
+                
+                <Grid item xs={3}>
+                    <Typography style={{fontWeight:'bold',color: '#000000',fontSize: '40px',fontFamily: 'Arial, sans-serif'}}>
+                    {'$ '}{totalmount()}</Typography>
+                </Grid>
+            </Grid>
         </Paper>
     );
 };
