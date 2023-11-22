@@ -1,6 +1,7 @@
 "use client"
 import { Container, Typography, Paper, TextField, Button, Grid, Box, Select, MenuItem, InputLabel, Input } from '@mui/material';
 import { useState } from 'react';
+import {registroProducto} from '../constants/schemas/validacionProducto';
 import { ENDPOINTS } from '../constants/endpoints';
 import axiosInterceptorInstance from '../axios/interceptor';
 function ProductRegistration() {
@@ -18,6 +19,22 @@ function ProductRegistration() {
     created_at:"2023-10-30"
   });
 
+  const errorValues = {
+    name: false,
+    code: '',
+    description:false,
+    price:false,
+    stock:false,
+    brand:false,
+    provider:'',
+    image:false,
+    category_id: '',
+    updated_at:'',
+    created_at:''
+  }
+
+  const [error, setError] = useState(errorValues);
+
   const handleChange = (e) => {
     const { name, value, files } = e.target;
     
@@ -28,6 +45,7 @@ function ProductRegistration() {
 
       reader.onload = function () {
         const base64String = reader.result.split(",")[1];
+        
         setProduct((prevProducto) => ({
           ...prevProducto,
           [name]: base64String,
@@ -36,9 +54,29 @@ function ProductRegistration() {
 
       reader.readAsDataURL(file);
     } else {
+      validateField(e);
       setProduct((prevProducto) => ({ ...prevProducto, [name]: value }));
     }
   };
+
+  const validateField = (event) => {
+    const actualData = { ...product, [event.target.name]: event.target.value }
+    registroProducto.validateAt(event.target.name, actualData)
+        .then(() => {
+            setError({
+                ...error,
+                [event.target.name]: false,
+                [event.target.name + 'Message']: ''
+            })
+        })
+        .catch((err) => {
+            setError({
+                ...error,
+                [event.target.name]: true,
+                [event.target.name + 'Message']: err.message
+            })
+        })
+}
 
   const handleSubmit = (e) => {
     e.preventDefault();
