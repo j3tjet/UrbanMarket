@@ -3,6 +3,7 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import Link from "next/link";
 import SellIcon from '@mui/icons-material/Sell';
 import { useRouter } from 'next/navigation'
+import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined';
 import ReportingListItem from './ReportingListItem'
 
 export default function Sidebar({ open, handleDrawerState }) {
@@ -52,6 +53,34 @@ export default function Sidebar({ open, handleDrawerState }) {
 
                     <ListItemText sx={{ opacity: open ? 1 : 0 }} >Ventas</ListItemText>
                 </ListItemButton>
+            </ListItem>
+
+            <Divider />
+            
+            <ListItem disablePadding sx={{ display: 'block' }}>
+                    <ListItemButton
+                        sx={{
+                            minHeight: 48,
+                            justifyContent: open ? 'initial' : 'center',
+                            px: 2.5,
+                        }}
+                        //Use the onClick to navigate to the page
+                        onClick={() => { router.push('/support') }}
+                    >
+
+                        <ListItemIcon
+                            text
+                            sx={{
+                                minWidth: 0,
+                                mr: open ? 3 : 'auto',
+                                justifyContent: 'center',
+                            }}
+                        >
+                            <SupportAgentOutlinedIcon />
+                        </ListItemIcon>
+
+                        <ListItemText sx={{ opacity: open ? 1 : 0 }} >Soporte al cliente</ListItemText>
+                    </ListItemButton>
             </ListItem>
             <ReportingListItem open={open}/>
             <Divider />
