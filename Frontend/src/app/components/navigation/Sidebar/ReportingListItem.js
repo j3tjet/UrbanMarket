@@ -30,7 +30,7 @@ const reportingOptions = [
     {
         optionName: "Ingresos",
         icon: AttachMoneyIcon,
-        route: ""
+        route: "/reportes/economicReport"
     },
 ];
 
