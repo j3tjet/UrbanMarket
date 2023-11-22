@@ -3,7 +3,6 @@ import Image from 'next/image'
 import styles from './page.module.css'
 import axiosInterceptorInstance from './axios/interceptor'
 import { useEffect, useState } from 'react'
-import { CartProvider } from './contexts/CartContext';
 
 export default function Home() {
   const [message, setMessage] = useState('')
@@ -15,7 +14,6 @@ export default function Home() {
   },);
 
   return (
-    <CartProvider>
       <main className={styles.main}>
         <div className={styles.center}>
           <Image
@@ -29,6 +27,5 @@ export default function Home() {
         </div>
         
       </main>
-    </CartProvider>
   )
 }
