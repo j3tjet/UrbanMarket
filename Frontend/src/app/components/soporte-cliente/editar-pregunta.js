@@ -160,7 +160,7 @@ function ChildModal(props) {
     padding: "5px 20px 13px 20px",
     background: "#fff",
     borderRadius:"5px"}}>
-          <h2 id="child-modal-title">{error?"Error":"Editado Exitosamente"}</h2>
+          <Typography variant='h6' id="child-modal-title">{error?"Error":"Editado Exitosamente"}</Typography>
 
           <Button variant="contained" color={error?"error":"success"}onClick={()=>{
             window.location.reload();
