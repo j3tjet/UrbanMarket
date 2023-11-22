@@ -114,13 +114,17 @@ class ReportingController extends Controller
     }
 
     public function destroyUserRegistred($id)
-    {
-        try {
-            $user = User::find($id);
+{
+    try {
+        $user = User::withTrashed()->find($id);
+        if ($user) {
             $user->delete();
             return response()->json(['message' => 'Usuario eliminado exitosamente']);
-        } catch (QueryException $e) {
-            return response()->json(['message' => $e->getMessage()]);
+        } else {
+            return response()->json(['message' => 'Usuario no encontrado']);
         }
+    } catch (QueryException $e) {
+        return response()->json(['message' => $e->getMessage()]);
     }
+}
 }

@@ -39,9 +39,8 @@ Route::prefix('/reporting')->group(function () {
     Route::get('/user/{startDate}/{endDate}', [ReportingController::class, 'getUserReport']);
     Route::get('/user-register', [ReportingController::class, 'getUserRegisterReport']);
     Route::delete('/user-register/{id}', [ReportingController::class, 'destroyUserRegistred']);
-   Route::get('/economicReport', [ReportingController::class, 'getEconomicReport']);
+    Route::get('/economicReport', [ReportingController::class, 'getEconomicReport']);
     Route::get('/ordersYears', [ReportingController::class, 'getOrdersYears']);
-
 });
 
 Route::controller(UserController::class)->group(function (){
