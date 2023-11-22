@@ -45,8 +45,6 @@ const Reports = () => {
             data = processData(data);
             setSourceData(data);
             setData(data);
-        } else {
-            console.log("Fetch data error")
         }
     }
 
