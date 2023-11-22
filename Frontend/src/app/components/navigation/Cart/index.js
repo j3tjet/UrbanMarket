@@ -1,4 +1,3 @@
-import React from 'react';
 import { Badge, IconButton, Tooltip } from '@mui/material';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import Link from 'next/link';
