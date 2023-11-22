@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
+use App\Models\SelectionDetail;
+use Illuminate\Database\QueryException;
 
 class ReportingController extends Controller
 {
@@ -16,9 +16,15 @@ class ReportingController extends Controller
 
     public function getSalesReport($startDate, $endDate)
     {
-        $sales = Order::with('selectionDetails.product', 'user')
-            ->whereBetween('created_at', [$startDate, $endDate])
+        $sales = SelectionDetail::with(['product', 'order', 'order.user'])->whereHas(
+            'order',
+            function ($query) use ($startDate, $endDate) {
+                $query->where('payment_status', 1)
+                    ->whereBetween('created_at', [$startDate, $endDate]);
+            }
+        )
             ->get();
+
         return response()->json($sales);
     }
 
@@ -38,5 +44,22 @@ class ReportingController extends Controller
                 ->whereBetween('created_at', [$startDate, $endDate]);
         }])->get();
         return response()->json($users);
+    }
+
+    public function getUserRegisterReport()
+    {
+        $users = User::where('is_admin', 0)->get();
+        return response()->json($users);
+    }
+
+    public function destroyUserRegistred($id)
+    {
+        try {
+            $user = User::find($id);
+            $user->delete();
+            return response()->json(['message' => 'Usuario eliminado exitosamente']);
+        } catch (QueryException $e) {
+            return response()->json(['message' => $e->getMessage()]);
+        }
     }
 }

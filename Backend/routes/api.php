@@ -28,7 +28,10 @@ Route::prefix('/reporting')->group(function () {
     Route::get('/sale/{startDate}/{endDate}', [ReportingController::class, 'getSalesReport']);
     Route::get('/inventary/{startDate}/{endDate}', [ReportingController::class, 'getInventoryReport']);
     Route::get('/user/{startDate}/{endDate}', [ReportingController::class, 'getUserReport']);
+    Route::get('/user-register', [ReportingController::class, 'getUserRegisterReport']);
+    Route::delete('/user-register/{id}', [ReportingController::class, 'destroyUserRegistred']);
 });
+
 Route::controller(UserController::class)->group(function (){
     Route::get('/user', 'index');
     Route::post('/user', 'store');
@@ -36,11 +39,8 @@ Route::controller(UserController::class)->group(function (){
     Route::put('/user/{id}', 'update');
     Route::delete('/user/{id}', 'destroy');
 });
-Route::get('/profile', [UserController::class, 'profile']);
-
 
 Route::controller(AuthController::class)->group(function (){
-    Route::get('/login', 'index');
     Route::post('/login', 'login');
 });
 
