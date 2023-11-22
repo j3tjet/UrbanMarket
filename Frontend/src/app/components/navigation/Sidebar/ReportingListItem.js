@@ -5,18 +5,17 @@ import InventoryIcon from '@mui/icons-material/Inventory';
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import SellIcon from '@mui/icons-material/Sell';
 import { useRouter } from 'next/navigation'
-import { ENDPOINTS } from '@/app/constants/endpoints';
 
 const reportingOptions = [
     {
         optionName: "Usuarios",
         icon: ManageAccountsIcon,
-        route: "/reportes/usuariosRegistrados"
+        route: '/reportes/usuariosRegistrados'
     },
     {
         optionName: "Clientes",
         icon: PeopleIcon,
-        route: "/reportes/clientes"
+        route: '/reportes/clientes'
     },
     {
         optionName: "Ventas",
@@ -26,7 +25,7 @@ const reportingOptions = [
     {
         optionName: "Inventarios",
         icon: InventoryIcon,
-        route: ""
+        route: '/reportes/inventarios'
     },
     {
         optionName: "Ingresos",

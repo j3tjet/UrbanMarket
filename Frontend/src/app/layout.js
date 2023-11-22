@@ -1,3 +1,4 @@
+
 import Navbar from "./components/navigation/Navbar"
 
 export const metadata = {
