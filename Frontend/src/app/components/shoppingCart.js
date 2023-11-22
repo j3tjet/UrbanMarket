@@ -6,6 +6,7 @@ import HomeIcon from '@mui/icons-material/Home';
 import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ProductQuantityButtons from "./productQuantityButtons";
+import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import { useCart } from '../contexts/CartContext';
 
 const ShoppingCart = ({ onQuantityChange }) => {
@@ -125,19 +126,33 @@ const ShoppingCart = ({ onQuantityChange }) => {
                     </Card>
                 </Box>
             ))}
-{/* Total Mount */}
-<Grid container alignItems="center">
-                <Grid item xs={5}>
-                    <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#000000', marginLeft: 1 }}>
-                        Monto Total
-                    </Typography>
-                </Grid>     
+            {/* Total Mount */}
+                <Grid container alignItems="center">
+                    <Grid item xs={5}>
+                        <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#000000', marginLeft: 1 }}>
+                            Precio Total
+                      </Typography>
+                    </Grid>     
                 
-                <Grid item xs={3}>
-                    <Typography style={{fontWeight:'bold',color: '#000000',fontSize: '40px',fontFamily: 'Arial, sans-serif'}}>
-                    {'$ '}{totalmount()}</Typography>
+                    <Grid item xs={3}>
+                        <Typography style={{fontWeight:'bold',color: '#000000',fontSize: '40px',fontFamily: 'Arial, sans-serif'}}>
+                            {'$ '}{totalmount()}
+                        </Typography>
+                    </Grid>
+                    <Grid item xs={4} container justifyContent="center">
+                        <Button sx={{ backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}>
+                            Pagar 
+                        </Button>
+                        <Grid item xs={5}>
+                        <AttachMoneyIcon  sx={{ fontSize: 40 }} />
+                    
+                    </Grid>
+
+                    </Grid>
+
+                    
+
                 </Grid>
-            </Grid>
         </Paper>
     );
 };
