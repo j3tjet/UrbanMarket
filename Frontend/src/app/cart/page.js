@@ -1,5 +1,4 @@
 'use client'
-import React from 'react';
 import ShoppingCart from "../components/shoppingCart.js";
 import { CartProvider } from '../contexts/CartContext.js';
 
