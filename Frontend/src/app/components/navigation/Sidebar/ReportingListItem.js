@@ -11,7 +11,7 @@ const reportingOptions = [
     {
         optionName: "Usuarios",
         icon: ManageAccountsIcon,
-        route: ""
+        route: "/reportes/usuariosRegistrados"
     },
     {
         optionName: "Clientes",
