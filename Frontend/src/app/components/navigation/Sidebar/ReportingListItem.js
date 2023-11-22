@@ -21,7 +21,7 @@ const reportingOptions = [
     {
         optionName: "Ventas",
         icon: SellIcon,
-        route: ""
+        route: "/reportes/ventas"
     },
     {
         optionName: "Inventarios",
