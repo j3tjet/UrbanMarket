@@ -8,6 +8,7 @@ import { TextareaAutosize as BaseTextareaAutosize } from '@mui/base/TextareaAuto
 import { styled } from '@mui/system';
 import AddIcon from '@mui/icons-material/Add';
 import {ENDPOINTS} from '../../constants/endpoints'
+import { Typography } from '@mui/material';
 
 const style = {
   width:"500px",
@@ -51,7 +52,8 @@ export default function BasicModal(props) {
 
   const Textarea = styled(BaseTextareaAutosize)(
     ({ theme }) => `
-    width: 500px;
+    margin:1rem;
+    width: 450px;
     font-family: IBM Plex Sans, sans-serif;
     font-size: 0.875rem;
     font-weight: 400;
@@ -80,7 +82,7 @@ export default function BasicModal(props) {
   );
 
   return (
-    <div>
+    <>
       <Button sx={'color:#ffffff'} onClick={handleOpen} startIcon={<AddIcon />}>
         Editar
       </Button>
@@ -91,21 +93,19 @@ export default function BasicModal(props) {
         aria-describedby="modal-modal-description"
       >
         <Box sx={style}>
-        <h1 >Editar pregunta frecuente frecuente</h1>
-        <br/>
-        <TextField sx={{width:"100%"}} id='title' label="Titulo Pregunta" placeholder={props.title} />
-        <br/>
-        <br/>
-        <Textarea sx={{width:'95%'}} id='answer' aria-label="minimum height" minRows={6} placeholder={props.answer} />
-        <br/>
-        <br/>
-        <Box>
+        <Typography variant='h4'>Editar pregunta frecuente frecuente</Typography>
+
+        <TextField sx={{width:"450px",margin:'1rem'}} id='title' label="Titulo Pregunta" placeholder={props.title} />
+
+        <Textarea  id='answer' aria-label="minimum height" minRows={6} placeholder={props.answer} />
+
+        <Box sx={{margin:'1rem'}}>
             <Button sx={"margin-left:30px;"} variant="contained" onClick={handleClose}>Cancelar</Button>
             <ChildModal id={props.id} sx={"margin-right:40px;"} handleClose={handleClose} />
         </Box>
         </Box>
       </Modal>
-    </div>
+    </>
   );
 }
 

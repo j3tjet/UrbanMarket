@@ -80,7 +80,7 @@ export default function BasicModal(props) {
   );
 
   return (
-    <div>
+    <>
       <Box sx={{margin:'5rem'}}>
       <Button onClick={handleOpen} startIcon={<AddIcon />}>
         Agregar
@@ -100,13 +100,13 @@ export default function BasicModal(props) {
         <TextField sx={{width:"100%",margi:'50px'}} id='titulo' label="Titulo de la pregunta"/>
         <Textarea  id='respuesta' aria-label="minimum height" minRows={6} placeholder="Respuesta" />
 
-        <div>
+        <Box>
             <Button sx={"margin-left:30px;"} variant="contained" onClick={handleClose}>Cancelar</Button>
             <ChildModal id={props.user_id} sx={"margin-right:40px;"} handleClose={handleClose} />
-        </div>
+        </Box>
         </Box>
       </Modal>
-    </div>
+    </>
   );
 }
 
@@ -160,7 +160,7 @@ function ChildModal(props) {
     padding: "5px 20px 13px 20px",
     background: "#fff",
     borderRadius:"5px"}}>
-          <h2 id="child-modal-title">{error?"Error":"Creado Exitosamente"}</h2>
+          <Typography variant="h6" id="child-modal-title">{error?"Error":"Creado Exitosamente"}</Typography>
 
           <Button variant="contained" color={error?"error":"success"}onClick={()=>{
             window.location.reload();
