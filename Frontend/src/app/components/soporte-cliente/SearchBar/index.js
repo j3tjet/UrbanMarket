@@ -2,7 +2,7 @@
 import { TextField, Box } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import SearchIcon from "@mui/icons-material/Search";
-import React, { useState } from 'react';
+import  { useState } from 'react';
 
 export default function SearchBar({ faqs, setFaqs,initialData }) {
   const [searchTerm, setSearchTerm] = useState('')

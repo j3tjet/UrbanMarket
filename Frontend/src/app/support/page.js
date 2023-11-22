@@ -18,7 +18,6 @@ export default function Page() {
         setFaqs(response.data.faqs);
         setData(response.data.faqs);
       } catch (error) {
-        console.log("data",faqs)
         console.error('Error fetching data:', error);
       }
     };

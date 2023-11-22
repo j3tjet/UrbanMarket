@@ -99,10 +99,10 @@ export default function BasicModal(props) {
         <Textarea sx={{width:'95%'}} id='answer' aria-label="minimum height" minRows={6} placeholder={props.answer} />
         <br/>
         <br/>
-        <div>
+        <Box>
             <Button sx={"margin-left:30px;"} variant="contained" onClick={handleClose}>Cancelar</Button>
             <ChildModal id={props.id} sx={"margin-right:40px;"} handleClose={handleClose} />
-        </div>
+        </Box>
         </Box>
       </Modal>
     </div>
@@ -136,12 +136,10 @@ function ChildModal(props) {
   axiosInterceptorInstance.post(ENDPOINTS.editFAQ+props.id, questionData)
       .then(response => {
           setError(false);
-          console.log('Pregunta frecuente editada exitosamente:', response.data);
           handleOpen();
       })
       .catch(error => {
         setError(true);
-          console.error('Error al editar la pregunta frecuente:', error);
           handleOpen();
       });
   }
