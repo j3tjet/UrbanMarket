@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HelloController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\FAQController;
+use App\Http\Controllers\AuthController;
 
 /*
 |--------------------------------------------------------------------------
@@ -22,10 +23,25 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
-Route::get('/profile', [UserController::class, 'profile']);
 
 Route::post('/agregar-pregunta',[FAQController::class, "store"]);
 Route::get('/faqs',[FAQController::class, "getFaq"]);
 
 Route::post('/editar-pregunta/{id}',[FAQController::class, "update"]);
 Route::delete('/{id}',[FAQController::class, "delete"]);
+Route::controller(UserController::class)->group(function (){
+    Route::get('/user', 'index');
+    Route::post('/user', 'store');
+    Route::get('/user/{id}', 'show');
+    Route::put('/user/{id}', 'update');
+    Route::delete('/user/{id}', 'destroy');
+});
+
+Route::controller(AuthController::class)->group(function (){
+    Route::post('/login', 'login');
+});
+
+Route::middleware('auth:sanctum')->group(function(){
+    Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
+});
+ 

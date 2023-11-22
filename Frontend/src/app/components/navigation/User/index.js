@@ -1,15 +1,23 @@
 'use client'
 import { Avatar, Icon, IconButton, Menu, MenuItem } from "@mui/material"
 import { useState } from "react";
+import Logout from '../../LogoutButton';
+import { useRouter } from "next/navigation";
 
 export default function User() {
     const [anchorEl, setAnchorEl] = useState(null);
+    const router = useRouter();
+
     const open = Boolean(anchorEl);
     const handleClick = (event) => {
         setAnchorEl(event.currentTarget);
     };
     const handleClose = () => {
         setAnchorEl(null);
+    };
+    const redirectToProfile = () => {
+        router.push('/profile');
+        handleClose();
     };
 
     return (
@@ -52,8 +60,8 @@ export default function User() {
                     transformOrigin={{ horizontal: 'right', vertical: 'top' }}
                     anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
                 >
-                    <MenuItem onClick={handleClose}>Perfil</MenuItem>
-                    <MenuItem onClick={handleClose}>Cerrar sesión</MenuItem>
+                    <MenuItem onClick={redirectToProfile}>Perfil</MenuItem>
+                    <Logout />
                 </Menu>
             </IconButton>
 
