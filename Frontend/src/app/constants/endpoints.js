@@ -4,6 +4,7 @@ export const ENDPOINTS = {
     profile: '/profile',
     logout: '/logout',
     reports: '/reportes',
-    clientReport: '/reportes/clientes' 
+    clientReport: '/reportes/clientes', 
+    clientReportData: '/reporting/user/'
     //añadir todos los endpoints que se necesiten
 }
