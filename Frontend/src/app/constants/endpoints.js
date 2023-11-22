@@ -11,6 +11,10 @@ export const ENDPOINTS = {
     inventaryReportData: '/reporting/inventary/',
     login: '/login',
     logout: '/logout',
+    addFAQ: '/agregar-pregunta',
+    editFAQ: '/editar-pregunta/',
+    deleteFAQ: '/',
+    FAQS: '/faqs',
     ordersYear:'reporting/ordersYears',
     economicReport:'reporting/economicReport',
     //añadir todos los endpoints que se necesiten
