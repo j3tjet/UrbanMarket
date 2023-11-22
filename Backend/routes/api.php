@@ -3,12 +3,11 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HelloController;
-
 use App\Http\Controllers\ReportingController;
-
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\FAQController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\ReportingController;
+
 
 
 /*
@@ -26,8 +25,13 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
+Route::get ('/hello', [HelloController::class, 'hello']);
 
-Route::get('/hello', [HelloController::class, 'hello']);
+Route::post('/agregar-pregunta',[FAQController::class, "store"]);
+Route::get('/faqs',[FAQController::class, "getFaq"]);
+
+Route::post('/editar-pregunta/{id}',[FAQController::class, "update"]);
+Route::delete('/{id}',[FAQController::class, "delete"]);
 
 Route::prefix('/reporting')->group(function () {
     Route::get('/sale/{startDate}/{endDate}', [ReportingController::class, 'getSalesReport']);
@@ -55,4 +59,3 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
 });
  
-
