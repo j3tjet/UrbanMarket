@@ -1,5 +1,9 @@
 'use client'
 import Image from 'next/image'
+import styles from './page.module.css'
+import axiosInterceptorInstance from './axios/interceptor'
+import { useEffect, useState } from 'react'
+
 export default function Home() {
   const [message, setMessage] = useState('')
   
