@@ -3,9 +3,13 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HelloController;
+
+use App\Http\Controllers\ReportingController;
+
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ReportingController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -22,7 +26,12 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::get ('/hello', [HelloController::class, 'hello']);
+
+Route::get('/hello', [HelloController::class, 'hello']);
+
+
+Route::prefix('/reporting')->group(function () {
+
 
 Route::prefix('/reporting')->group(function () {
     Route::get('/sale/{startDate}/{endDate}', [ReportingController::class, 'getSalesReport']);
@@ -30,6 +39,9 @@ Route::prefix('/reporting')->group(function () {
     Route::get('/user/{startDate}/{endDate}', [ReportingController::class, 'getUserReport']);
     Route::get('/user-register', [ReportingController::class, 'getUserRegisterReport']);
     Route::delete('/user-register/{id}', [ReportingController::class, 'destroyUserRegistred']);
+   Route::get('/economicReport', [ReportingController::class, 'getEconomicReport']);
+    Route::get('/ordersYears', [ReportingController::class, 'getOrdersYears']);
+
 });
 
 Route::controller(UserController::class)->group(function (){
@@ -48,3 +60,4 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
 });
  
+
