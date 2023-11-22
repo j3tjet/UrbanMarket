@@ -16,7 +16,7 @@ const reportingOptions = [
     {
         optionName: "Clientes",
         icon: PeopleIcon,
-        route: ENDPOINTS.clientReport
+        route: "/reportes/clientes"
     },
     {
         optionName: "Ventas",
