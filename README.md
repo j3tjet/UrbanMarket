@@ -5,7 +5,6 @@ Este proyecto esta construido con [Next.js](https://nextjs.org/docs) y [Laravel 
 ## Requerimientos
 Estos son los Requerimientos para trabajar con el Proyecto, asi como el orden para instalarlos.
 - Un servidor PHP y MySQL, [Wamp](https://sourceforge.net/projects/wampserver/)(Recomendado) o Xampp
-- La version especifica de PHP 7.4.22([Aqui para Wamp](https://sourceforge.net/projects/wampserver/files/WampServer%203/WampServer%203.0.0/Addons/Php/wampserver3_x64_addon_php7.4.22.exe/download))
 - [Node JS](https://nodejs.org/dist/v20.9.0/node-v20.9.0-x64.msi)
 - [Composer](https://getcomposer.org/Composer-Setup.exe)
 - [Yarn](https://classic.yarnpkg.com/lang/en/docs/install/#windows-stable)(Package Manager de NodeJs)
