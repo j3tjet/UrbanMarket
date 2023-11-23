@@ -134,7 +134,7 @@ function ProductRegistration() {
       created_at:"2023-10-30"}
       )
     .then(() => {
-  
+      alert("Producto registrado exitosamente")
     })
   };
 
@@ -228,8 +228,8 @@ function ProductRegistration() {
                 sx={{ marginBottom: 0 }}
               >
                 <MenuItem value="1">Electrónica</MenuItem>
-                <MenuItem value="1">Ropa</MenuItem>
-                <MenuItem value="1">Hogar</MenuItem>
+                <MenuItem value="2">Ropa</MenuItem>
+                <MenuItem value="3">Hogar</MenuItem>
               </Select>
               
             </Grid>
