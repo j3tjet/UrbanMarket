@@ -1,5 +1,5 @@
 export const VALIDATION_MESSAGES = {
-    name: "Ingrese un nombre válido",
+    name: "Ingrese un nombre válido, el nombre solo puede contener letras",
     numero: "Este campo debe ser un numero",
     entero: "Este campo debe ser un numero entero",
     decimal: "Este campo debe ser un numero decimal",

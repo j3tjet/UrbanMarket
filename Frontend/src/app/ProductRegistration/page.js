@@ -1,9 +1,10 @@
 "use client"
-import { Container, Typography, Paper, TextField, Button, Grid, Box, Select, MenuItem, InputLabel, Input } from '@mui/material';
+import { Container, Typography, Paper, TextField, Button, Grid, Box, Select, MenuItem, InputLabel, Input, FormHelperText } from '@mui/material';
 import { useState } from 'react';
 import {registroProducto} from '../constants/schemas/validacionProducto';
 import { ENDPOINTS } from '../constants/endpoints';
 import axiosInterceptorInstance from '../axios/interceptor';
+
 function ProductRegistration() {
   const [product, setProduct] = useState({
     name: '',
@@ -54,11 +55,28 @@ function ProductRegistration() {
 
       reader.readAsDataURL(file);
     } else {
-      validateField(e);
+      validateField(e.target.name,e.target.value);
+      validateField(e.target.price,e.target.value);
+      validateField(e.target.stock,e.target.value);
+      validateField(e.target.description,e.target.value);
+      validateField(e.target.brand,e.target.value);
+      //validateField(e.target.image,e.target.value);
       setProduct((prevProducto) => ({ ...prevProducto, [name]: value }));
     }
   };
 
+  const validateField = async (fieldName, value) => {
+    try {
+      await registroProducto.validateAt(fieldName, { [fieldName]: value });
+      setError((prevError) => ({ ...prevError, [fieldName]: false, [fieldName + 'Message']: '' }));
+    } catch (err) {
+      setError((prevError) => ({ ...prevError, [fieldName]: true, [fieldName + 'Message']: err.message }));
+    }
+  };
+
+
+
+  /*
   const validateField = (event) => {
     const actualData = { ...product, [event.target.name]: event.target.value }
     registroProducto.validateAt(event.target.name, actualData)
@@ -76,8 +94,27 @@ function ProductRegistration() {
                 [event.target.name + 'Message']: err.message
             })
         })
-}
+    
+      actualData = { ...product, [event.target.description]: event.target.value }
+      registroProducto.validateAt(event.target.description, actualData)
+        .then(() => {
+          setError({
+              ...error,
+              [event.target.description]: false,
+              [event.target.description + 'Message']: ''
+            })
+        })
+        .catch((err) => {
+            setError({
+               ...error,
+               [event.target.description]: true,
+               [event.target.description + 'Message']: err.message
+        })
+      })
+      
 
+  }
+*/
   const handleSubmit = (e) => {
     e.preventDefault();
     // Aquí puedes realizar la lógica para enviar los datos del producto al servidor
@@ -118,8 +155,15 @@ function ProductRegistration() {
                 margin="normal"
                 variant="outlined"
                 value={product.name}
-                onChange={handleChange}
+                onChange={(e) =>{
+                  handleChange(e);
+                  validateField(e);
+                }}
+                error = {error.name}
+                helperText = {error.nameMessage}
                 sx={{ marginBottom: 0 }}
+                
+
               />
               <TextField
                 label="Código de producto"
@@ -138,7 +182,12 @@ function ProductRegistration() {
                 margin="normal"
                 variant="outlined"
                 value={product.price}
-                onChange={handleChange}
+                onChange={(e) =>{
+                  handleChange(e);
+                  validateField(e);
+                }}
+                error = {error.price}
+                helperText = {error.priceMessage}
                 sx={{ marginBottom: 0 }}
               />
               <TextField
@@ -148,7 +197,12 @@ function ProductRegistration() {
                 margin="normal"
                 variant="outlined"
                 value={product.brand}
-                onChange={handleChange}
+                onChange={(e) =>{
+                  handleChange(e);
+                  validateField(e);
+                }}
+                error = {error.brand}
+                helperText = {error.brandMessage}
                 sx={{ marginBottom: 0 }}
               />
               <TextField
@@ -188,6 +242,11 @@ function ProductRegistration() {
                     accept="image/*"
                     name="image"
                     onChange={handleChange}
+                    /*onChange={(e) =>{
+                      handleChange(e);
+                      validateField(e);
+                    }}
+                    error = {error.image}*/
                     sx={{ marginTop: 1, marginBottom: 1 }}
                 />
                 <Typography variant="caption">
@@ -201,7 +260,12 @@ function ProductRegistration() {
                 margin="normal"
                 variant="outlined"
                 value={product.stock}
-                onChange={handleChange}
+                onChange={(e) =>{
+                  handleChange(e);
+                  validateField(e);
+                }}
+                error = {error.stock}
+                helperText = {error.stockMessage}
                 sx={{ marginBottom: 0 }}
               />
             </Grid>
@@ -216,7 +280,12 @@ function ProductRegistration() {
                 margin="normal"
                 variant="outlined"
                 value={product.description}
-                onChange={handleChange}
+                onChange={(e) =>{
+                  handleChange(e);
+                  validateField(e);
+                }}
+                error = {error.description}
+                helperText = {error.descriptionMessage}
                 sx={{ marginTop: 0.5 }}
               />
             </Grid>
