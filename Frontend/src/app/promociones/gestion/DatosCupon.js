@@ -1,15 +1,16 @@
-import React,{useEffect, useState} from 'react'
+/*import React,{useEffect, useState} from 'react'
 import {ClickAwayListener, Modal} from '@material-ui/core';
 import { StylesProvider, makeStyles } from '@material-ui/core/styles';
 import InputLabel from '@mui/material/InputLabel';
 import Button from '@mui/material/Button';
+import { serverHooks } from 'next/dist/server/app-render/entry-base';
 
-/* async function cargarList(id){
+ async function cargarList(id){
     const url = "" + id
     const res = await fetch(url)
     const data = await res.json()
     return data
-} */
+} 
 
 const useStyles=makeStyles((theme)=>({
     modal: {
@@ -38,8 +39,8 @@ const useStyles=makeStyles((theme)=>({
 
 
 const  DatosCupon = ({isOpen,onClose,id})=> {
-/*     const list = await cargarList(id); */
-    const styles = useStyles();
+   const list = await cargarList(id); 
+    const styles = useStyles();{
 
     return (
         <div>
@@ -76,7 +77,7 @@ const  DatosCupon = ({isOpen,onClose,id})=> {
             </div>
     </Modal>
     </div>
-  )
-}
+  );
+}}
 
-export default DatosCupon
+export default DatosCupon*/

@@ -19,7 +19,7 @@ import IconButton from '@mui/material/IconButton';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import DatosCupon from './DatosCupon';
-
+import axiosInterceptorInstance from '@/app/axios/interceptor';
 
 
 const TableFilter = () => {
@@ -35,10 +35,10 @@ const TableFilter = () => {
  
   
 
-  useEffect(() => {
+ useEffect(() => {
    
    
-    axios.get('http://127.0.0.1:8000/api/promotions')
+   axios.get('http://127.0.0.1:8000/api/discounts')
       .then(response => {
         setData(response.data);
         setFilteredData(response.data); 
@@ -47,7 +47,8 @@ const TableFilter = () => {
       .catch(error => {
         console.error('Error al obtener datos:', error);
       });
-  }, []);
+    }, []);
+ 
 
   const handleSearch = () => {
     
@@ -65,7 +66,7 @@ const TableFilter = () => {
   const handleSearchProduct = () => {
     
     const filtered = data.filter(item =>
-    item.productName.toLowerCase().includes(searchProduct.toLowerCase())
+    item.name.toLowerCase().includes(searchProduct.toLowerCase())
     );
     setFilteredData(filtered);
   };
@@ -144,7 +145,7 @@ const TableFilter = () => {
             
             
       </TableRow>
-       { /*</Box>*/ }
+        { /*</Box>*/ }
    
       
      
@@ -154,7 +155,7 @@ const TableFilter = () => {
           <TableRow  >
             <TableCell  align="center"   >id</TableCell>
             <TableCell align="center">Nombre </TableCell>
-            <TableCell align="center">Producto</TableCell>
+            <TableCell align="center">Descripción</TableCell>
             <TableCell align="center">Tipo de Promoción</TableCell>
             <TableCell  align="center">acciones</TableCell>     
           </TableRow>
@@ -167,11 +168,11 @@ const TableFilter = () => {
              
             >
               <TableCell component="th" scope="row">
-                {row.discount_id}
+                {row.id}
               </TableCell>
               <TableCell align="center" 
-                    >{row.discountName}</TableCell>
-              <TableCell align="center">{row.productName}</TableCell>
+                    >{row.name}</TableCell>
+              <TableCell align="center">{row.description }</TableCell>
               <TableCell align="center">{row.type_discount===0?("cupón"):("descuento")}</TableCell>
              
               <TableCell aling="center">
@@ -188,7 +189,7 @@ const TableFilter = () => {
                   <SvgIcon><path  fill="#FF0000"d="M17.114,3.923h-4.589V2.427c0-0.252-0.207-0.459-0.46-0.459H7.935c-0.252,0-0.459,0.207-0.459,0.459v1.496h-4.59c-0.252,0-0.459,0.205-0.459,0.459c0,0.252,0.207,0.459,0.459,0.459h1.51v12.732c0,0.252,0.207,0.459,0.459,0.459h10.29c0.254,0,0.459-0.207,0.459-0.459V4.841h1.511c0.252,0,0.459-0.207,0.459-0.459C17.573,4.127,17.366,3.923,17.114,3.923M8.394,2.886h3.214v0.918H8.394V2.886z M14.686,17.114H5.314V4.841h9.372V17.114z M12.525,7.306v7.344c0,0.252-0.207,0.459-0.46,0.459s-0.458-0.207-0.458-0.459V7.306c0-0.254,0.205-0.459,0.458-0.459S12.525,7.051,12.525,7.306M8.394,7.306v7.344c0,0.252-0.207,0.459-0.459,0.459s-0.459-0.207-0.459-0.459V7.306c0-0.254,0.207-0.459,0.459-0.459S8.394,7.051,8.394,7.306" ></path></SvgIcon>
                         
                    </Button>
-                 <DatosCupon isOpen={mostrar} onClose={abrirCerrarModal} id={6} />
+                 {/*<DatosCupon isOpen={mostrar} onClose={abrirCerrarModal} id={6} />*/}
                   
                </Stack>
              
