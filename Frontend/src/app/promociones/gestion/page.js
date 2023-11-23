@@ -16,11 +16,9 @@ import CssBaseline from '@mui/material/CssBaseline';
 import { Box, Container } from '@mui/system';
 import TextField from '@mui/material/TextField';
 import { useRouter } from 'next/navigation';
-
-
-
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
+import IconButton  from '@mui/material/IconButton';
 import DatosCupon from './DatosCupon';
 import axiosInterceptorInstance from '@/app/axios/interceptor';
 
@@ -29,10 +27,10 @@ const TableFilter = () => {
   const [data, setData] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
-  const [searchProduct, setSearchProduct] = useState('');
+  const [searchName, setSearchName] = useState('');
 
  
-  
+  const router = useRouter();
   const [mostrar,setMostrar] = useState(false);
 
   const abrirCerrarModal = () => {
@@ -69,10 +67,10 @@ const TableFilter = () => {
    setFilteredData(filtered);
          
   };
-  const handleSearchProduct = () => {
+  const handleSearchName = () => {
     
     const filtered = data.filter(item =>
-    item.name.toLowerCase().includes(searchProduct.toLowerCase())
+    item.name.toLowerCase().includes(searchName.toLowerCase())
     );
     setFilteredData(filtered);
   };
@@ -83,10 +81,10 @@ const TableFilter = () => {
    <>
    
     <h1  align="center"> Gestionar Promoción</h1>
-    ¨{/*+<CssBaseline />*/}
+    ¨<CssBaseline />
       <Container fixed>
         
-      { /*<Box  align= "center" sx={{ Width: 580 }}>*/}
+      <Box  align= "center" sx={{ Width: 580 }}>
        
         <TableRow>
           
@@ -116,18 +114,18 @@ const TableFilter = () => {
         </TableCell>
             
           <TableCell>
-                   Productos     
+                   Nombre promocion    
            </TableCell>
            <TableCell>
                     <TextField
                      
-                        label="productos"
+                        label="promocion"
                         variant="outlined"
-                        value={searchProduct}
+                        value={searchName}
                         sx={{ width: 300 }}s
-                        onChange={(e) => setSearchProduct(e.target.value)}
+                        onChange={(e) => setSearchName(e.target.value)}
                         onClick={() => {
-                          handleSearchProduct();
+                          handleSearchName();
         
                                 }}
                                 />
@@ -154,7 +152,7 @@ const TableFilter = () => {
             
             
       </TableRow>
-        { /*</Box>*/ }
+        </Box>
    
       
      
@@ -173,7 +171,7 @@ const TableFilter = () => {
           {filteredData.map((row) => (
             <TableRow
               key={row.id}
-             // sx={{ '&:last-child td, &:last-child th': { border: 0 } }}
+           
              
             >
               <TableCell component="th" scope="row">
