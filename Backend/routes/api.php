@@ -59,3 +59,13 @@ Route::controller(AuthController::class)->group(function (){
 Route::middleware('auth:sanctum')->group(function(){
     Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
 });
+
+Route::controller(DiscountController::class) -> group(function(){
+    Route::get('/discounts','index');
+    Route::post('/discount','store');
+});
+
+Route::controller(PromotionController::class) -> group(function(){
+    Route::get('/promotions','index');
+    Route::get('/promotions/product', 'getProductNames');
+});
