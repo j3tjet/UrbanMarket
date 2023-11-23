@@ -1,7 +1,7 @@
 "use client"
 import { Container, Typography, Paper, TextField, Button, Grid, Box, Select, MenuItem, InputLabel, Input, FormHelperText } from '@mui/material';
-import { useState } from 'react';
-import {registroProducto} from '../constants/schemas/validacionProducto';
+import { useState,useEffect } from 'react';
+import {registroProducto,productSchema} from '../constants/schemas/validacionProducto';
 import { ENDPOINTS } from '../constants/endpoints';
 import axiosInterceptorInstance from '../axios/interceptor';
 
@@ -10,14 +10,14 @@ function ProductRegistration() {
     name: '',
     code: '',
     description:'',
-    price:0,
-    stock:0,
+    price:'0',
+    stock:'0',
     brand:'',
     provider:'',
     image:'',
     category_id:0,
     updated_at:"2023-10-30",
-    created_at:"2023-10-30"
+    created_at:"2023-10-30",
   });
 
   const errorValues = {
@@ -29,7 +29,7 @@ function ProductRegistration() {
     brand:false,
     provider:'',
     image:false,
-    category_id: '',
+    category_id: false,
     updated_at:'',
     created_at:''
   }
@@ -55,11 +55,7 @@ function ProductRegistration() {
 
       reader.readAsDataURL(file);
     } else {
-      validateField(e.target.name,e.target.value);
-      validateField(e.target.price,e.target.value);
-      validateField(e.target.stock,e.target.value);
-      validateField(e.target.description,e.target.value);
-      validateField(e.target.brand,e.target.value);
+      
       //validateField(e.target.image,e.target.value);
       setProduct((prevProducto) => ({ ...prevProducto, [name]: value }));
     }
@@ -74,68 +70,49 @@ function ProductRegistration() {
     }
   };
 
+  const handleSave = () => {
+    // Validar que los campos requeridos no estén vacíos
+    const requiredFields = ['name', 'price', 'stock','description','brand'];
+    const emptyFields = requiredFields.filter(field => !product[field]);
+  
+    if (emptyFields.length > 0) {
+      alert('Todos los campos requeridos deben estar llenos');
+      return;
+    }
+  }  
 
 
-  /*
-  const validateField = (event) => {
-    const actualData = { ...product, [event.target.name]: event.target.value }
-    registroProducto.validateAt(event.target.name, actualData)
-        .then(() => {
-            setError({
-                ...error,
-                [event.target.name]: false,
-                [event.target.name + 'Message']: ''
-            })
-        })
-        .catch((err) => {
-            setError({
-                ...error,
-                [event.target.name]: true,
-                [event.target.name + 'Message']: err.message
-            })
-        })
-    
-      actualData = { ...product, [event.target.description]: event.target.value }
-      registroProducto.validateAt(event.target.description, actualData)
-        .then(() => {
-          setError({
-              ...error,
-              [event.target.description]: false,
-              [event.target.description + 'Message']: ''
-            })
-        })
-        .catch((err) => {
-            setError({
-               ...error,
-               [event.target.description]: true,
-               [event.target.description + 'Message']: err.message
-        })
-      })
-      
-
-  }
-*/
   const handleSubmit = (e) => {
     e.preventDefault();
     // Aquí puedes realizar la lógica para enviar los datos del producto al servidor
     console.log('Datos del nuevo producto:', product);
     // También puedes agregar aquí la lógica para redirigir a la página de detalles del producto, etc.
-    axiosInterceptorInstance.post(ENDPOINTS.registerProduct, 
-      {name: product.name,
-      code: product.code,
-      description: product.description,
-      price: product.price,
-      stock:product.stock,
-      brand:product.brand,
-      provider:product.provider,
-      image:"imagen",
-      category_id:product.category_id,
-      updated_at:"2023-10-30",
-      created_at:"2023-10-30"}
-      )
-    .then(() => {
-      alert("Producto registrado exitosamente")
-    })
+    validateField('name',product.name);
+    validateField('price',product.price);
+    validateField('stock',product.stock);
+    validateField('description',product.description);
+    validateField('brand',product.brand);
+
+    if (!(!error.name || !error.description || !error.price || !error.stock || !error.brand || !error.category_id /*!error.image */) ){
+      axiosInterceptorInstance.post(ENDPOINTS.registerProduct, 
+        {name: product.name,
+        code: product.code,
+        description: product.description,
+        price: product.price,
+        stock:product.stock,
+        brand:product.brand,
+        provider:product.provider,
+        image:"imagen",
+        category_id:product.category_id,
+        updated_at:"2023-10-30",
+        created_at:"2023-10-30"}
+        )
+      .then(() => {
+        alert("Producto registrado exitosamente")
+      })
+    }
+
+    
   };
 
   return (
@@ -297,7 +274,7 @@ function ProductRegistration() {
               }, }} >
               Cancelar
             </Button>
-            <Button type="submit" variant="contained" sx={{backgroundColor: '#6788C3' , borderRadius: '15px',height: '50px', width: '200px', '&:hover': {
+            <Button type="submit" onClick={handleSave} variant="contained" sx={{backgroundColor: '#6788C3' , borderRadius: '15px',height: '50px', width: '200px', '&:hover': {
                 backgroundColor: '#32569B', // Cambia al color que desees al pasar el mouse
               }, }} >
               Registrar
