@@ -1,6 +1,7 @@
 import React,{useEffect, useState} from 'react'
-import {ClickAwayListener, Modal} from '@material-ui/core';
-import { StylesProvider, makeStyles } from '@material-ui/core/styles';
+import {ClickAwayListener, Modal} from '@mui/material';
+/* import { StylesProvider, makeStyles } from '@mui/styles'; */
+import {makeStyles} from '@mui/styles';
 import InputLabel from '@mui/material/InputLabel';
 import Button from '@mui/material/Button';
 
