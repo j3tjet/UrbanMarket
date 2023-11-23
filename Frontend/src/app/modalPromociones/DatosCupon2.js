@@ -4,43 +4,48 @@ import {Box} from '@mui/system'
 
 import InputLabel from '@mui/material/InputLabel';
 import Button from '@mui/material/Button';
-/* import { serverHooks } from 'next/dist/server/app-render/entry-base';
+import { serverHooks } from 'next/dist/server/app-render/entry-base';
 
- async function cargarList(id){
-    const url = "" + id
-    const res = await fetch(url)
-    const data = await res.json()
-    return data
-}  */
 
-const modalStyle={
-        position: 'absolute',
-        width: 400,
-        borderRadius: '8px',
-        backgroundColor: '#fff',
-        border:'2px solid #fff',
-        boxShadow: 5,
-        padding: '16px 32px 24px',
-        top: '50%',
-        left: '50%',
-        transform: 'translate(-50%, -50%)',
-};
 
-const inputLabelStyle = {
-        color: 'black'
-};
 
-const botonStyle = {
-      color: "#000",
-      '&:hover':{
-        backgroundColor:'#A02433',
-        color: '#fff',
-      }
-};
 
 
 const  DatosCupon = ({isOpen,onClose,id})=> {
-   /* const list = await cargarList(id);  */
+
+  async function cargarList(idCupon){
+    const url = "" + idCupon
+    const res = await fetch(url)
+    const data = await res.json()
+    return data
+} 
+
+   const list =  cargarList(id);  
+
+   const modalStyle={
+    position: 'absolute',
+    width: 400,
+    borderRadius: '8px',
+    backgroundColor: '#fff',
+    border:'2px solid #fff',
+    boxShadow: 5,
+    padding: '16px 32px 24px',
+    top: '50%',
+    left: '50%',
+    transform: 'translate(-50%, -50%)',
+};
+
+const inputLabelStyle = {
+    color: 'black'
+};
+
+const botonStyle = {
+  color: "#000",
+  '&:hover':{
+    backgroundColor:'#A02433',
+    color: '#fff',
+  }
+};
 
     return (
         <div>
@@ -50,9 +55,9 @@ const  DatosCupon = ({isOpen,onClose,id})=> {
             >
              <Box sx={modalStyle}>
                      <div align='center'>
-                       <h2>Mostramos datos del cupon</h2>
+                       <h2>Datos del cupon</h2>
                      </div>
-                     <InputLabel sx={inputLabelStyle}>Descripción: {id} </InputLabel>
+                     <InputLabel sx={inputLabelStyle}>Descripción: {} </InputLabel>
                      <br/>
                      <InputLabel sx={inputLabelStyle}>Categoria:</InputLabel>
                      <br/>
