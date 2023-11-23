@@ -14,11 +14,9 @@ import {
   Box
 } from '@mui/material';
 
-function MiComponente() {
+function CrearPromocion() {
   const handleSubmit = (e) =>{
     e.preventDefault();
-    //console.log("Submit")
-      // Realiza la llamada a Axios
       axios.post("http://127.0.0.1:8000/api/discount", {
         name,
         description,
@@ -50,17 +48,17 @@ function MiComponente() {
           console.error("Error al crear promocion:", error);
         });
   };
-
-  //React.useEffect(() => {
-  //  getProducts()
-  //  console.log(products)
-  //})
-
-  const getProducts = async() => {
-    await axios.get("http://127.0.0.1:8000/api/productsWithPromotions").then(response => { 
-      setProducts(response)
-    })
-  }
+  
+  React.useEffect(() => {
+    axios.get('http://127.0.0.1:8000/api/promotions/product')
+        .then(response => {
+            setProducts(response.data);
+        })
+        .catch(error => {
+            console.error('Error fetching product names', error);
+        });
+  }, []);
+ 
   const [name, setName] = React.useState('');
   const [products, setProducts] = React.useState([]);
   const [errorName, setErrorName] = React.useState({error:false,message:"",});
@@ -124,10 +122,12 @@ function MiComponente() {
     setFinalDate(event.target.value);
   };
   return (
-    <div style={{ margin: '12vh' }}>
-      <Typography variant="h4" component="h1" gutterBottom style={{ marginBottom: '6vh' }}>
+    <Box style={{ margin: '12vh' }}>
+      <Box display="flex" justifyContent="center" alignItems="center" style={{ height: '8vh', marginBottom: '3vh'}}>
+      <Typography variant="h4" component="h1" gutterBottom>
         CREAR PROMOCIÓN
       </Typography>
+      </Box>
       <Box component="form" onSubmit={handleSubmit}>
       <Grid container>
         <Grid item xs={6}>
@@ -163,8 +163,10 @@ function MiComponente() {
             <Grid item xs={6}>
               <FormControl fullWidth>
                 <Select>
-                  <MenuItem value=""><em>Selecciona un producto</em></MenuItem>
-                  
+                <MenuItem value=""><em>Selecciona un producto</em></MenuItem>
+                    {products.map((product) => ( 
+                  <MenuItem key={product.id} value={product.id}>{product.name}</MenuItem>
+                ))}
                 </Select>
               </FormControl>
             </Grid>
@@ -223,7 +225,7 @@ function MiComponente() {
               />
             </Grid>
             <Grid item xs={2}>
-              <Typography variant="subtitle1">Hasta:</Typography>
+              <Typography variant="subtitle1" >Hasta:</Typography>
             </Grid>
             <Grid item xs={3}>
               <TextField
@@ -233,7 +235,7 @@ function MiComponente() {
                 type="date"
                 InputLabelProps={{
                   shrink: true,
-                }}
+                }} 
                 inputProps={{
                     min: new Date().toISOString().split('T')[0],
                 }}
@@ -361,8 +363,8 @@ function MiComponente() {
         </Grid>
       </Grid>
       </Box> 
-    </div>
+    </Box>
   );
 }
 
-export default MiComponente;
+export default CrearPromocion;

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\models\Promotion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use App\models\Product;
 
 class PromotionController extends Controller
 {
@@ -22,6 +23,11 @@ class PromotionController extends Controller
     {
         $promotions = DB::select('CALL select_products_with_promotions(?)', array($request->id));
         return $promotions;
+    }
+
+    public function getProductNames(){
+       $productNames = Product::select('id', 'name')-> get();
+       return $productNames;
     }
 
 }
