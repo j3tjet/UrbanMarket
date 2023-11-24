@@ -9,7 +9,6 @@ import { ENDPOINTS } from '../../constants/endpoints'
 import styles from './page.module.css'
 
 export default function SupportPage() {
-  const [user, setUser] = useState({ is_admin : 0});
   const [data, setData] = useState([]);
   const [faqs, setFaqs] = useState([]);
   useEffect(() => {
@@ -30,9 +29,9 @@ export default function SupportPage() {
 
   return (
     <Box sx={ {margin: "10rem"  }}>
-      {user.is_admin==1?<BasicModal user_id={user.id}></BasicModal>:""}
+      <BasicModal user_id={1}></BasicModal>
       <SearchBar faqs={faqs} setFaqs={setFaqs} initialData={data} />
-      <FAQ admin={user.is_admin} faqs={faqs} />
+      <FAQ admin={1} faqs={faqs} />
    </Box>
    
   )
