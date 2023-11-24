@@ -18,7 +18,7 @@ function CrearPromocion() {
   const handleSubmit = (e) =>{
     e.preventDefault();
       axios.post("http://127.0.0.1:8000/api/discount", {
-        id:8,
+        id,
         name,
         description,
         type_discount,
@@ -76,6 +76,7 @@ function CrearPromocion() {
   const [errorDate, setErrorDate] = useState({error:false,message:"",});
   const [discount, setDiscount] = useState(0);
   const [cupon, setCupon] = useState(0);
+  const [id, setSelectedProductId] = useState("");
 
   const handleChange = (event) => {
     const inputValue = event.target.value;
@@ -163,12 +164,13 @@ function CrearPromocion() {
             </Grid>            
             <Grid item xs={6}>
               <FormControl fullWidth>
-                <Select>
-                <MenuItem value=""><em>Selecciona un producto</em></MenuItem>
-                    {products.map((product) => (
-                  <MenuItem key={product.id} value={product.id}>{product.name}</MenuItem>
-                ))}
-                </Select>
+              <Select onChange={(event) => setSelectedProductId(event.target.value)}>
+                  <MenuItem value=""><em>Selecciona un producto</em></MenuItem>
+                  {products.map((product) => (
+                      <MenuItem key={product.id} value={product.id}>{product.name}</MenuItem>
+                  ))}
+              </Select>
+
               </FormControl>
             </Grid>
           </Grid>
