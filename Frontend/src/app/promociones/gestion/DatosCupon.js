@@ -3,22 +3,23 @@ import { Modal} from '@mui/material';
 import {Box} from '@mui/system'
 import InputLabel from '@mui/material/InputLabel';
 import Button from '@mui/material/Button';
-
-
-/* import { serverHooks } from 'next/dist/server/app-render/entry-base';
-
- async function cargarList(idCupon){
-    const url = "" + idCupon
-    const res = await fetch(url)
-    const data = await res.json()
-    return data
-}  */
-
-
+import axiosInterceptorInstance from '../axios/interceptor';
 
 
 const  DatosCupon = ({isOpen,onClose,id})=> {
- /* const list = await cargarList(id);  */
+
+  const [cupon, setCupon] = useState([]);
+
+  useEffect(() => {
+    axiosInterceptorInstance.get(`http://127.0.0.1:8000/api/promotions/product`)
+        .then(response => {
+            setCupon(response.data);
+        })
+        .catch(error => {
+            console.error('Error al obtener nombres de los productos', error);
+        });
+  }, []);
+
    const modalStyle={
     position: 'absolute',
     width: 400,
@@ -43,7 +44,17 @@ const botonStyle = {
     color: '#fff',
   }
 };
-return (
+
+const eliminarDatosCupon = async (idEliminar) =>{
+  try{
+    await axiosInterceptorInstance.delete(`http:..../${idEliminar}`);
+    onClose();
+  }catch (error){
+    console.error('Error al eliminar el cupon', error);
+  }
+}
+
+    return (
         <div>
             <Modal
                 open={isOpen}
@@ -51,9 +62,9 @@ return (
             >
              <Box sx={modalStyle}>
                      <div align='center'>
-                       <h2>Mostramos datos del cupon</h2>
+                       <h2>Datos del cupon</h2>
                      </div>
-                     <InputLabel sx={inputLabelStyle}>Descripción: {id} </InputLabel>
+                     <InputLabel sx={inputLabelStyle}>Descripción: {cupon.descripcion} </InputLabel>
                      <br/>
                      <InputLabel sx={inputLabelStyle}>Categoria:</InputLabel>
                      <br/>
@@ -72,7 +83,7 @@ return (
                      <h3 align='center'>¿Esta seguro de eliminar esta promocion?</h3>
                      <br/>
                      <div align='center'>
-                       <Button sx={botonStyle} onClick={onClose}>Si</Button>
+                       <Button sx={botonStyle} onClick={eliminarDatosCupon(id)}>Si</Button>
                        <Button sx={botonStyle} onClick={onClose}>No</Button>
                      </div>
                </Box>
