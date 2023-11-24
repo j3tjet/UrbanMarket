@@ -16,7 +16,6 @@ export default function SupportPage() {
     const fetchFaqs = async () => {
       try {
         const response = await axiosInterceptorInstance.get(ENDPOINTS.FAQS);
-        setUser(JSON.parse(localStorage.getItem('user')));
         setFaqs(response.data.faqs);
         setData(response.data.faqs);
       } catch (error) {
