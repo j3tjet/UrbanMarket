@@ -1,9 +1,9 @@
 import { VALIDATION_MESSAGES } from "../messages";
-import { object, string, ref } from 'yup';
+import { object, string, number,mixed } from 'yup';
 
-export const registerSchema = object({
-    name: string().required(VALIDATION_MESSAGES.required),
-    email: string().email(VALIDATION_MESSAGES.email).required(VALIDATION_MESSAGES.required),
-    password: string().min(8, VALIDATION_MESSAGES.password).required(VALIDATION_MESSAGES.required),
-    repeatPassword: string().oneOf([ref('password')], VALIDATION_MESSAGES.repeatPassword).required(VALIDATION_MESSAGES.required),
+export const registerCategory = object().shape({
+    name: string().matches('/^[a-zA-Z]+$/',VALIDATION_MESSAGES.letras).required(VALIDATION_MESSAGES.required),
+    detail: string(),
+    //icon: required(VALIDATION_MESSAGES.required),
+    //categoria_id : number(VALIDATION_MESSAGES.numero).integer(VALIDATION_MESSAGES.entero).required(VALIDATION_MESSAGES.required)
 });

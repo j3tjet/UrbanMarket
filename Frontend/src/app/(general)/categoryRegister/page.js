@@ -1,6 +1,7 @@
 "use client"
-import { Container, Typography, Paper, TextField, Button, Grid, Box, Select, MenuItem, InputLabel, Input } from '@mui/material';
+import { Container, Typography, Paper, TextField, Button, Grid, Box, Select, MenuItem, InputLabel, Input,FormHelperText} from '@mui/material';
 import { useState } from 'react';
+import {registerCategory} from '../../constants/schemas/register'
 import ENDPOINTS from '../../constants/endpoints'
 import axiosInterceptorInstance from '@/app/axios/interceptor';
 function CreateCategory() {
@@ -15,7 +16,7 @@ function CreateCategory() {
     name: false,
     detail: false,
     icon:false,
-    categoryParent: null
+    categoryParent: ''
   }
 
   const [error, setError] = useState(errorValues);
@@ -43,11 +44,23 @@ function CreateCategory() {
     }
   };
 
+  const validateField = async (fieldName, value) => {
+    try {
+      await registerCategory.validateAt(fieldName, { [fieldName]: value });
+      setError((prevError) => ({ ...prevError, [fieldName]: false, [fieldName + 'Message']: '' }));
+    } catch (err) {
+      setError((prevError) => ({ ...prevError, [fieldName]: true, [fieldName + 'Message']: err.message }));
+    }
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log('Datos del nuevo producto:', category);
-
-//    if (!(!error.name || !error.description || !error.price || !error.stock || !error.brand || !error.category_id /*!error.image */) ){
+    validateField('name',category.name);
+    validateField('detail',category.detail);
+    //validateField('icon',categoryParent.category_parent_id);
+    //validateField('icon',categoryParent.icon);
+    if (!(!error.name || !error.detail /*|| !error.icon || !error.category_parent_id*/) ){
       axiosInterceptorInstance.post("http://localhost:8000/api/create-category", 
         {name: category.name,
         detail: category.detail,
@@ -59,7 +72,7 @@ function CreateCategory() {
       .then(() => {
         alert("Categoria registrada exitosamente")
       })
-   // }
+    }
 
     
   };
@@ -81,7 +94,12 @@ function CreateCategory() {
                 margin="normal"
                 variant="outlined"
                 value={category.name}
-                onChange={handleChange}
+                onChange={(e) =>{
+                  handleChange(e);
+                  validateField(e);
+                }}
+                error = {error.name}
+                helperText = {error.nameMessage}
                 sx={{ marginBottom: '14px' }}
               /> 
               <TextField
@@ -93,7 +111,12 @@ function CreateCategory() {
                 margin="normal"
                 variant="outlined"
                 value={category.detail}
-                onChange={handleChange}
+                onChange={(e) =>{
+                  handleChange(e);
+                  validateField(e);
+                }}
+                error = {error.detail}
+                helperText = {error.detailMessage}
                 sx={{ marginBottom: '14px' }}
               />
 
@@ -105,6 +128,15 @@ function CreateCategory() {
                 fullWidth
                 value={category.category_parent_id}
                 onChange={handleChange}
+                /*
+                onChange={(e) =>{
+                  handleChange(e);
+                  validateField(e);
+                }}
+                error = {error.categoria_parent_id}
+                helperText = {error.categoria_parent_idMessage}
+                */
+
                 label="Categoría"
                 sx={{ marginBottom: 0 }}
               >
@@ -123,6 +155,13 @@ function CreateCategory() {
                     accept="icon/*"
                     name="icon"
                     onChange={handleChange}
+                    /* 
+                    onChange={(e) =>{
+                    handleChange(e);
+                    validateField(e);
+                    }}
+                    error = {error.icon}
+                    helperText = {error.iconMessage} */
                     sx={{ marginTop: 1, marginBottom: 1 }}
                 />
                 <Typography variant="caption">
