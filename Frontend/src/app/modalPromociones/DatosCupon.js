@@ -1,4 +1,4 @@
-import React,{useEffect, useState} from 'react'
+import {useEffect, useState} from 'react'
 import { Modal} from '@mui/material';
 import {Box} from '@mui/system'
 import InputLabel from '@mui/material/InputLabel';
@@ -11,7 +11,7 @@ const  DatosCupon = ({isOpen,onClose,id})=> {
   const [cupon, setCupon] = useState([]);
 
   useEffect(() => {
-    axiosInterceptorInstance.get(`http://127.0.0.1:8000/api/promotions/product`)
+    axiosInterceptorInstance.get(`http`)
         .then(response => {
             setCupon(response.data);
         })
@@ -64,7 +64,9 @@ const eliminarDatosCupon = async (idEliminar) =>{
                      <div align='center'>
                        <h2>Datos del cupon</h2>
                      </div>
-                     <InputLabel sx={inputLabelStyle}>Descripción: {cupon.descripcion} </InputLabel>
+                     <InputLabel sx={inputLabelStyle}>Id: {id} </InputLabel>
+                     <br/>
+                     <InputLabel sx={inputLabelStyle}>Descripción: </InputLabel>
                      <br/>
                      <InputLabel sx={inputLabelStyle}>Categoria:</InputLabel>
                      <br/>
@@ -83,7 +85,7 @@ const eliminarDatosCupon = async (idEliminar) =>{
                      <h3 align='center'>¿Esta seguro de eliminar esta promocion?</h3>
                      <br/>
                      <div align='center'>
-                       <Button sx={botonStyle} onClick={eliminarDatosCupon(id)}>Si</Button>
+                       <Button sx={botonStyle} onClick={onClose}>Si</Button>
                        <Button sx={botonStyle} onClick={onClose}>No</Button>
                      </div>
                </Box>
