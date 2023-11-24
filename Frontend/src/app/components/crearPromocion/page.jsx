@@ -1,6 +1,6 @@
 'use client'
 import {useState, useEffect} from 'react';
-import axios from 'axios';
+import axiosInterceptorInstance from '../../axios/interceptor';
 import {
   TextField,
   FormControl,
@@ -15,9 +15,9 @@ import {
 } from '@mui/material';
 
 function CrearPromocion() {
-  const handleSubmit = (e) =>{
+  const handleSubmit = (e) => {
     e.preventDefault();
-      axios.post("http://127.0.0.1:8000/api/discount", {
+    axiosInterceptorInstance.post("http://127.0.0.1:8000/api/discount", {
         id,
         name,
         description,
@@ -29,34 +29,34 @@ function CrearPromocion() {
         discount,
         cupon,
         code,
-      })
-        .then(response => {
-          setName('');
-          setProducts([]);
-          setErrorName({ error: false, message: "" });
-          setDescription('');
-          setErrorDescription({ errorD: false, messageD: "" });
-          setLimit('');
-          setValue('');
-          setSelectType('');
-          setInitialDate('');
-          setFinalDate('');
-          setErrorDate({ error: false, message: "" });
-          setMostrarCodigo(false);
-          setTipoPromocion(null);
-        })
-        .catch(error => {
-          console.error("Error al crear promocion:", error);
-        });
+    })
+    .then(response => {
+      setName('');
+      setProducts([]);
+      setErrorName({ error: false, message: "" });
+      setDescription('');
+      setErrorDescription({ errorD: false, messageD: "" });
+      setLimit('');
+      setValue('');
+      setSelectType('');
+      setInitialDate('');
+      setFinalDate('');
+      setErrorDate({ error: false, message: "" });
+      setMostrarCodigo(false);
+      setTipoPromocion(null);
+    })
+    .catch(error => {
+        console.error("Error al crear promocion:", error);
+    });
   };
   
   useEffect(() => {
-    axios.get('http://127.0.0.1:8000/api/promotions/product')
+    axiosInterceptorInstance.get('http://127.0.0.1:8000/api/promotions/product')
         .then(response => {
             setProducts(response.data);
         })
         .catch(error => {
-            console.error('Error fetching product names', error);
+            console.error('Error al obtener nombres de los productos', error);
         });
   }, []);
  
