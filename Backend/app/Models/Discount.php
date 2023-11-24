@@ -9,8 +9,5 @@ class Discount extends Model
 {
     use HasFactory;
 
-    public function promotions()
-    {
-        return $this->hasMany(Promotion::class);
-    }
+    protected $fillable = ['name','description','type_discount','value','start_date','final_date','use_max','is_discount','is_coupon','code_coupon'];
 }

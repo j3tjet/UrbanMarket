@@ -30,7 +30,8 @@ class DiscountController extends Controller
         $discount->cupon = $request->cupon;
         $discount->code = $request->code;
         $discount->save();
-        return $discount;
+        //return $discount;
+        return $discount->id;
         
     }
 }

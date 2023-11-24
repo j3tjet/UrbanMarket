@@ -7,6 +7,10 @@ use App\Http\Controllers\ReportingController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\FAQController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PromotionController;
+use App\Http\Controllers\DiscountController;
+use App\Http\Controllers\MarketingController;
+
 
 
 
@@ -60,12 +64,10 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
 });
 
-Route::controller(DiscountController::class) -> group(function(){
-    Route::get('/discounts','index');
+Route::controller(MarketingController::class) -> group(function(){
     Route::post('/discount','store');
 });
 
 Route::controller(PromotionController::class) -> group(function(){
-    Route::get('/promotions','index');
     Route::get('/promotions/product', 'getProductNames');
 });

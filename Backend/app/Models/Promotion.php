@@ -9,13 +9,5 @@ class Promotion extends Model
 {
     use HasFactory;
 
-    public function product()
-    {
-        return $this->belongsTo(Product::class);
-    }
-
-    public function discount()
-    {
-        return $this->belongsTo(Discount::class);
-    }
+    protected $fillable = ['product_id','discount_id'];
 }

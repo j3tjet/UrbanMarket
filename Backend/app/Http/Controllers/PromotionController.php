@@ -15,4 +15,13 @@ class PromotionController extends Controller
        return $productNames;
     }
 
+    public function store(Request $request)
+    {
+        $promotion = new Promotion();
+        $promotion->discount_id = $request->discount_id;
+        $promotion->product_id = $request->product_id;
+        $promotion->save();
+        return $promotion;
+    }
+
 }
