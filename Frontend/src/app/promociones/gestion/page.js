@@ -79,7 +79,8 @@ const TableFilter = () => {
   return (
     
    <>
-   
+{/*    const url = `${process.env.NEXT_PUBLIC_LARAVEL_API_URL}`
+    console.console.log(url); */}
     <h1  align="center"> Gestionar Promoción</h1>
     ¨<CssBaseline />
       <Container fixed>
