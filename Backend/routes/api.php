@@ -7,6 +7,7 @@ use App\Http\Controllers\ReportingController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\FAQController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 
 
 
@@ -26,7 +27,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
-
+Route::post('/create-category', [CategoryController::class, 'store']);
 
 Route::post('/agregar-pregunta',[FAQController::class, "store"]);
 Route::get('/faqs',[FAQController::class, "getFaq"]);
