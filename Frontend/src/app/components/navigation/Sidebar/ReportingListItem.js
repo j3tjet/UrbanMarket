@@ -5,6 +5,7 @@ import InventoryIcon from '@mui/icons-material/Inventory';
 import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import SellIcon from '@mui/icons-material/Sell';
 import { useRouter } from 'next/navigation'
+import CardGiftcardIcon from '@mui/icons-material/CardGiftcard';
 
 const reportingOptions = [
     {
@@ -31,6 +32,11 @@ const reportingOptions = [
         optionName: "Ingresos",
         icon: AttachMoneyIcon,
         route: "/reportes/economicReport"
+    },
+    {
+        optionName: "Promociones",
+        icon: CardGiftcardIcon,
+        route: "/reportes/promociones"
     },
 ];
 
