@@ -3,6 +3,7 @@ import { Modal} from '@mui/material';
 import {Box} from '@mui/system'
 import InputLabel from '@mui/material/InputLabel';
 import Button from '@mui/material/Button';
+import Backdrop from '@mui/material/Backdrop';
 import axiosInterceptorInstance from '../axios/interceptor';
 
 
@@ -22,15 +23,16 @@ const  DatosCupon = ({isOpen,onClose,id})=> {
 
    const modalStyle={
     position: 'absolute',
-    width: 400,
-    borderRadius: '8px',
-    backgroundColor: '#fff',
-    border:'2px solid #fff',
-    boxShadow: 5,
-    padding: '16px 32px 24px',
     top: '50%',
     left: '50%',
     transform: 'translate(-50%, -50%)',
+    width: 600,
+    bgcolor: 'background.paper',
+    borderRadius: '8px',
+    border:'2px solid #fff',
+    backgroundColor:'#fff',
+    boxShadow: 24,
+    padding: '16px 32px 24px',
 };
 
 const inputLabelStyle = {
@@ -40,7 +42,7 @@ const inputLabelStyle = {
 const botonStyle = {
   color: "#000",
   '&:hover':{
-    backgroundColor:'#A02433',
+    backgroundColor:'#31649E ',
     color: '#fff',
   }
 };
@@ -59,10 +61,17 @@ const eliminarDatosCupon = async (idEliminar) =>{
             <Modal
                 open={isOpen}
                 onClose={onClose}
+                aria-labelledby="modal-modal-title"
+                aria-describedby="modal-modal-description"
+                BackdropComponent={Backdrop}
+                BackdropProps={{
+                  timeout: 500,
+                  style: { backgroundColor: 'rgba(0, 0, 0, 0.3)' }
+                }}
             >
              <Box sx={modalStyle}>
                      <div align='center'>
-                       <h2>Datos del cupon</h2>
+                       <h2>Datos de la promoción</h2>
                      </div>
                      <InputLabel sx={inputLabelStyle}>Id: {id} </InputLabel>
                      <br/>
@@ -83,7 +92,6 @@ const eliminarDatosCupon = async (idEliminar) =>{
                      <InputLabel sx={inputLabelStyle}>Código de cupon:</InputLabel>
                      <br/>
                      <h3 align='center'>¿Esta seguro de eliminar esta promocion?</h3>
-                     <br/>
                      <div align='center'>
                        <Button sx={botonStyle} onClick={onClose}>Si</Button>
                        <Button sx={botonStyle} onClick={onClose}>No</Button>
