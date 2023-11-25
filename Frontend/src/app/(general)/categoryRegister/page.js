@@ -56,11 +56,11 @@ function CreateCategory() {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log('Datos del nuevo producto:', category);
-    validateField('name',category.name);
-    validateField('detail',category.detail);
+    //validateField('name',category.name);
+    //validateField('detail',category.detail);
     //validateField('icon',categoryParent.category_parent_id);
     //validateField('icon',categoryParent.icon);
-    if (!(!error.name || !error.detail /*|| !error.icon || !error.category_parent_id*/) ){
+    //if (!(!error.name || !error.detail /*|| !error.icon || !error.category_parent_id*/) ){
       axiosInterceptorInstance.post("http://localhost:8000/api/create-category", 
         {name: category.name,
         detail: category.detail,
@@ -72,7 +72,7 @@ function CreateCategory() {
       .then(() => {
         alert("Categoria registrada exitosamente")
       })
-    }
+    //}
 
     
   };
