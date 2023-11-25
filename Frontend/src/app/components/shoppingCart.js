@@ -138,14 +138,23 @@ const ShoppingCart = ({ onQuantityChange }) => {
                 </Typography>
                 {/* Botones de acción */}
                 <Box sx={{ marginTop: 4 }}>
-                    {/* Botón para aplicar cupones o descuentos */}
-                    <Button variant="contained" fullWidth sx={{ marginBottom: 2 }}>
-                        Aplicar Cupón
-                    </Button>
-                    {/* Botón para finalizar la compra */}
-                    <Button variant="contained" color="primary" fullWidth>
-                        Finalizar Compra
-                    </Button>
+                 {/* Botón para aplicar cupones o descuentos */}
+                <Button
+                    variant="contained"
+                    fullWidth
+                    sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                >
+                    Aplicar Cupón
+                </Button>
+                {/* Botón para finalizar la compra */}
+                <Button
+                    variant="contained"
+                    color="primary"
+                    fullWidth
+                    sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                >
+                    Finalizar Compra
+                </Button>
                 </Box>
 
                 </Paper>
