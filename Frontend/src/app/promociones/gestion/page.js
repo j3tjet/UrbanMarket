@@ -3,7 +3,6 @@
 
 
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -21,7 +20,8 @@ import Button from '@mui/material/Button';
 import IconButton  from '@mui/material/IconButton';
 import DatosCupon from './DatosCupon';
 import axiosInterceptorInstance from '@/app/axios/interceptor';
-
+import { ENDPOINTS } from '@/app/constants/endpoints';
+ENDPOINTS
 
 const TableFilter = () => {
   const [data, setData] = useState([]);
@@ -38,20 +38,21 @@ const TableFilter = () => {
   }
  
   
+  const fetchData = async () => {
+    try {
+      // Realiza la solicitud utilizando axiosInstance
+      const response = await axiosInterceptorInstance.get(ENDPOINTS.discounts);
+      setData(response.data);
+      setFilteredData(response.data);
+    } catch (error) {
+      console.error('Error al obtener datos:', error);
+    }
+  };
+  useEffect(() => {
+    
 
- useEffect(() => {
-   
-   
-   axios.get('http://127.0.0.1:8000/api/discounts')
-      .then(response => {
-        setData(response.data);
-        setFilteredData(response.data); 
-        
-      })
-      .catch(error => {
-        console.error('Error al obtener datos:', error);
-      });
-    }, []);
+    fetchData();
+  }, []);
  
 
   const handleSearch = () => {

@@ -3,7 +3,7 @@ import { Modal} from '@mui/material';
 import {Box} from '@mui/system'
 import InputLabel from '@mui/material/InputLabel';
 import Button from '@mui/material/Button';
-import axiosInterceptorInstance from '../axios/interceptor';
+import axiosInterceptorInstance from '../../axios/interceptor';
 
 
 const  DatosCupon = ({isOpen,onClose,id})=> {
