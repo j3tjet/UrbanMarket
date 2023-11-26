@@ -1,7 +1,4 @@
 'use client'
-
-
-
 import React, { useState, useEffect } from 'react';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -18,6 +15,7 @@ import { useRouter } from 'next/navigation';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 import IconButton  from '@mui/material/IconButton';
+import  Typography from  '@mui/material/Typography'
 import DatosCupon from './DatosCupon';
 import axiosInterceptorInstance from '@/app/axios/interceptor';
 import { ENDPOINTS } from '@/app/constants/endpoints';
@@ -40,7 +38,7 @@ const TableFilter = () => {
   
   const fetchData = async () => {
     try {
-      // Realiza la solicitud utilizando axiosInstance
+      
       const response = await axiosInterceptorInstance.get(ENDPOINTS.discounts);
       setData(response.data);
       setFilteredData(response.data);
@@ -80,9 +78,10 @@ const TableFilter = () => {
   return (
     
    <>
-{/*    const url = `${process.env.NEXT_PUBLIC_LARAVEL_API_URL}`
-    console.console.log(url); */}
-    <h1  align="center"> Gestionar Promoción</h1>
+
+    <Typography variant="h4" component="h1" align='center'>
+        Gestionar Promoción
+      </Typography>
     ¨<CssBaseline />
       <Container fixed>
         
