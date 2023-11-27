@@ -1,12 +1,11 @@
 import PropTypes from 'prop-types';
 import { Paper, Card, Box, Grid, Typography, Container, Button, IconButton } from '@mui/material';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
-import HomeIcon from '@mui/icons-material/Home';
 import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ProductQuantityButtons from "./productQuantityButtons";
-import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import { useCart } from '../contexts/CartContext';
+import ProductoConEstado from './ProductoConEstado'
 
 const ShoppingCart = ({ onQuantityChange }) => {
     const { cartItems, removeFromCart, clearCart } = useCart();
@@ -32,7 +31,6 @@ const ShoppingCart = ({ onQuantityChange }) => {
     
         return roundedTotal;
     };
-    
 
     return (
     <Container sx={{ maxWidth: 'lg', margin: '0 auto', padding: '20px', height: '100vh' }}>
@@ -113,6 +111,15 @@ const ShoppingCart = ({ onQuantityChange }) => {
                             </Card>
                         </Box>
                     ))}
+
+
+<Box sx={{ mt: 2 }}> {/* Asegúrate de que el margen superior coincida con el de los productos del carrito */}
+  {cartItems.map((producto, index) => (
+    <ProductoConEstado key={index} producto={producto} />
+  ))}
+</Box>
+
+
                 </Paper>
             </Grid>
 
