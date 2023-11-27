@@ -38,6 +38,9 @@ export default function RegisterPage() {
     const handleCloseDialog = () => {
         setOpenDialog(false);
         setText('');
+        if(text === REGISTER_MESSAGES.success){
+            router.push('/login');
+        }
     }
 
     const handleCloseBackdrop = () => {
@@ -99,7 +102,6 @@ export default function RegisterPage() {
             .finally(() => {
                 handleCloseBackdrop();
                 setOpenDialog(true);
-                redirectToLogin();
             });
     }
 
