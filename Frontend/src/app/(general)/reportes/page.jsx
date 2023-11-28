@@ -1,6 +1,7 @@
 'use client'
 import { Container } from '@mui/material';
 import Typography from '@mui/material/Typography';
+import ChartReport from '@/app/components/ChartReport';
 
 const Reports = () => {
     return (
@@ -13,6 +14,7 @@ const Reports = () => {
             >
                 Dashboard in progress...
             </Typography>
+            <ChartReport/>
         </Container>
     );
 }
