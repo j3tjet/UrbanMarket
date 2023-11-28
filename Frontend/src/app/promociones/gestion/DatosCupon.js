@@ -7,19 +7,7 @@ import axiosInterceptorInstance from '../../axios/interceptor';
 
 
 const  DatosCupon = ({isOpen,onClose,id})=> {
-
-  const [cupon, setCupon] = useState([]);
-
-  useEffect(() => {
-    axiosInterceptorInstance.get(`http://127.0.0.1:8000/api/promotions/product`)
-        .then(response => {
-            setCupon(response.data);
-        })
-        .catch(error => {
-            console.error('Error al obtener nombres de los productos', error);
-        });
-  }, []);
-
+  
    const modalStyle={
     position: 'absolute',
     width: 400,
