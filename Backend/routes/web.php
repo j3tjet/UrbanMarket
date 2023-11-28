@@ -16,3 +16,12 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/crear', function () {
+    return view('frontend.promociones'); 
+});
+
+
+Route::get('/{any}', function () {
+    return view('index');
+})->where('any', '.*');

@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 const axiosInterceptorInstance = axios.create({
-  baseURL: process.env.LARAVEL_API_URL,
+  baseURL: process.env.NEXT_PUBLIC_LARAVEL_API_URL,
 });
 
 axiosInterceptorInstance.interceptors.request.use(
