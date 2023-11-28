@@ -6,7 +6,7 @@ import Button from '@mui/material/Button';
 import Backdrop from '@mui/material/Backdrop';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
-import axiosInterceptorInstance from '../axios/interceptor';
+/* import axiosInterceptorInstance from '../axios/interceptor'; */
 
 
 const  DatosCupon = ({isOpen,onClose,id})=> {
@@ -45,7 +45,6 @@ const botonStyle = {
                 onClose={onClose}
                 BackdropComponent={Backdrop}
                 BackdropProps={{
-                  timeout: 900,
                   style: { backgroundColor: 'rgba(0, 0, 0, 0.2)' }
                 }}
             >
