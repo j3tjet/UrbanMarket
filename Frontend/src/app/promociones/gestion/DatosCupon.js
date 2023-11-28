@@ -7,7 +7,7 @@ import axiosInterceptorInstance from '../../axios/interceptor';
 
 
 const  DatosCupon = ({isOpen,onClose,id})=> {
-  
+
    const modalStyle={
     position: 'absolute',
     width: 400,
@@ -52,7 +52,7 @@ const eliminarDatosCupon = async (idEliminar) =>{
                      <div align='center'>
                        <h2>Datos del cupon</h2>
                      </div>
-                     <InputLabel sx={inputLabelStyle}>Descripción: {cupon.descripcion} </InputLabel>
+                     <InputLabel sx={inputLabelStyle}>Descripción:  </InputLabel>
                      <br/>
                      <InputLabel sx={inputLabelStyle}>Categoria:</InputLabel>
                      <br/>
