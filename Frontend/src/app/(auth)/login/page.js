@@ -71,6 +71,10 @@ export default function LoginPage() {
             setError(newError);
         }
     }
+
+    const redirectToRegister = () => {
+        router.push('/register');
+    }
     const sendData = () => {
         axiosInterceptorInstance.post(ENDPOINTS.login, data).then((response) => {
             handleCloseBackdrop();
@@ -121,7 +125,7 @@ export default function LoginPage() {
                 value={data.password}
             />
             <Typography variant="body1" sx={{ color: '#E4D8D8', margin: '1rem' }} >¿No tienes una cuenta?
-                <Button variant="text" sx={{ "&:hover": { backgroundColor: 'white' } }}>Click aquí</Button>
+                <Button onClick={redirectToRegister} variant="text" sx={{ "&:hover": { backgroundColor: 'white' } }}>Click aquí</Button>
             </Typography>
             <AlertDialogLogin handleClose={handleCloseDialog} openDialog={openDialog} text={text} />
             <BackdropLogin handleClose={handleCloseBackdrop} open={openBackdrop} />

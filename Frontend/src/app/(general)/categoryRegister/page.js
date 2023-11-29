@@ -85,7 +85,13 @@ function CreateCategory() {
       .then(() => {
         alert("Categoria registrada exitosamente")
       })
+<<<<<<< HEAD
     }
+=======
+    //}
+
+    //git
+>>>>>>> afbaf66e8b0a58e0b022263b73fba059ac8bb28f
   };
 
   return (

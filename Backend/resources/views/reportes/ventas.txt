@@ -1,4 +1,4 @@
-0:["sz3RbJ9VQzfPyWaO04SpN",[[["",{"children":["(general)",{"children":["reportes",{"children":["ventas",{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",true],"$L1",[[],"$L2"]]]]
+0:["27V_8_q5y0UTvRyhUoNKp",[[["",{"children":["(general)",{"children":["reportes",{"children":["ventas",{"children":["__PAGE__",{}]}]}]}]},"$undefined","$undefined",true],"$L1",[[],"$L2"]]]]
 3:I[56954,[],""]
 4:I[7264,[],""]
 5:I[83392,["226","static/chunks/226-bd0d204bda6fb22f.js","886","static/chunks/886-666105a6d05ba089.js","429","static/chunks/429-650bbcd41edc730b.js","173","static/chunks/173-23ac53af995f3b71.js","84","static/chunks/84-e9c6adf3a3d134b4.js","480","static/chunks/480-dda46981dc975b82.js","401","static/chunks/app/(general)/layout-20d3d6fb9b175ce3.js"],""]
