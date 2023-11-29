@@ -12,8 +12,8 @@ function BarraProgresoEnvio({ estadoActual }) {
   }, [estadoActual]);
 
   return (
-    <Stepper activeStep={estadoActivo} alternativeLabel>
-      {pasosEnvio.map(label => (
+    <Stepper alternativeLabel activeStep={estadoActivo}>
+      {pasosEnvio.map((label) => (
         <Step key={label}>
           <StepLabel>{label}</StepLabel>
         </Step>
