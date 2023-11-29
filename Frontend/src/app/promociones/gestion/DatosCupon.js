@@ -1,15 +1,36 @@
-import  useState from 'react'
+import { useEffect } from 'react';
+import  {useState} from 'react'
 import Modal from '@mui/material/Modal';
 import Box from '@mui/material/Box'
 import InputLabel from '@mui/material/InputLabel';
+import Container  from '@mui/material/Container';
 import Button from '@mui/material/Button';
 import Backdrop from '@mui/material/Backdrop';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
-/* import axiosInterceptorInstance from '../axios/interceptor'; */
+import axiosInterceptorInstance from '../../axios/interceptor.js';
 
 
 const  DatosCupon = ({isOpen,onClose,id})=> {
+  const [datosCupon, setDatosCupon] = useState([]);
+ 
+  useEffect(()=> {
+    getAllDiscout();
+  },[]);
+
+  const getAllDiscout = async () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id');
+    await axiosInterceptorInstance.get(`http://127.0.0.1:8000/api/discount/${id}`)
+    .then(response => {
+      setDatosCupon(response.data)
+    })
+    .catch(error => {
+      console.error('Error al obtener los datos del descuento:',error);
+    })
+  };
+   
+
    const modalStyle={
     position: 'absolute',
     top: '50%',
@@ -26,8 +47,7 @@ const  DatosCupon = ({isOpen,onClose,id})=> {
 
 const inputLabelStyle = {
   marginBottom: '20px',
-  fontWeight: 'bolder',
-    color: 'black',
+  color: 'black',
 };
 
 const botonStyle = {
@@ -37,6 +57,12 @@ const botonStyle = {
     backgroundColor:'#31649E ',
     color: '#fff',
   }
+};
+
+const containerStyle ={
+  whiteSpace: 'pre-wrap', 
+  lineHeight: '1.5', 
+  fontSize: '16px', 
 };
 
     return (
@@ -51,14 +77,12 @@ const botonStyle = {
              <Box sx={modalStyle}>
                      <Typography marginBottom='15px' align='center'  variant='h4' fontWeight="bold">Datos de la promocion</Typography>
 
-                     <InputLabel sx={inputLabelStyle}>Descripción: {id} </InputLabel>
-                     <InputLabel sx={inputLabelStyle}>Categoria:</InputLabel>
-                     <InputLabel sx={inputLabelStyle}>Marca:</InputLabel>
-                     <InputLabel sx={inputLabelStyle}>Tipo de descuento:</InputLabel>
-                     <InputLabel sx={inputLabelStyle}>Límite de precio:</InputLabel>
-                     <InputLabel sx={inputLabelStyle}>Validez:</InputLabel>
-                     <InputLabel sx={inputLabelStyle}>Tipo de promoción:</InputLabel>
-                     <InputLabel sx={inputLabelStyle}>Código de cupon:</InputLabel>
+                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Nombre:</Typography> {datosCupon.name} </InputLabel>
+                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Descripcion: </Typography><Container sx={containerStyle}>{datosCupon.description}</Container></InputLabel>
+                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Valor:</Typography> {datosCupon.value}</InputLabel>
+                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Uso:</Typography> {datosCupon.use_max}</InputLabel>
+                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Numero de Cupon:</Typography> {datosCupon.cupon}</InputLabel>
+                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Creado:</Typography> {datosCupon.created_at}</InputLabel>
 
                      <Typography marginBottom='15px' align='center'  variant='h6' fontWeight="bold">¿Esta seguro de eliminar esta promocion?</Typography>
 
