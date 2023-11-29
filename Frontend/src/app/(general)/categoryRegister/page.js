@@ -71,8 +71,9 @@ function CreateCategory() {
     console.log('Datos de la nueva categoria:', category);
     validateField('name',category.name);
     validateField('detail',category.detail);
+    console.log(!(!error.name || !error.detail) && handleSave());
     
-    if (!(!error.name || !error.detail) && handleSave()){  
+    if (!(!error.name || !error.detail) && handleSave()){
       axiosInterceptorInstance.post("http://localhost:8000/api/create-category",   
       {name: category.name,
         detail: category.detail,
