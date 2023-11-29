@@ -1,15 +1,15 @@
 "use client"
-import { Container, Typography, Paper, TextField, Button, Grid, Box, Select, MenuItem, InputLabel, Input,FormHelperText} from '@mui/material';
+import { Container, Typography, Paper, TextField, Button, Grid, Box, Select, MenuItem, InputLabel, Input} from '@mui/material';
 import { useState } from 'react';
-import {registerCategory} from '../../constants/schemas/register'
+import {registerCategory} from '../../constants/schemas/register';
 import ENDPOINTS from '../../constants/endpoints'
 import axiosInterceptorInstance from '@/app/axios/interceptor';
 function CreateCategory() {
   const [category, setCategory] = useState({
-    name: '',
-    detail:'',
-    icon:'',
-    category_parent_id:''
+    name: "",
+    detail: "",
+    icon: "",
+    category_parent_id: ""
   });
 
   const errorValues = {
@@ -37,7 +37,6 @@ function CreateCategory() {
           [name]: base64String,
         }));
       };
-
       reader.readAsDataURL(file);
     } else {
       setCategory((prevCategory) => ({ ...prevCategory, [name]: value }));
@@ -48,21 +47,35 @@ function CreateCategory() {
     try {
       await registerCategory.validateAt(fieldName, { [fieldName]: value });
       setError((prevError) => ({ ...prevError, [fieldName]: false, [fieldName + 'Message']: '' }));
+      return false;
     } catch (err) {
       setError((prevError) => ({ ...prevError, [fieldName]: true, [fieldName + 'Message']: err.message }));
+      return true;
     }
   };
 
+  const handleSave = () => {
+    const requiredFields = ['name', 'detail'];
+    const emptyFields = requiredFields.filter(field => !category[field]);
+  
+    if (emptyFields.length > 0) {
+      alert('Todos los campos requeridos deben estar llenos');
+      return false;
+    }else {
+      return true;
+    }
+  }  
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Datos del nuevo producto:', category);
-    //validateField('name',category.name);
-    //validateField('detail',category.detail);
-    //validateField('icon',categoryParent.category_parent_id);
-    //validateField('icon',categoryParent.icon);
-    //if (!(!error.name || !error.detail /*|| !error.icon || !error.category_parent_id*/) ){
-      axiosInterceptorInstance.post("http://localhost:8000/api/create-category", 
-        {name: category.name,
+    console.log('Datos de la nueva categoria:', category);
+    validateField('name',category.name);
+    validateField('detail',category.detail);
+    console.log((!error.name || !error.detail) && handleSave());
+    if ((!error.name || !error.detail) && handleSave()){
+      console.log((!error.name || !error.detail) && handleSave());
+      axiosInterceptorInstance.post("http://localhost:8000/api/create-category",   
+      {name: category.name,
         detail: category.detail,
         icon:"imagen",
         category_parent_id:category.category_parent_id,
@@ -72,9 +85,7 @@ function CreateCategory() {
       .then(() => {
         alert("Categoria registrada exitosamente")
       })
-    //}
-
-    
+    }
   };
 
   return (
