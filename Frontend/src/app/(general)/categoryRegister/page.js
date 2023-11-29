@@ -71,9 +71,8 @@ function CreateCategory() {
     console.log('Datos de la nueva categoria:', category);
     validateField('name',category.name);
     validateField('detail',category.detail);
-    console.log((!error.name || !error.detail) && handleSave());
-    if ((!error.name || !error.detail) && handleSave()){
-      console.log((!error.name || !error.detail) && handleSave());
+    
+    if (!(!error.name || !error.detail) && handleSave()){  
       axiosInterceptorInstance.post("http://localhost:8000/api/create-category",   
       {name: category.name,
         detail: category.detail,
@@ -85,13 +84,7 @@ function CreateCategory() {
       .then(() => {
         alert("Categoria registrada exitosamente")
       })
-<<<<<<< HEAD
     }
-=======
-    //}
-
-    //git
->>>>>>> afbaf66e8b0a58e0b022263b73fba059ac8bb28f
   };
 
   return (
