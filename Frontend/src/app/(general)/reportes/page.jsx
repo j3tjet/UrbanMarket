@@ -1,9 +1,9 @@
 'use client'
 import { Container } from '@mui/material';
 import Typography from '@mui/material/Typography';
-import ChartReport from '@/app/components/ChartReport';
-
+import RevenueChart from './revenueChart';
 const Reports = () => {
+    console.log('revenueChart');
     return (
         <Container style={{ marginTop: "10vh" }}>
             <Typography
@@ -12,9 +12,9 @@ const Reports = () => {
                 id="tableTitle"
                 component="div"
             >
-                Dashboard in progress...
+                Dashboard in progres...
             </Typography>
-            <ChartReport/>
+            <RevenueChart/>
         </Container>
     );
 }

@@ -1,14 +1,13 @@
 import ReactApexChart from 'react-apexcharts';
-import { MONTHS } from '../constants/months';
 import { cyan } from '@mui/material/colors';
-const ChartReport = () => {
-   console.log(MONTHS);
+import { Box } from '@mui/material';
+const GenericChart = ({yaxisData,xaxisData,chartName}) => {
 
    const data = [
       {
-         name: 'Códigos generados',
+         name: chartName,
          type: 'area',
-         data: [10, 41, 35, 51, 49, 62, 69, 91, 148],
+         data: yaxisData,
       },
    ];
    const chartOptions = {
@@ -36,12 +35,12 @@ const ChartReport = () => {
       },
       grid: {
          row: {
-            colors: ['#f3f3f3', 'transparent'], // takes an array which will be repeated on columns
+            colors: ['#f3f3f3', 'transparent'], 
             opacity: 0.5,
          },
       },
       xaxis: {
-         categories: MONTHS
+         categories: xaxisData
       },
       noData: {
          text: 'No hay datos para mostrar.',
@@ -52,15 +51,14 @@ const ChartReport = () => {
          style: {
             color: '#547290',
             fontSize: '16px',
-            // fontFamily: 'Helvetica',
          },
       },
    };
   return (
-    <div  style={{width:'100%'}}>
+    <Box  style={{width:'100%'}}>
       <ReactApexChart options={chartOptions} series={data} height={'auto'}/>
-    </div>
+    </Box>
   )
 }
 
-export default ChartReport
+export default GenericChart
