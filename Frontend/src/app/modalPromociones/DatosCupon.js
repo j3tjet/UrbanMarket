@@ -14,13 +14,14 @@ import axiosInterceptorInstance from '../axios/interceptor';
 const  DatosCupon = ({isOpen,onClose,id})=> {
   const [datosCupon, setDatosCupon] = useState([]);
  
-  console.log(setDatosCupon);
   useEffect(()=> {
     getAllDiscout();
   },[]);
 
   const getAllDiscout = async () => {
-    await axiosInterceptorInstance.get(`http://127.0.0.1:8000/api/discount/${8}`)
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id');
+    await axiosInterceptorInstance.get(`http://127.0.0.1:8000/api/discount/${id}`)
     .then(response => {
       setDatosCupon(response.data)
     })
@@ -77,10 +78,11 @@ const containerStyle ={
                      <Typography marginBottom='15px' align='center'  variant='h4' fontWeight="bold">Datos de la promocion</Typography>
 
                      <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Nombre:</Typography> {datosCupon.name} </InputLabel>
-                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Producto:</Typography> {datosCupon.type_discount}</InputLabel>
                      <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Descripcion: </Typography><Container sx={containerStyle}>{datosCupon.description}</Container></InputLabel>
-                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Tipo de promocion:</Typography> {datosCupon.type_discount}</InputLabel>
-                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Código cupon:</Typography> {datosCupon.updated_at}</InputLabel>
+                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Valor:</Typography> {datosCupon.value}</InputLabel>
+                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Uso:</Typography> {datosCupon.use_max}</InputLabel>
+                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Numero de Cupon:</Typography> {datosCupon.cupon}</InputLabel>
+                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Creado:</Typography> {datosCupon.created_at}</InputLabel>
 
                      <Typography marginBottom='15px' align='center'  variant='h6' fontWeight="bold">¿Esta seguro de eliminar esta promocion?</Typography>
 
