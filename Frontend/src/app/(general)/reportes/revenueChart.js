@@ -8,6 +8,7 @@ import { useState,useEffect } from "react"
 import { MONTHS } from '@/app/constants/months'
 const RenevueChart = () => {
    const [data, setData] = useState([]);
+
    const getData = async()=>{
       const res = await axiosInterceptorInstance.get(
          ENDPOINTS.economicReport,
@@ -17,15 +18,17 @@ const RenevueChart = () => {
          getOnlyTotal(res.data.data);
       }
    }
+
    const getOnlyTotal = (arrayTotalPerMonth)=>{
       const onlyTotal = arrayTotalPerMonth.map((totalPerMonth) => totalPerMonth.total);
       setData(onlyTotal);
    }
+
    useEffect(() => {
       getData();
    }, [])
+   
    useEffect(() => {
-      console.log(data);
    }, [data])
    
    

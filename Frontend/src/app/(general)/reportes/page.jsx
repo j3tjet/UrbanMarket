@@ -3,7 +3,6 @@ import { Container } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import RevenueChart from './revenueChart';
 const Reports = () => {
-    console.log('revenueChart');
     return (
         <Container style={{ marginTop: "10vh" }}>
             <Typography
