@@ -1,4 +1,4 @@
-import {useMemo } from 'react';
+import { useMemo } from 'react';
 import { useCart } from '../contexts/CartContext';
 import { useUser } from '../contexts/UserContext';
 import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
@@ -11,21 +11,22 @@ const Invoice = () => {
     return cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
   }, [cartItems]);
 
-  const taxRate = 0.19;
-  const taxes = useMemo(() => {
-    return totalAmount * taxRate;
-  }, [totalAmount]);
+  const totalDiscount = useMemo(() => {
+    return cartItems.reduce((total, item) => total + (item.price * item.quantity * item.discout / 100), 0);
+  }, [cartItems]);
 
-  const totalPrice = totalAmount + taxes;
+  const totalPrice = totalAmount - totalDiscount;
 
   const styles = {
     paperContainer: {
-        padding: 20,
-        fontSize: '0.875rem',
-        fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
-        width: '60%',
-        margin: 'auto',
-      },
+      padding: 20,
+      fontSize: '0.875rem',
+      fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+      width: '60%',
+      margin: 'auto',
+      padding: '20px',
+      height: '100vh'
+    },
     header: {
       fontWeight: 'bold',
       padding: '16px 0',
@@ -57,7 +58,7 @@ const Invoice = () => {
     <Paper style={styles.paperContainer}>
       <div style={styles.header}>FACTURA</div>
       <div style={styles.section}>
-        <div style={styles.bold}>Información de facturacion:</div>
+        <div style={styles.bold}>Información de facturación:</div>
         <div>{userInfo.name}</div>
         <div>{userInfo.address}</div>
       </div>
@@ -66,10 +67,10 @@ const Invoice = () => {
           <TableHead>
             <TableRow style={styles.tableRow}>
               <TableCell style={styles.tableCell}>Cantidad</TableCell>
-              <TableCell style={styles.tableCell}>Descripcion</TableCell>
+              <TableCell style={styles.tableCell}>Descripción</TableCell>
               <TableCell style={styles.tableCell}>Precio (Unitario)</TableCell>
-              <TableCell style={styles.tableCell}>IVA</TableCell>
-              <TableCell style={styles.tableCell}>Total c/IVA</TableCell>
+              <TableCell style={styles.tableCell}>Descuento</TableCell>
+              <TableCell style={styles.tableCell}>Total c/Descuento</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -77,22 +78,18 @@ const Invoice = () => {
               <TableRow key={index}>
                 <TableCell style={styles.tableCell}>{item.quantity}</TableCell>
                 <TableCell style={styles.tableCell}>{item.name}</TableCell>
-                <TableCell style={styles.tableCell}>{`${item.price.toFixed(2)} €`}</TableCell>
-                <TableCell style={styles.tableCell}>{`${(taxRate * 100).toFixed(0)}%`}</TableCell>
-                <TableCell style={styles.tableCell}>{`${(item.price * (1 + taxRate)).toFixed(2)} €`}</TableCell>
+                <TableCell style={styles.tableCell}>{`${item.price.toFixed(2)} $`}</TableCell>
+                <TableCell style={styles.tableCell}>{`${item.discout.toFixed(0)}%`}</TableCell>
+                <TableCell style={styles.tableCell}>{`${(item.price * item.quantity * (1 - item.discout / 100)).toFixed(2)} $`}</TableCell>
               </TableRow>
             ))}
             <TableRow style={styles.totalsRow}>
-              <TableCell colSpan={4} style={styles.tableCell}>Subtotal (sin IVA)</TableCell>
-              <TableCell style={styles.tableCell}>{`${totalAmount.toFixed(2)} €`}</TableCell>
-            </TableRow>
-            <TableRow>
-              <TableCell colSpan={4} style={styles.tableCell}>IVA Total</TableCell>
-              <TableCell style={styles.tableCell}>{`${taxes.toFixed(2)} €`}</TableCell>
+              <TableCell colSpan={4} style={styles.tableCell}>Total Descuentos</TableCell>
+              <TableCell style={styles.tableCell}>{`${totalDiscount.toFixed(2)} $`}</TableCell>
             </TableRow>
             <TableRow style={styles.totalsRow}>
-              <TableCell colSpan={4} style={styles.tableCell}>Total</TableCell>
-              <TableCell style={styles.tableCell}>{`${totalPrice.toFixed(2)} €`}</TableCell>
+              <TableCell colSpan={4} style={styles.tableCell}>Total Final</TableCell>
+              <TableCell style={styles.tableCell}>{`${totalPrice.toFixed(2)} $`}</TableCell>
             </TableRow>
           </TableBody>
         </Table>
