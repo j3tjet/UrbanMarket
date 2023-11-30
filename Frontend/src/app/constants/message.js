@@ -1,5 +1,4 @@
 export const VALIDATION_MESSAGES = {
-    email: "Ingrese un correo válido ",
-    password: "La contraseña es obligatoria",
+    email : "Se debe ingresar un email valido",
     required: "Este campo es requerido"
 }

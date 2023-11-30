@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Button, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle, TextField } from '@mui/material';
+import {validacionCampos} from '../../constants/schemas/validacion'
 import { ENDPOINTS } from '@/app/constants/endpoints';
 import axiosInterceptorInstance from '@/app/axios/interceptor';
 
@@ -10,7 +11,14 @@ const StockUpdateModal = ({ open, onClose, onUpdate, id }) => {
   const [buying_date, setDate] = useState('');
   const [buying_amount, setAmount] = useState('');
 
-  const handleUpdate = () => {
+  const handleUpdate = async() => {
+
+    try {
+      await validacionCampos.validate({
+      buying_price: parseFloat(buying_price),
+      buying_amount: parseInt(buying_amount),
+    });  
+
     onUpdate({
       buying_price: parseFloat(buying_price),
       buying_date,
@@ -31,6 +39,9 @@ const StockUpdateModal = ({ open, onClose, onUpdate, id }) => {
     })
 
     onClose();
+    }catch(error){
+      alert(`Error de validación: ${error.message}`);
+    }
   };
 
   return (
@@ -91,6 +102,7 @@ const StockUpdateModal = ({ open, onClose, onUpdate, id }) => {
           }, 
         }}
         >Cancelar</Button>
+
         <Button onClick={handleUpdate} variant="contained" color="primary" 
          sx={{
           backgroundColor: '#6788C3' , 
@@ -101,9 +113,7 @@ const StockUpdateModal = ({ open, onClose, onUpdate, id }) => {
           backgroundColor: '#32569B',
           }, 
         }}
-        >
-          Actualizar
-        </Button>
+        >Actualizar</Button>
       </DialogActions>
     </Dialog>
   );
