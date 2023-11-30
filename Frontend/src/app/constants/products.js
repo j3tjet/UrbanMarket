@@ -10,7 +10,8 @@ export const products = [
         provider: "FashionHub Inc.",
         image: "https://i.pinimg.com/564x/8f/d0/20/8fd020d94b8e01849545d6715622051d.jpg",
         categoryId: 201,
-        quantity: 10
+        quantity: 10,
+        discout: 20
     },
     {
         id: 2,
@@ -23,7 +24,9 @@ export const products = [
         provider: "StreetWear Co.",
         image: "https://i.pinimg.com/564x/df/a6/be/dfa6be57cf794e76e3a0ceb9c7dbeeb8.jpg",
         categoryId: 202,
-        quantity: 8
+        quantity: 8,
+        discout: 5
+
     },
     {
         id: 3,
@@ -36,7 +39,9 @@ export const products = [
         provider: "UrbanStyle Creations",
         image: "https://i.pinimg.com/736x/d1/82/b6/d182b610ee6915683cfc7e6466781ea6.jpg",
         categoryId: 201,
-        quantity: 15
+        quantity: 15,
+        discout: 25
+
     },
     {
         id: 4,
@@ -49,7 +54,8 @@ export const products = [
         provider: "StreetWear Co.",
         image: "https://i.pinimg.com/564x/dd/70/2c/dd702c56e9e3bb8c837adbcb5d5fa1c4.jpg",
         categoryId: 202,
-        quantity: 12
+        quantity: 12,
+        discout: 35
     },
     {
         id: 5,
@@ -62,7 +68,8 @@ export const products = [
         provider: "UrbanStyle Creations",
         image: "https://i.pinimg.com/564x/f6/97/d1/f697d19a7faec1b6e4a910143bda617c.jpg",
         categoryId: 201,
-        quantity: 20
+        quantity: 20,
+        discout: 45
     },
     {
         id: 6,
@@ -75,7 +82,8 @@ export const products = [
         provider: "FashionHub Inc.",
         image: "https://i.pinimg.com/564x/9f/4a/e3/9f4ae3964df603a979fe29c6401228de.jpg",
         categoryId: 202,
-        quantity: 25
+        quantity: 25,
+        discout: 17
     },
     {
         id: 7,
@@ -88,7 +96,8 @@ export const products = [
         provider: "StreetWear Co.",
         image: "https://i.pinimg.com/564x/93/35/1a/93351ade1bd8d1b35780b4f1c8c265cc.jpg",
         categoryId: 201,
-        quantity: 10
+        quantity: 10,
+        discout: 21
     },
     {
         id: 8,
@@ -101,7 +110,8 @@ export const products = [
         provider: "UrbanStyle Creations",
         image: "https://i.pinimg.com/736x/be/31/a5/be31a5d96de9a93b28ba3a47794f9ed1.jpg",
         categoryId: 202,
-        quantity: 15
+        quantity: 15,
+        discout: 70
     },
     {
         id: 9,
@@ -114,7 +124,8 @@ export const products = [
         provider: "StreetWear Co.",
         image: "https://i.pinimg.com/564x/09/f0/b2/09f0b2a4c385005eb88943d3f7f9e948.jpg",
         categoryId: 201,
-        quantity: 18
+        quantity: 18,
+        discout: 53
     },
     {
         id: 10,
@@ -127,7 +138,8 @@ export const products = [
         provider: "FashionHub Inc.",
         image: "https://i.pinimg.com/564x/30/a8/43/30a843d2f5e314742bff8b4a25a03e14.jpg",
         categoryId: 202,
-        quantity: 10
+        quantity: 10,
+        discout: 45
     },
     {
         id: 11,
@@ -140,7 +152,8 @@ export const products = [
         provider: "StreetWear Co.",
         image: "https://i.pinimg.com/736x/19/1b/3f/191b3f473749feaa8fd4266398624caa.jpg",
         categoryId: 201,
-        quantity: 8
+        quantity: 8,
+        discout: 40
     },
     {
         id: 12,
@@ -153,6 +166,7 @@ export const products = [
         provider: "FashionHub Inc.",
         image: "https://i.pinimg.com/564x/22/e3/4f/22e34f746928134120ac4331928b6209.jpg",
         categoryId: 202,
-        quantity: 12
+        quantity: 12,
+        discout: 20
     }
 ];

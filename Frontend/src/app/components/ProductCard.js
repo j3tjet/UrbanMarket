@@ -35,7 +35,10 @@ const ProductCard = ({ product }) => {
                     {product.description}
                 </Typography>
                 <Typography variant="h6">
-                    ${product.price}
+                    Precio: ${product.price}
+                </Typography>
+                <Typography variant="h6">
+                    Descuento: %{product.discout}
                 </Typography>
             </CardContent>
             <CardActions>
