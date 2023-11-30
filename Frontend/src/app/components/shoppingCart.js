@@ -5,6 +5,7 @@ import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ProductQuantityButtons from "./productQuantityButtons";
 import { useCart } from '../contexts/CartContext';
+import { UserProvider } from '../contexts/UserContext';
 import ProductoConEstado from './ProductoConEstado'
 
 const ShoppingCart = ({ onQuantityChange }) => {
@@ -21,6 +22,15 @@ const ShoppingCart = ({ onQuantityChange }) => {
     const handleBackToHome = () => {
         window.location.href = '/store';
     };
+
+    const handleInvoice = () => {
+        window.location.href = '/invoice';
+    };
+
+    const handleQR = () => {
+        window.location.href = '/compra/qr';
+    };
+
     const totalmount = () => {
         let totalPrice = 0;
     
@@ -33,6 +43,7 @@ const ShoppingCart = ({ onQuantityChange }) => {
     };
 
     return (
+    <UserProvider>
     <Container sx={{ maxWidth: 'lg', margin: '0 auto', padding: '20px', height: '100vh' }}>
         <Grid container spacing={2}>
             <Grid item xs={12} md={9}>
@@ -112,13 +123,11 @@ const ShoppingCart = ({ onQuantityChange }) => {
                         </Box>
                     ))}
 
-
-<Box sx={{ mt: 2 }}> {/* Asegúrate de que el margen superior coincida con el de los productos del carrito */}
+<Box sx={{ mt: 2 }}>
   {cartItems.map((producto, index) => (
     <ProductoConEstado key={index} producto={producto} />
   ))}
 </Box>
-
 
                 </Paper>
             </Grid>
@@ -132,11 +141,6 @@ const ShoppingCart = ({ onQuantityChange }) => {
                     </Button>
                 </Grid>
                 <Paper elevation={3} sx={{ padding: 2 }}>
-                {/* Información del usuario */}
-                <Typography variant="h6" sx={{ marginBottom: 2 }}>
-                    Información del Usuario
-                </Typography>
-                {/* <UserInformation /> */}
                 <Typography variant="h6" sx={{ marginBottom: 2 }}>
                     Resumen de la Orden
                 </Typography>
@@ -145,7 +149,6 @@ const ShoppingCart = ({ onQuantityChange }) => {
                 </Typography>
                 {/* Botones de acción */}
                 <Box sx={{ marginTop: 4 }}>
-                 {/* Botón para aplicar cupones o descuentos */}
                 <Button
                     variant="contained"
                     fullWidth
@@ -153,9 +156,15 @@ const ShoppingCart = ({ onQuantityChange }) => {
                 >
                     Aplicar Cupón
                 </Button>
-                {/* Botón para finalizar la compra */}
+                <Button 
+                    variant="contained" onClick={handleInvoice} 
+                    fullWidth
+                    sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                    >
+                    Ver Factura
+                </Button>
                 <Button
-                    variant="contained"
+                    variant="contained" onClick={handleQR}
                     color="primary"
                     fullWidth
                     sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
@@ -168,6 +177,7 @@ const ShoppingCart = ({ onQuantityChange }) => {
             </Grid>
         </Grid>
     </Container>
+    </UserProvider>
     );
 };
 
