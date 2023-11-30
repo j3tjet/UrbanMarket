@@ -27,8 +27,20 @@ const ShoppingCart = ({ onQuantityChange }) => {
         cartItems.forEach(item => {
             totalPrice += item.price * item.quantity;
         });
-        const roundedTotal = Number(totalPrice.toFixed(2));
+        const roundedTotal = Number(totalPrice.toFixed(2));        
+        return roundedTotal;
+    };
+    const totalDiscount = () => {
+        let totalPrice = 0;
     
+        cartItems.forEach(item => {
+            totalPrice += (item.price * (item.discout/100))*item.quantity;
+        });
+        const roundedTotal = Number(totalPrice.toFixed(2));        
+        return roundedTotal;
+    };
+    const getTotalBuy = () => {    
+        const roundedTotal = Number((totalmount()-totalDiscount()).toFixed(2));        
         return roundedTotal;
     };
 
@@ -81,7 +93,7 @@ const ShoppingCart = ({ onQuantityChange }) => {
                     {cartItems.map(item => (
                         <Box key={item.id} sx={{ mt: 1 }}>
                             <Card variant="outlined" sx={{ transition: "0.3s",'&:hover': { backgroundColor: 'rgba(0,0,0,0.00)', transform: 'scale(1.03)' }, borderRadius: '10px', borderWidth:2,}}>
-                                <Grid container alignItems="center" sx={{ padding: 1.2 }}> 
+                                <Grid container alignItems="center" sx={{ padding: 1.2 }} height="200"> 
                                     <Grid item xs={5}>
                                         <Box display="flex" flexDirection="row" alignItems="center">
                                             <img src={item.image} alt={item.name} style={{ width: '80px', height: '80px', marginRight:20, borderRadius: '7px'}} />
@@ -96,8 +108,14 @@ const ShoppingCart = ({ onQuantityChange }) => {
                                         </Box>
                                     </Grid>
                                     <Grid item xs={4} container justifyContent="center">
-                                        <Typography>{'$ '}{item.price}</Typography>                
+                                        <Box>
+                                            <Typography>{'$ '}{item.price}</Typography>
+                                            <Typography>{'Descuento:% '}{item.discout}</Typography>  
+
+                                        </Box>        
+                                        
                                     </Grid>
+
                                     <Grid item xs={2} container justifyContent="center">
                                         <ProductQuantityButtons product={item} onQuantityChange={onQuantityChange} />
                                     </Grid>
@@ -141,7 +159,13 @@ const ShoppingCart = ({ onQuantityChange }) => {
                     Resumen de la Orden
                 </Typography>
                 <Typography variant="body1">
+                    Descuento total: {'$'}{totalDiscount()}
+                </Typography>      
+                <Typography variant="body1">
                     Subtotal: {'$'}{totalmount()}
+                </Typography>
+                <Typography variant="body1">
+                    Total de la compra: {'$'}{getTotalBuy()}
                 </Typography>
                 {/* Botones de acción */}
                 <Box sx={{ marginTop: 4 }}>
