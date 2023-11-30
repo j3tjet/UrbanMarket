@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useMemo} from 'react';
+import { createContext, useContext, useState, useEffect, useMemo} from 'react';
 
 const CartContext = createContext({
     cartItems: [],
@@ -12,13 +12,14 @@ const CartContext = createContext({
 export const useCart = () => useContext(CartContext);
 
 export const CartProvider = ({ children }) => {
-    const [cartItems, setCartItems] = useState(() => {
-        if (typeof window === 'undefined') {
-            return [];
-        }
+    const [cartItems, setCartItems] = useState([]);
+
+    useEffect(() => {
         const localData = localStorage.getItem('cartItems');
-        return localData ? JSON.parse(localData) : [];
-    });
+        if (localData) {
+            setCartItems(JSON.parse(localData));
+        }
+    }, []);
 
     const itemCount = useMemo(() => {
         return cartItems.reduce((total, item) => total + item.quantity, 0);

@@ -1,7 +1,8 @@
+'use client'
 import { useMemo } from 'react';
 import { useCart } from '../contexts/CartContext';
 import { useUser } from '../contexts/UserContext';
-import { Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import { Paper, Table, TableBody, TableCell, TableContainer, Button, TableHead, TableRow } from '@mui/material';
 
 const Invoice = () => {
   const { cartItems } = useCart();
@@ -14,6 +15,10 @@ const Invoice = () => {
   const totalDiscount = useMemo(() => {
     return cartItems.reduce((total, item) => total + (item.price * item.quantity * item.discout / 100), 0);
   }, [cartItems]);
+
+  const handleCart = () => {
+    window.location.href = '/cart';
+  };
 
   const totalPrice = totalAmount - totalDiscount;
 
@@ -40,7 +45,7 @@ const Invoice = () => {
       marginBottom: '20px',
     },
     tableRow: {
-      backgroundColor: '#f6f6f7',
+      backgroundColor: '#dedcdc',
     },
     tableCell: {
       border: '1px solid #ddd',
@@ -50,7 +55,7 @@ const Invoice = () => {
       fontWeight: 'bold',
     },
     totalsRow: {
-      borderTop: '2px solid black',
+      backgroundColor: '#dedcdc',
     },
   };
 
@@ -94,6 +99,15 @@ const Invoice = () => {
           </TableBody>
         </Table>
       </TableContainer>
+
+        <Button
+                    variant="contained" onClick={handleCart}
+                    color="primary"
+                    fullWidth
+                    sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                >
+                    regresar
+        </Button>
     </Paper>
   );
 };
