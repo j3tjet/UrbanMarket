@@ -5,10 +5,11 @@ import {registerCategory} from '../../constants/schemas/register';
 import ENDPOINTS from '../../constants/endpoints'
 import axiosInterceptorInstance from '@/app/axios/interceptor';
 function CreateCategory() {
+  
   const [category, setCategory] = useState({
     name: "",
     detail: "",
-    icon: "",
+    icon: null,
     category_parent_id: ""
   });
 
@@ -26,19 +27,11 @@ function CreateCategory() {
     
     // Si es un campo de archivo, actualiza el icono de la categoria
     if (name === 'icon') {
-      const file = e.target.files[0];
-      const reader = new FileReader();
-
-      reader.onload = function () {
-        const base64String = reader.result.split(",")[1];
-        
-        setCategory((prevCategory) => ({
-          ...prevCategory,
-          [name]: base64String,
-        }));
-      };
-      reader.readAsDataURL(file);
-    } else {
+      setCategory((prevCategory) => ({
+        ...prevCategory,
+        icon: files[0],
+      }));
+    }else {
       setCategory((prevCategory) => ({ ...prevCategory, [name]: value }));
     }
   };
@@ -71,16 +64,14 @@ function CreateCategory() {
     console.log('Datos de la nueva categoria:', category);
     validateField('name',category.name);
     validateField('detail',category.detail);
-    console.log(!(!error.name || !error.detail) && handleSave());
-    
-    if (!(!error.name || !error.detail) && handleSave()){
+    if (!(error.name || error.detail) && handleSave()){
+      const formData = new FormData();
+      formData.append('name', category.name);
+      formData.append('detail', category.detail);
+      formData.append('category_parent_id', '2');
+      formData.append('icon', category.icon);
       axiosInterceptorInstance.post("http://localhost:8000/api/create-category",   
-      {name: category.name,
-        detail: category.detail,
-        icon:"imagen",
-        category_parent_id:category.category_parent_id,
-        updated_at:"2023-10-30",
-        created_at:"2023-10-30"}
+      formData
         )
       .then(() => {
         alert("Categoria registrada exitosamente")
@@ -163,7 +154,8 @@ function CreateCategory() {
               <Box sx={{ border:'1px solid #C4C4C4', padding: '5%', height: '365px', borderRadius: '4px', marginTop:'15px'}}>
                 <Input
                     type="file"
-                    accept="icon/*"
+                    accept="image/*"
+                    id='icon'
                     name="icon"
                     onChange={handleChange}
                     /* 
