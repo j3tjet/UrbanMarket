@@ -6,10 +6,11 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import ProductQuantityButtons from "./productQuantityButtons";
 import { useCart } from '../contexts/CartContext';
 import { UserProvider } from '../contexts/UserContext';
-import ProductoConEstado from './ProductoConEstado'
+import ProductoConEstado from './ProductoConEstado';
+import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
 
 const ShoppingCart = ({ onQuantityChange }) => {
-    const { cartItems, removeFromCart, clearCart } = useCart();
+    const { shippingItems, cartItems, removeFromCart, clearCart, clearShippingItems } = useCart();
 
     const handleRemoveProduct = (productId) => {
         removeFromCart(productId);
@@ -28,8 +29,15 @@ const ShoppingCart = ({ onQuantityChange }) => {
     };
 
     const handleQR = () => {
-        window.location.href = '/compra/qr';
+        window.location.href = '/qr';
     };
+
+    const handleCupon = () => {
+    }
+
+    const handleEnvios = () => {
+        clearShippingItems();
+    }
 
     const totalmount = () => {
         let totalPrice = 0;
@@ -56,10 +64,10 @@ const ShoppingCart = ({ onQuantityChange }) => {
 
     return (
     <UserProvider>
-    <Container sx={{ maxWidth: 'lg', margin: '0 auto', padding: '20px', height: '100vh' }}>
+    <Container sx={{ maxWidth: 'lg', margin: '0 auto', padding: '10px', height: '100vh'}}>
         <Grid container spacing={2}>
             <Grid item xs={12} md={9}>
-                <Paper elevation={3} sx={{ padding: 10, margin: '0 auto', height: '100vh' }}>
+                <Paper elevation={3} sx={{ paddingTop: 10, paddingRight: 2, paddingLeft: 18, margin: '0 auto' }}>
                     <Grid container alignItems="center">
                         <Grid item xs={0}>
                             <ShoppingCartOutlinedIcon sx={{ fontSize: 50 }} />
@@ -80,7 +88,6 @@ const ShoppingCart = ({ onQuantityChange }) => {
                             </Button>
                         </Grid>
                     </Grid>
-                    {/* Product List Header */}
                     <Container sx={{ width: '95%', mx: 'auto', mt: 5, mb: 0 }}>
                         <Grid container justifyContent="space-between" alignItems="center">
                             <Grid item xs={5}>
@@ -100,7 +107,6 @@ const ShoppingCart = ({ onQuantityChange }) => {
                             </Grid>                    
                         </Grid>
                     </Container>
-                    {/* Product List */}
                     {cartItems.map(item => (
                         <Box key={item.id} sx={{ mt: 1 }}>
                             <Card variant="outlined" sx={{ transition: "0.3s",'&:hover': { backgroundColor: 'rgba(0,0,0,0.00)', transform: 'scale(1.03)' }, borderRadius: '10px', borderWidth:2,}}>
@@ -140,63 +146,80 @@ const ShoppingCart = ({ onQuantityChange }) => {
                             </Card>
                         </Box>
                     ))}
-
-<Box sx={{ mt: 2 }}>
-  {cartItems.map((producto, index) => (
-    <ProductoConEstado key={index} producto={producto} />
-  ))}
-</Box>
-
+                </Paper>
+                <Paper elevation={3} sx={{ paddingTop: 3, paddingRight: 2, paddingBottom: 3, paddingLeft: 18, margin: '0 auto' }}>
+                    <Grid container alignItems="center">
+                        <Grid item xs={0}>
+                            <LocalShippingOutlinedIcon sx={{ fontSize: 50 }} />
+                        </Grid>
+                        <Grid item xs={5}>
+                            <Typography variant="h5" sx={{ fontWeight: 'bold', color: '#000000', marginLeft: 1 }}>
+                                Pedidos
+                            </Typography>
+                        </Grid> 
+                        <Grid item xs={6} container justifyContent="flex-end">
+                            <Button
+                                variant="contained"
+                                startIcon={<DeleteSweepIcon />}
+                                onClick={handleEnvios}
+                                sx={{ backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                            >
+                                Limpiar Pedidos
+                            </Button>
+                        </Grid>
+                    </Grid> 
+                    <Box sx={{ mt: 2 }}>
+                        {shippingItems.map((producto, index) => (
+                            <ProductoConEstado key={index} producto={producto} />
+                        ))}
+                    </Box>
                 </Paper>
             </Grid>
-
-            <Grid item xs={12} md={3} sx={{ position: 'sticky', top: 60, height: 'fit-content'}}>
+            <Grid item xs={12} md={3} sx={{ paddingTop: 10, position: 'sticky', top: 60, height: 'fit-content'}}>
                 <Grid container justifyContent="center" >
                     <Button variant="contained" onClick={handleBackToHome} fullWidth
-                        sx={{ backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                        sx={{ marginTop: 7, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
                     >
                     Agregar Productos
                     </Button>
                 </Grid>
                 <Paper elevation={3} sx={{ padding: 2 }}>
-                <Typography variant="h6" sx={{ marginBottom: 2 }}>
-                    Resumen de la Orden
-                </Typography>
-                <Typography variant="body1">
-                    Descuento total: {'$'}{totalDiscount()}
-                </Typography>      
-                <Typography variant="body1">
-                    Subtotal: {'$'}{totalmount()}
-                </Typography>
-                <Typography variant="body1">
-                    Total de la compra: {'$'}{getTotalBuy()}
-                </Typography>
-                {/* Botones de acción */}
-                <Box sx={{ marginTop: 4 }}>
-                <Button
-                    variant="contained"
-                    fullWidth
-                    sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
-                >
-                    Aplicar Cupón
-                </Button>
-                <Button 
-                    variant="contained" onClick={handleInvoice} 
-                    fullWidth
-                    sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                    <Typography variant="h6" sx={{ marginBottom: 2 }}>
+                        Resumen de pedido
+                    </Typography>
+                    <Typography variant="body1">
+                        Descuento total: {'$'}{totalDiscount()}
+                    </Typography>      
+                    <Typography variant="body1">
+                        Subtotal: {'$'}{totalmount()}
+                    </Typography>
+                    <Typography variant="body1">
+                        Total de la compra: {'$'}{getTotalBuy()}
+                    </Typography>
+                    <Box sx={{ marginTop: 4 }}>
+                    <Button
+                        variant="contained" onClick={handleCupon}
+                        fullWidth
+                        sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
                     >
-                    Ver Factura
-                </Button>
-                <Button
-                    variant="contained" onClick={handleQR}
-                    color="primary"
-                    fullWidth
-                    sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
-                >
-                    Finalizar Compra
-                </Button>
-                </Box>
-
+                        Aplicar Cupón
+                    </Button>
+                    <Button 
+                        variant="contained" onClick={handleInvoice} 
+                        fullWidth
+                        sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                        >
+                        Ver Factura
+                    </Button>
+                    <Button
+                        variant="contained" onClick={handleQR}
+                        color="primary"
+                        fullWidth
+                        sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                    >
+                        Finalizar Compra
+                    </Button>
+                    </Box>
                 </Paper>
             </Grid>
         </Grid>

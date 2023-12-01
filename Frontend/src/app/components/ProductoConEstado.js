@@ -23,7 +23,7 @@ function ProductoConEstado({ producto }) {
         overflow: 'hidden',
         maxWidth: '100%',
         background: '#DFDFE6',
-        mb: 2 // Margen en la parte inferior para separar de otros elementos si es necesario
+        mb: 2
       }} 
       onClick={avanzarEstadoEnvio}
     >

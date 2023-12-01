@@ -4,10 +4,10 @@ import LoginPage from './(auth)/login/page'
 
 export default function Home() {
   return (
-    <main className={styles.main}>
-      <div className={styles.center}>
-        <LoginPage />
-      </div>
-    </main>
+          <main className={styles.main}>
+            <div className={styles.center}>
+              <LoginPage />
+            </div>
+          </main>
   )
 }

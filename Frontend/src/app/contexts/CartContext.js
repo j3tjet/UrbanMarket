@@ -2,22 +2,29 @@ import { createContext, useContext, useState, useEffect, useMemo} from 'react';
 
 const CartContext = createContext({
     cartItems: [],
+    shippingItems: [],
     addToCart: () => {},
     decreaseQuantity: () => {},
     removeFromCart: () => {},
+    transferToShipping: () => {},
+    clearShippingItems: () => {},
     clearCart: () => {},
     itemCount: 0,
-  });
+});
 
 export const useCart = () => useContext(CartContext);
 
 export const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState([]);
-
+    const [shippingItems, setShippingItems] = useState([]);
     useEffect(() => {
         const localData = localStorage.getItem('cartItems');
+        const localShippingData = localStorage.getItem('shippingItems');
         if (localData) {
-            setCartItems(JSON.parse(localData));
+        setCartItems(JSON.parse(localData));
+        }
+        if (localShippingData) {
+        setShippingItems(JSON.parse(localShippingData));
         }
     }, []);
 
@@ -68,10 +75,37 @@ export const CartProvider = ({ children }) => {
     const clearCart = () => {
         setCartItems([]);
         localStorage.removeItem('cartItems');
+        alert("BORRADO");
     };
 
+    const transferToShipping = () => {
+        try {
+            setShippingItems(cartItems);
+            localStorage.setItem('shippingItems', JSON.stringify(cartItems));
+            setCartItems([]);
+            localStorage.removeItem('cartItems');
+        } catch (error) {
+            console.error("Error al transferir productos al envío: ", error);
+        }
+    };
+
+    const clearShippingItems = () => {
+        setShippingItems([]);
+        localStorage.removeItem('shippingItems');
+    };
+    
     return (
-        <CartContext.Provider value={{ cartItems, addToCart, decreaseQuantity, removeFromCart, clearCart, itemCount }}>
+        <CartContext.Provider value={{ 
+            cartItems, 
+            shippingItems,
+            addToCart, 
+            decreaseQuantity, 
+            removeFromCart, 
+            transferToShipping,
+            clearShippingItems,
+            clearCart, 
+            itemCount
+        }}>
             {children}
         </CartContext.Provider>
     );

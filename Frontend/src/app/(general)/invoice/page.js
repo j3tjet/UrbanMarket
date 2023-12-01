@@ -6,9 +6,9 @@ import { UserProvider } from "@/app/contexts/UserContext.js";
 export default function InvoicePage() {    
     return (
         <CartProvider>
-            <UserProvider>
+           <UserProvider>
                 <Invoice/>
-            </UserProvider>
+           </UserProvider>
         </CartProvider>
         );
 }

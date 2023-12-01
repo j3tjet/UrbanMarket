@@ -1,4 +1,3 @@
-import React from 'react';
 import { useCart } from '../contexts/CartContext';
 import { Card, CardMedia, CardContent, CardActions, Button, Typography } from '@mui/material';
 
