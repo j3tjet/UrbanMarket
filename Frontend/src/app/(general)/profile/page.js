@@ -1,18 +1,61 @@
 "use client"
 import { useEffect, useState } from 'react';
-import { Typography, Box } from '@mui/material';
+import { Typography, Box, Button } from '@mui/material';
 import TextAvatar from '../../components/TextAvatar';
+import {AlertDialogDelete} from './AlertDialogDelete';
+import BackdropDelete from './backdrop';
+import axiosInterceptorInstance from "../../axios/interceptor";
+import { DELETE_MESSAGES } from "../../constants/deletemessages";
+import { ENDPOINTS } from "../../constants/endpoints";
 
 function Profile() {
 	const [userData, setUserData] = useState(null);
+	const [openDialog, setOpenDialog] = useState(false);
+	const [text, setText] = useState();
 
 	useEffect(() => {
 		const { user } = JSON.parse(localStorage.getItem('user'));
 		setUserData(user?.id ? user : null);
 	}, []);
 
+	const redirectToLogin = () => {
+        router.push('/login');
+	}
+
+	const handleCloseDialog = () => {
+		setOpenDialog(false);
+		setText('');
+		if(text === DELETE_MESSAGES.success){
+			router.push('/login');
+		}
+	}
+
+	const handleCloseBackdrop = () => {
+        setOpenBackdrop(false);
+    }
+
+	const deleteAccount = () => {
+		axiosInterceptorInstance.delete(ENDPOINTS.user, {data: {email: userData.email}})
+			.then(() => {
+				setText(DELETE_MESSAGES.success);
+				setOpenBackdrop(true);
+				redirectToLogin();
+			})
+			.catch((error) => {
+				setText(error.response.data.errors.email[0]);
+			})
+			.finally(() => {
+				setOpenDialog(true);
+			});
+	}
+
+	const handleAlert = (event) => {
+		event.preventDefault();
+		deleteAccount();
+	}
+
 	return (
-		<Box sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor: 'white', }}>
+		<Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor: 'white', }}>
 			{userData && (
 				<>
 					<TextAvatar name={userData.name} />
@@ -28,10 +71,16 @@ function Profile() {
 					<Typography sx={{ color: 'black', paddingBottom: 4 }}>
 						{userData.email}
 					</Typography>
+
+					<AlertDialogDelete handleClose={handleCloseDialog} openDialog={openDialog} text={text} />
+					<BackdropDelete handleClose={handleCloseBackdrop} open={openBackdrop} />
+					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C'} }}>
+						Eliminar cuenta
+					</Button>
 				</>
 			)
 			}
-		</Box>
+		</Box >
 	);
 }
-export default Profile;
+ 
