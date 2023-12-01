@@ -17,8 +17,8 @@ import { Box, Container } from '@mui/system';
 //libreria para filtrar
 import TextField from '@mui/material/TextField';
 import Autocomplete, { createFilterOptions } from '@mui/material/Autocomplete';
-
-import DatosCupon from '../modalPromociones/DatosCupon';
+import { Modal } from '@mui/base';
+import DatosCupon from '../promociones/modalPromociones/page';
 
 function createData(id, nombre,producto, tipo_Promocion, acciones) {
   return { id, nombre,producto, tipo_Promocion,acciones };
@@ -47,6 +47,25 @@ export default function BasicTable() {
     { title: 'cupon'}
    
   ]
+
+  const [mostrar,setMostrar] = useState(false);
+  const[id,setIde]=useState(0);
+
+  const abrirCerrarModal = (id) => {
+    setIde(id);
+    setMostrar(!mostrar);
+  }
+
+  const deletePromotion = async (id) => {
+    await axiosInterceptorInstance.delete(`http://127.0.0.1:8000/api/discount/${id}`)
+      .then(response => {
+        console.log('Promoción eliminada:', response);
+        onClose();
+      })
+      .catch(error => {
+        console.error('Error al eliminar la promoción:', error);
+      });
+  };
   //constante de opciones de filtro
   const filterOptions = createFilterOptions({
     matchFrom: 'start',
@@ -55,11 +74,9 @@ export default function BasicTable() {
   
   const [producto, setProducto] = React.useState('');
 
-  const [mostrar,setMostrar] = useState(false);
-
-  const abrirCerrarModal = () => {
-    setMostrar(!mostrar);
-  }
+  const handleEditPromotion = (id) => {
+   console.log( router.push(`/promociones/modalPromociones?id=${id}`));
+  };
   
   const handleChange = (event) => {
     setProducto(event.target.value)};
@@ -104,6 +121,7 @@ export default function BasicTable() {
                          d="M13.388,9.624h-3.011v-3.01c0-0.208-0.168-0.377-0.376-0.377S9.624,6.405,9.624,6.613v3.01H6.613c-0.208,0-0.376,0.168-0.376,0.376s0.168,0.376,0.376,0.376h3.011v3.01c0,0.208,0.168,0.378,0.376,0.378s0.376-0.17,0.376-0.378v-3.01h3.011c0.207,0,0.377-0.168,0.377-0.376S13.595,9.624,13.388,9.624z M10,1.344c-4.781,0-8.656,3.875-8.656,8.656c0,4.781,3.875,8.656,8.656,8.656c4.781,0,8.656-3.875,8.656-8.656C18.656,5.219,14.781,1.344,10,1.344z M10,17.903c-4.365,0-7.904-3.538-7.904-7.903S5.635,2.096,10,2.096S17.903,5.635,17.903,10S14.365,17.903,10,17.903z" ></path></SvgIcon>
              </IconButton>
              </TableCell>
+
             
             
       </TableRow>
@@ -144,11 +162,9 @@ export default function BasicTable() {
                                         <SvgIcon>
                                            <path fill="#4691f6"  d="M19.404,6.65l-5.998-5.996c-0.292-0.292-0.765-0.292-1.056,0l-2.22,2.22l-8.311,8.313l-0.003,0.001v0.003l-0.161,0.161c-0.114,0.112-0.187,0.258-0.21,0.417l-1.059,7.051c-0.035,0.233,0.044,0.47,0.21,0.639c0.143,0.14,0.333,0.219,0.528,0.219c0.038,0,0.073-0.003,0.111-0.009l7.054-1.055c0.158-0.025,0.306-0.098,0.417-0.211l8.478-8.476l2.22-2.22C19.695,7.414,19.695,6.941,19.404,6.65z M8.341,16.656l-0.989-0.99l7.258-7.258l0.989,0.99L8.341,16.656z M2.332,15.919l0.411-2.748l4.143,4.143l-2.748,0.41L2.332,15.919z M13.554,7.351L6.296,14.61l-0.849-0.848l7.259-7.258l0.423,0.424L13.554,7.351zM10.658,4.457l0.992,0.99l-7.259,7.258L3.4,11.715L10.658,4.457z M16.656,8.342l-1.517-1.517V6.823h-0.003l-0.951-0.951l-2.471-2.471l1.164-1.164l4.942,4.94L16.656,8.342z"></path></SvgIcon>
                                        </IconButton>
-                                       <IconButton onClick={() => abrirCerrarModal()}>
+                                       <IconButton onClick={()=> abrirCerrarModal(row.id)}>
                                         <SvgIcon><path  fill="#FF0000"d="M17.114,3.923h-4.589V2.427c0-0.252-0.207-0.459-0.46-0.459H7.935c-0.252,0-0.459,0.207-0.459,0.459v1.496h-4.59c-0.252,0-0.459,0.205-0.459,0.459c0,0.252,0.207,0.459,0.459,0.459h1.51v12.732c0,0.252,0.207,0.459,0.459,0.459h10.29c0.254,0,0.459-0.207,0.459-0.459V4.841h1.511c0.252,0,0.459-0.207,0.459-0.459C17.573,4.127,17.366,3.923,17.114,3.923M8.394,2.886h3.214v0.918H8.394V2.886z M14.686,17.114H5.314V4.841h9.372V17.114z M12.525,7.306v7.344c0,0.252-0.207,0.459-0.46,0.459s-0.458-0.207-0.458-0.459V7.306c0-0.254,0.205-0.459,0.458-0.459S12.525,7.051,12.525,7.306M8.394,7.306v7.344c0,0.252-0.207,0.459-0.459,0.459s-0.459-0.207-0.459-0.459V7.306c0-0.254,0.207-0.459,0.459-0.459S8.394,7.051,8.394,7.306" ></path></SvgIcon>
                                        </IconButton>
-                                      <DatosCupon  isOpen={mostrar} onClose={abrirCerrarModal} id={8}/>
-                                      
                                        
                                        
               </TableCell>
@@ -163,6 +179,7 @@ export default function BasicTable() {
         
       </Table>
     </TableContainer>
+          <DatosCupon isOpen={mostrar} onClose={abrirCerrarModal}  id={id}></DatosCupon>
     </Container>
 
    
