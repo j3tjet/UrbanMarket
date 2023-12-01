@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class CategoryController extends Controller
 {
@@ -35,12 +36,13 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {   
+       
+        $imagePath = $request->file('icon')->store('images');
+
         $category = new Category;
         $category -> name = $request -> name;
         $category -> detail = $request -> detail;
-        $category->icon = $request->icon;
-        $category -> updated_at = $request -> updated_at;
-        $category -> created_at = $request -> created_at;
+        $category->icon = Storage::url($imagePath);
         $category->save();
         return response()->json(['message' => 'Category created successfully'], 201);
     }
