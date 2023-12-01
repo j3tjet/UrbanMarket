@@ -77,7 +77,9 @@ function ProductRegistration() {
   
     if (emptyFields.length > 0) {
       alert('Todos los campos requeridos deben estar llenos');
-      return;
+      return false;
+    }else {
+      return true;
     }
   }  
 
@@ -93,7 +95,16 @@ function ProductRegistration() {
     validateField('description',product.description);
     validateField('brand',product.brand);
 
-    if (!(!error.name || !error.description || !error.price || !error.stock || !error.brand || !error.category_id /*!error.image */) ){
+
+    console.log('validacion nombre: ', error.name );
+    console.log('validacion descripcion: ', error.description );
+    console.log('validacion precio: ', error.price );
+    console.log('validacion stock', error.stock);
+    console.log('validacion marca' , error.brand);
+    console.log('validacion categoria' , error.category_id);
+
+    if ((!error.name || !error.description || !error.price || !error.stock || !error.brand) && handleSave() /*!error.image */){
+      
       axiosInterceptorInstance.post(ENDPOINTS.registerProduct, 
         {name: product.name,
         code: product.code,
@@ -201,6 +212,8 @@ function ProductRegistration() {
                 fullWidth
                 value={product.category_id}
                 onChange={handleChange}
+                error={error.category_id}
+                helperText = {error.category_idMessage}
                 label="Categoría"
                 sx={{ marginBottom: 0 }}
               >
@@ -274,7 +287,7 @@ function ProductRegistration() {
               }, }} >
               Cancelar
             </Button>
-            <Button type="submit" onClick={handleSave} variant="contained" sx={{backgroundColor: '#6788C3' , borderRadius: '15px',height: '50px', width: '200px', '&:hover': {
+            <Button type="submit" variant="contained" sx={{backgroundColor: '#6788C3' , borderRadius: '15px',height: '50px', width: '200px', '&:hover': {
                 backgroundColor: '#32569B', // Cambia al color que desees al pasar el mouse
               }, }} >
               Registrar
