@@ -24,7 +24,7 @@ const StockUpdateModal = ({ open, onClose, onUpdate, id }) => {
       buying_date,
       buying_amount: parseInt(buying_amount),
     });
-    axiosInterceptorInstance.post("http://localhost:8000/api/agregar-stock", 
+    axiosInterceptorInstance.post(ENDPOINTS.registerInventary, 
       {
         "buying_price":buying_price,
         "buying_date":buying_date,
