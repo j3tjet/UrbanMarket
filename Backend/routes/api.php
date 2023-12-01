@@ -7,8 +7,8 @@ use App\Http\Controllers\ReportingController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\FAQController;
 use App\Http\Controllers\AuthController;
-
-
+use App\Http\Controllers\DiscountController;
+use App\Http\Controllers\PromotionController;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,6 +26,20 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
+
+Route::controller(DiscountController::class) -> group(function(){
+    Route::get('/discounts','index');
+    Route::post('/discount','store');
+    Route::get('/discount/{id}','show');
+    Route::put('/discount/{id}','update');
+    Route::delete('/discount/{id}','destroy');
+});
+
+Route::controller(PromotionController::class) -> group(function(){
+    Route::get('/promotions/product', 'getProductNames');
+    //Route::get('/products/{id}', 'getProductsThisPromotion');
+    Route::get('/productsAll/{id}', 'getProductsThisPromotionAll');
+});
 
 
 Route::post('/agregar-pregunta',[FAQController::class, "store"]);
@@ -59,3 +73,4 @@ Route::controller(AuthController::class)->group(function (){
 Route::middleware('auth:sanctum')->group(function(){
     Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
 });
+
