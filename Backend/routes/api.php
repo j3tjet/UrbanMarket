@@ -3,6 +3,12 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HelloController;
+use App\Http\Controllers\ReportingController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\FAQController;
+use App\Http\Controllers\AuthController;
+
+
 
 /*
 |--------------------------------------------------------------------------
@@ -20,3 +26,36 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
+
+
+Route::post('/agregar-pregunta',[FAQController::class, "store"]);
+Route::get('/faqs',[FAQController::class, "getFaq"]);
+
+Route::post('/editar-pregunta/{id}',[FAQController::class, "update"]);
+Route::delete('/{id}',[FAQController::class, "delete"]);
+
+Route::prefix('/reporting')->group(function () {
+    Route::get('/sale/{startDate}/{endDate}', [ReportingController::class, 'getSalesReport']);
+    Route::get('/inventary/{startDate}/{endDate}', [ReportingController::class, 'getInventoryReport']);
+    Route::get('/user/{startDate}/{endDate}', [ReportingController::class, 'getUserReport']);
+    Route::get('/user-register', [ReportingController::class, 'getUserRegisterReport']);
+    Route::delete('/user-register/{id}', [ReportingController::class, 'destroyUserRegistred']);
+    Route::get('/economicReport', [ReportingController::class, 'getEconomicReport']);
+    Route::get('/ordersYears', [ReportingController::class, 'getOrdersYears']);
+});
+
+Route::controller(UserController::class)->group(function (){
+    Route::get('/user', 'index');
+    Route::post('/user', 'store');
+    Route::get('/user/{id}', 'show');
+    Route::put('/user/{id}', 'update');
+    Route::delete('/user/{id}', 'destroy');
+});
+
+Route::controller(AuthController::class)->group(function (){
+    Route::post('/login', 'login');
+});
+
+Route::middleware('auth:sanctum')->group(function(){
+    Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
+});
