@@ -2,16 +2,20 @@
 import { useEffect, useState } from 'react';
 import { Typography, Box, Button } from '@mui/material';
 import TextAvatar from '../../components/TextAvatar';
-import {AlertDialogDelete} from './AlertDialogDelete';
+import AlertDialogDelete from './alertDialog';
 import BackdropDelete from './backdrop';
 import axiosInterceptorInstance from "../../axios/interceptor";
 import { DELETE_MESSAGES } from "../../constants/deletemessages";
 import { ENDPOINTS } from "../../constants/endpoints";
+import { useRouter } from 'next/navigation';
 
 function Profile() {
+	const router = useRouter();
 	const [userData, setUserData] = useState(null);
 	const [openDialog, setOpenDialog] = useState(false);
 	const [text, setText] = useState();
+	const [openBackdrop, setOpenBackdrop] = useState(false);
+	const userIdToDelete = userData?.id ;
 
 	useEffect(() => {
 		const { user } = JSON.parse(localStorage.getItem('user'));
@@ -35,16 +39,17 @@ function Profile() {
     }
 
 	const deleteAccount = () => {
-		axiosInterceptorInstance.delete(ENDPOINTS.user, {data: {email: userData.email}})
+		console.log(userIdToDelete);
+		axiosInterceptorInstance.delete(`${ENDPOINTS.user}/${userIdToDelete}`)
 			.then(() => {
+				handleCloseBackdrop();
 				setText(DELETE_MESSAGES.success);
-				setOpenBackdrop(true);
-				redirectToLogin();
 			})
 			.catch((error) => {
 				setText(error.response.data.errors.email[0]);
 			})
 			.finally(() => {
+				handleCloseBackdrop();
 				setOpenDialog(true);
 			});
 	}
@@ -72,7 +77,7 @@ function Profile() {
 						{userData.email}
 					</Typography>
 
-					<AlertDialogDelete handleClose={handleCloseDialog} openDialog={openDialog} text={text} />
+					<AlertDialogDelete handleClose={handleCloseDialog} openDialog={openDialog}  text={text}/>
 					<BackdropDelete handleClose={handleCloseBackdrop} open={openBackdrop} />
 					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C'} }}>
 						Eliminar cuenta
@@ -83,4 +88,5 @@ function Profile() {
 		</Box >
 	);
 }
+export default Profile;
  

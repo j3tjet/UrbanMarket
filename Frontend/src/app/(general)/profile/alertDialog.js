@@ -12,11 +12,12 @@ export default function AlertDialogDelete({handleClose, text, openDialog}) {
                 </DialogTitle>
                 <DialogContent>
                     <DialogContentText id="alert-dialog-description">
-                        {text}
+                    {text}
                     </DialogContentText>
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={handleClose}>Ok</Button>
+                    <Button onClick={handleClose}>Sí</Button>
+                    <Button onClick={handleClose}>No</Button>
                 </DialogActions>
             </Dialog>
         </>
