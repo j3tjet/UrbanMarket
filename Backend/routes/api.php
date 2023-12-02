@@ -7,7 +7,7 @@ use App\Http\Controllers\ReportingController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\FAQController;
 use App\Http\Controllers\AuthController;
-
+use App\Http\Controllers\ProductController;
 
 
 /*
@@ -59,3 +59,6 @@ Route::controller(AuthController::class)->group(function (){
 Route::middleware('auth:sanctum')->group(function(){
     Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
 });
+
+Route::get ('/product/{id}', [ProductController::class, 'show']);
+Route::get ('/products', [ProductController::class, 'index']);
