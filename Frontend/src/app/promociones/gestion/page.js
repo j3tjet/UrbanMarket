@@ -23,7 +23,6 @@ import  Select  from '@mui/material/Select';
 import { MenuItem } from '@mui/material';
 import TablePagination from '@mui/material/TablePagination';
 
-
   
   const TableFilter = () => {
   const [data, setData] = useState([]);
@@ -42,12 +41,17 @@ import TablePagination from '@mui/material/TablePagination';
   const handleChangeRowsPerPage = (event) => {
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
-  };  const[id,setIde]=useState(0);
+  };  
+  const[id,setIde]=useState(0);
 
   const abrirCerrarModal = (id) => {
     setIde(id);
     setMostrar(!mostrar);
   }
+  const handleEditPromotion = (id) => {
+    router.push(`/general/marketing/editPromotion?id=${id}`);
+  };
+  
  
   
   const fetchData = async () => {
@@ -75,12 +79,16 @@ import TablePagination from '@mui/material/TablePagination';
                           return item.discount === 1;
                           } else {
                           return true; 
+                         
     }
+  
     });
+   
    setFilteredData(filtered);
   };
   const handleOptionChange = (event) => {
     setSearchTerm(event.target.value);
+    console.log('Opción seleccionada:', event.target.value);
   };
   const handleSearchName = () => {
     
@@ -111,8 +119,8 @@ import TablePagination from '@mui/material/TablePagination';
                   value={searchTerm} 
                   onChange={handleOptionChange }
                 >
-                <MenuItem value="opcion1">cupón</MenuItem>
-                  <MenuItem value="opcion2">descuento</MenuItem>
+                <MenuItem value="cupón">cupón</MenuItem>
+                <MenuItem value="descuento">descuento</MenuItem>
                </Select>
       
               <IconButton onClick={() =>  handleSearch()}>
@@ -141,7 +149,7 @@ import TablePagination from '@mui/material/TablePagination';
                 </SvgIcon>
              </IconButton>
                   
-              <Button  style={{ backgroundColor: 'blue', color: 'white'}} onClick={() => router.push('/promociones/crearPromocion')}> 
+              <Button  style={{ backgroundColor: 'blue', color: 'white'}} onClick={() => router.push('/general/marketing/crearPromocion')}> 
                           Añadir
               </Button>
         
@@ -180,17 +188,17 @@ import TablePagination from '@mui/material/TablePagination';
               <TableCell align="center">{row.description }</TableCell>
               <TableCell align="center">{row.cupon===1?("cupón"):("descuento")}</TableCell>
               <TableCell align="center">
-                          <IconButton >
-                              <SvgIcon color="action"><path  fill="#0000FF"  d="M13.388,9.624h-3.011v-3.01c0-0.208-0.168-0.377-0.376-0.377S9.624,6.405,9.624,6.613v3.01H6.613c-0.208,0-0.376,0.168-0.376,0.376s0.168,0.376,0.376,0.376h3.011v3.01c0,0.208,0.168,0.378,0.376,0.378s0.376-0.17,0.376-0.378v-3.01h3.011c0.207,0,0.377-0.168,0.377-0.376S13.595,9.624,13.388,9.624z M10,1.344c-4.781,0-8.656,3.875-8.656,8.656c0,4.781,3.875,8.656,8.656,8.656c4.781,0,8.656-3.875,8.656-8.656C18.656,5.219,14.781,1.344,10,1.344z M10,17.903c-4.365,0-7.904-3.538-7.904-7.903S5.635,2.096,10,2.096S17.903,5.635,17.903,10S14.365,17.903,10,17.903z"></path>
-                              </SvgIcon>
-                          </IconButton>
+                    <IconButton   onClick={() => abrirCerrarModal(row.id)}>
+                    <SvgIcon color="action"><path  fill="#0000FF"  d="M13.388,9.624h-3.011v-3.01c0-0.208-0.168-0.377-0.376-0.377S9.624,6.405,9.624,6.613v3.01H6.613c-0.208,0-0.376,0.168-0.376,0.376s0.168,0.376,0.376,0.376h3.011v3.01c0,0.208,0.168,0.378,0.376,0.378s0.376-0.17,0.376-0.378v-3.01h3.011c0.207,0,0.377-0.168,0.377-0.376S13.595,9.624,13.388,9.624z M10,1.344c-4.781,0-8.656,3.875-8.656,8.656c0,4.781,3.875,8.656,8.656,8.656c4.781,0,8.656-3.875,8.656-8.656C18.656,5.219,14.781,1.344,10,1.344z M10,17.903c-4.365,0-7.904-3.538-7.904-7.903S5.635,2.096,10,2.096S17.903,5.635,17.903,10S14.365,17.903,10,17.903z"></path>
+                    </SvgIcon>
+                    </IconButton>
                </TableCell>
               
               <TableCell aling="center">
            
                <Stack direction="row" spacing={1} alignItems="raight" alignContent={'center'}>
                   
-               <Button style={{ backgroundColor: 'blue', color: 'white'}} >
+               <Button style={{ backgroundColor: 'blue', color: 'white'}}onClick={() => handleEditPromotion(row.id)} >
                   <SvgIcon>
                       <path fill="#FFFFFF"  d="M19.404,6.65l-5.998-5.996c-0.292-0.292-0.765-0.292-1.056,0l-2.22,2.22l-8.311,8.313l-0.003,0.001v0.003l-0.161,0.161c-0.114,0.112-0.187,0.258-0.21,0.417l-1.059,7.051c-0.035,0.233,0.044,0.47,0.21,0.639c0.143,0.14,0.333,0.219,0.528,0.219c0.038,0,0.073-0.003,0.111-0.009l7.054-1.055c0.158-0.025,0.306-0.098,0.417-0.211l8.478-8.476l2.22-2.22C19.695,7.414,19.695,6.941,19.404,6.65z M8.341,16.656l-0.989-0.99l7.258-7.258l0.989,0.99L8.341,16.656z M2.332,15.919l0.411-2.748l4.143,4.143l-2.748,0.41L2.332,15.919z M13.554,7.351L6.296,14.61l-0.849-0.848l7.259-7.258l0.423,0.424L13.554,7.351zM10.658,4.457l0.992,0.99l-7.259,7.258L3.4,11.715L10.658,4.457z M16.656,8.342l-1.517-1.517V6.823h-0.003l-0.951-0.951l-2.471-2.471l1.164-1.164l4.942,4.94L16.656,8.342z"></path></SvgIcon>
                </Button>
@@ -224,6 +232,7 @@ import TablePagination from '@mui/material/TablePagination';
           onRowsPerPageChange={handleChangeRowsPerPage}
         />
           <DatosCupon isOpen={mostrar} onClose={abrirCerrarModal} id={id} />
+          { /*<AddProducts isOpen={mostrar} onClose={abrirCerrarModal} id={id} />*/ }
     </Container>
    
   
