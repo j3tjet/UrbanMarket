@@ -6,6 +6,7 @@ import { ENDPOINTS } from '../constants/endpoints';
 import axiosInterceptorInstance from '../axios/interceptor';
 
 function ProductEdition() {
+
  const [product, setProduct] = useState({
   name: '',
   description:'',
