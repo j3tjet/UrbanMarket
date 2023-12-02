@@ -26,12 +26,12 @@ class OrderController extends Controller
     
         $order = new Order($orderData);
         $order->save();
-
+        $orderId = $order->id;
         foreach ($request->input('details') as $detail) {
             $order->selectionDetails()->create($detail);
         }
         
-        return response()->json(['message' => 'Order created successfully'], 201);
+        return response()->json(['message' => 'Order created successfully', 'id' => $orderId], 201);
     }
 
     public function validar($id){

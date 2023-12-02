@@ -1,6 +1,10 @@
 'use client'
+import { useEffect, useState } from 'react'
 import { QRCode } from 'react-qr-code';
 import createTheme from '@mui/material';
+import { useCart } from '../../../contexts/CartContext';
+import { ENDPOINTS } from "../../../constants/endpoints";
+import axiosInterceptorInstance from "../../../axios/interceptor";
 import {
   Container,
   Typography,
@@ -12,6 +16,48 @@ import {
 } from "@mui/material";
 
 const pagoQR = () => {
+
+  const datos={
+    "name": "Pedido de prueba",
+    "total": 100.00,
+    "user_id": 1,
+    "product_amount": 5,
+    "details": [
+        {
+            "product_id": 2,
+            "quantity": 2,
+            "price_unit": 10,
+            "subtotal": 20,
+            "discount": 0
+        },
+        {
+            "product_id": 3,
+            "quantity": 3,
+            "price_unit": 15,
+            "subtotal": 45,
+            "discount": 5
+        }
+    ]
+  }
+  const [data, setData] = useState(datos);
+  const [id,setId]=useState(0);
+  const { cartItems} = useCart();
+  
+  useEffect(() => {
+    console.log('Componente montado');
+    const sendData = async () => {
+      try {
+        const response = await axiosInterceptorInstance.post(ENDPOINTS.saveSale, data);
+        console.log('Respuesta del servidor:', response);
+        setId(response.data.id);
+      } catch (error) {
+        console.error('Error al guardar:', error);
+      }
+    };
+  
+    sendData();
+  }, []);
+
   const idOrder = 1;
   const apiURL = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
 
