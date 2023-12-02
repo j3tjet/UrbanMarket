@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Models\Discount;
+use App\Models\Promotion;
 use Illuminate\Http\Request;
 
 class DiscountController extends Controller
@@ -56,5 +57,14 @@ class DiscountController extends Controller
         $discount = Discount::destroy($id);
         return $discount;
     }
-    
+
+    public function promotions($rowsPerPage){
+        $promotions = Promotion::with(['product','discount'])
+        ->whereHas('discount',function($query){
+            $query->where('date_end','>',date('Y-m-d'));
+        })
+        ->orderBy('id','asc')
+        ->paginate($perPage = $rowsPerPage, $columns = ['*'], $pageName = 'promotions');
+        return ['promotions'=>$promotions,'count'=>count($promotions)];
+    }
 }

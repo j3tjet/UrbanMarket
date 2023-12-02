@@ -33,6 +33,7 @@ Route::controller(DiscountController::class) -> group(function(){
     Route::get('/discount/{id}','show');
     Route::put('/discount/{id}','update');
     Route::delete('/discount/{id}','destroy');
+    Route::get('/promotions/{rowsPerPage}','promotions');
 });
 
 Route::controller(PromotionController::class) -> group(function(){
