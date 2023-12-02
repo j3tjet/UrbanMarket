@@ -15,35 +15,35 @@ function Profile() {
 	const [openDialog, setOpenDialog] = useState(false);
 	const [text, setText] = useState();
 	const [openBackdrop, setOpenBackdrop] = useState(false);
-	const userIdToDelete = userData?.id ;
+	const userIdToDelete = userData?.id;
 
 	useEffect(() => {
 		const { user } = JSON.parse(localStorage.getItem('user'));
 		setUserData(user?.id ? user : null);
 	}, []);
 
-	const redirectToLogin = () => {
-        router.push('/login');
+	const handleBack = () => {
+		setOpenDialog(false);
+		setText('');
 	}
 
 	const handleCloseDialog = () => {
+		deleteAccount();
 		setOpenDialog(false);
 		setText('');
-		if(text === DELETE_MESSAGES.success){
+		if (text === DELETE_MESSAGES.question) {
 			router.push('/login');
 		}
 	}
 
 	const handleCloseBackdrop = () => {
-        setOpenBackdrop(false);
-    }
+		setOpenBackdrop(false);
+	}
 
 	const deleteAccount = () => {
-		console.log(userIdToDelete);
 		axiosInterceptorInstance.delete(`${ENDPOINTS.user}/${userIdToDelete}`)
 			.then(() => {
 				handleCloseBackdrop();
-				setText(DELETE_MESSAGES.success);
 			})
 			.catch((error) => {
 				setText(error.response.data.errors.email[0]);
@@ -56,7 +56,8 @@ function Profile() {
 
 	const handleAlert = (event) => {
 		event.preventDefault();
-		deleteAccount();
+		setText(DELETE_MESSAGES.question);
+		setOpenDialog(true);
 	}
 
 	return (
@@ -77,9 +78,9 @@ function Profile() {
 						{userData.email}
 					</Typography>
 
-					<AlertDialogDelete handleClose={handleCloseDialog} openDialog={openDialog}  text={text}/>
+					<AlertDialogDelete handleClose={handleCloseDialog} handleBack={handleBack} openDialog={openDialog} text={text} />
 					<BackdropDelete handleClose={handleCloseBackdrop} open={openBackdrop} />
-					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C'} }}>
+					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' } }}>
 						Eliminar cuenta
 					</Button>
 				</>
@@ -89,4 +90,3 @@ function Profile() {
 	);
 }
 export default Profile;
- 
