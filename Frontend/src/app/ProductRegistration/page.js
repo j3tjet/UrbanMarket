@@ -55,7 +55,11 @@ function ProductRegistration() {
 
       reader.readAsDataURL(file);
     } else {
-      
+      validateField('name',product.name);
+      validateField('price',product.price);
+      validateField('stock',product.stock);
+      validateField('description',product.description);
+      validateField('brand',product.brand);
       //validateField(e.target.image,e.target.value);
       setProduct((prevProducto) => ({ ...prevProducto, [name]: value }));
     }
@@ -89,12 +93,6 @@ function ProductRegistration() {
     // Aquí puedes realizar la lógica para enviar los datos del producto al servidor
     console.log('Datos del nuevo producto:', product);
     // También puedes agregar aquí la lógica para redirigir a la página de detalles del producto, etc.
-    validateField('name',product.name);
-    validateField('price',product.price);
-    validateField('stock',product.stock);
-    validateField('description',product.description);
-    validateField('brand',product.brand);
-
 
     console.log('validacion nombre: ', error.name );
     console.log('validacion descripcion: ', error.description );
@@ -103,8 +101,9 @@ function ProductRegistration() {
     console.log('validacion marca' , error.brand);
     console.log('validacion categoria' , error.category_id);
 
+    console.log("validacion final: " , ((!error.name || !error.description || !error.price || !error.stock || !error.brand) && handleSave() /*!error.image */));
+
     if ((!error.name || !error.description || !error.price || !error.stock || !error.brand) && handleSave() /*!error.image */){
-      
       axiosInterceptorInstance.post(ENDPOINTS.registerProduct, 
         {name: product.name,
         code: product.code,
@@ -217,9 +216,9 @@ function ProductRegistration() {
                 label="Categoría"
                 sx={{ marginBottom: 0 }}
               >
-                <MenuItem value="1">Electrónica</MenuItem>
-                <MenuItem value="2">Ropa</MenuItem>
-                <MenuItem value="3">Hogar</MenuItem>
+                <MenuItem value={Number("1")}>Electrónica</MenuItem>
+                <MenuItem value={Number("2")}>Ropa</MenuItem>
+                <MenuItem value={Number("3")}>Hogar</MenuItem>
               </Select>
               
             </Grid>
