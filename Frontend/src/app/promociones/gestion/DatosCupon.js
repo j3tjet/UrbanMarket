@@ -1,3 +1,4 @@
+'use client'
 import { useEffect } from 'react';
 import  {useState} from 'react'
 import Modal from '@mui/material/Modal';
@@ -8,20 +9,19 @@ import Button from '@mui/material/Button';
 import Backdrop from '@mui/material/Backdrop';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
-import axiosInterceptorInstance from '../../axios/interceptor.js';
+import axiosInterceptorInstance from '../../axios/interceptor';
+import { ENDPOINTS } from '@/app/constants/endpoints';
 
 
 const  DatosCupon = ({isOpen,onClose,id})=> {
   const [datosCupon, setDatosCupon] = useState([]);
- 
+
   useEffect(()=> {
     getAllDiscout();
-  },[]);
+  },[id]);
 
   const getAllDiscout = async () => {
-    const urlParams = new URLSearchParams(window.location.search);
-    const id = urlParams.get('id');
-    await axiosInterceptorInstance.get(`http://127.0.0.1:8000/api/discount/${id}`)
+    await axiosInterceptorInstance.get(`${ENDPOINTS.discount}/${id}`)
     .then(response => {
       setDatosCupon(response.data)
     })
@@ -30,6 +30,18 @@ const  DatosCupon = ({isOpen,onClose,id})=> {
     })
   };
    
+   const deletePromotion = async (id) => {
+    await axiosInterceptorInstance.delete(`${ENDPOINTS.discount}/${id}`)
+      .then(response => {
+        console.log('Promoción eliminada:', response);
+        onClose();
+        window.location.reload();
+      })
+      .catch(error => {
+        console.error('Error al eliminar la promoción:', error);
+      });
+  }; 
+  
 
    const modalStyle={
     position: 'absolute',
@@ -39,7 +51,7 @@ const  DatosCupon = ({isOpen,onClose,id})=> {
     width: 600,
     bgcolor: 'background.paper',
     borderRadius: '8px',
-    border:'2px solid #fff',
+    outline:'none',
     backgroundColor:'#fff',
     boxShadow: 24,
     padding: '16px 32px 24px',
@@ -71,7 +83,7 @@ const containerStyle ={
                 onClose={onClose}
                 BackdropComponent={Backdrop}
                 BackdropProps={{
-                  style: { backgroundColor: 'rgba(0, 0, 0, 0.2)' }
+                  style: { backgroundColor: 'rgba(0, 0, 0, 0.3)' }
                 }}
             >
              <Box sx={modalStyle}>
@@ -81,13 +93,13 @@ const containerStyle ={
                      <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Descripcion: </Typography><Container sx={containerStyle}>{datosCupon.description}</Container></InputLabel>
                      <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Valor:</Typography> {datosCupon.value}</InputLabel>
                      <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Uso:</Typography> {datosCupon.use_max}</InputLabel>
-                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Numero de Cupon:</Typography> {datosCupon.cupon}</InputLabel>
+                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Fecha de Inicio:</Typography> {datosCupon.date_start}</InputLabel>
                      <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Creado:</Typography> {datosCupon.created_at}</InputLabel>
 
                      <Typography marginBottom='15px' align='center'  variant='h6' fontWeight="bold">¿Esta seguro de eliminar esta promocion?</Typography>
 
                      <Stack direction={'row'} justifyContent={'center'}>
-                       <Button sx={botonStyle} onClick={onClose}>Si</Button>
+                       <Button sx={botonStyle} onClick={()=>deletePromotion(id)}>Si</Button>
                        <Button sx={botonStyle} onClick={onClose}>No</Button>
                       </Stack>
 
