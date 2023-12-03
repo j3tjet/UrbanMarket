@@ -2,7 +2,7 @@
 import { Container, Typography, Paper, TextField, Button, Grid, Box, Select, MenuItem, InputLabel, Input} from '@mui/material';
 import { useState } from 'react';
 import {registerCategory} from '../../constants/schemas/category';
-import ENDPOINTS from '../../constants/endpoints'
+import {ENDPOINTS} from '../../constants/endpoints'
 import axiosInterceptorInstance from '@/app/axios/interceptor';
 import { useEffect } from 'react';
 
@@ -91,9 +91,9 @@ useEffect(() => {
       const formData = new FormData();
       formData.append('name', category.name);
       formData.append('detail', category.detail);
-      formData.append('category_parent_id', '2');
+      formData.append('category_parent_id', category.category_parent_id);
       formData.append('icon', category.icon);
-      axiosInterceptorInstance.post("http://localhost:8000/api/create-category",   
+      axiosInterceptorInstance.post(ENDPOINTS.creatcategory,   
       formData
         )
       .then(() => {
