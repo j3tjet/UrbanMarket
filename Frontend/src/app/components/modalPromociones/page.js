@@ -20,22 +20,26 @@ const  DatosCupon = ({isOpen,onClose,id})=> {
     getAllDiscout();
   },[id]);
 
+  useEffect(()=> {
+    console.log(datosCupon);
+  },[datosCupon]);
+
   const getAllDiscout = async () => {
     await axiosInterceptorInstance.get(`${ENDPOINTS.discount}/${id}`)
     .then(response => {
       setDatosCupon(response.data)
-      console.log(id);
     })
     .catch(error => {
       console.error('Error al obtener los datos del descuento:',error);
     })
   };
-   
+
    const deletePromotion = async (id) => {
     await axiosInterceptorInstance.delete(`${ENDPOINTS.discount}/${id}`)
       .then(response => {
         console.log('Promoción eliminada:', response);
         onClose();
+        window.location.reload();
       })
       .catch(error => {
         console.error('Error al eliminar la promoción:', error);
@@ -88,12 +92,11 @@ const containerStyle ={
             >
              <Box sx={modalStyle}>
                      <Typography marginBottom='15px' align='center'  variant='h4' fontWeight="bold">Datos de la promocion</Typography>
-
                      <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Nombre:</Typography> {datosCupon.name} </InputLabel>
                      <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Descripcion: </Typography><Container sx={containerStyle}>{datosCupon.description}</Container></InputLabel>
                      <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Valor:</Typography> {datosCupon.value}</InputLabel>
                      <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Uso:</Typography> {datosCupon.use_max}</InputLabel>
-                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Numero de Cupon:</Typography> {datosCupon.cupon}</InputLabel>
+                     <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Fecha de Inicio:</Typography> {datosCupon.date_start}</InputLabel>
                      <InputLabel sx={inputLabelStyle}><Typography fontWeight="bold" component="span">Creado:</Typography> {datosCupon.created_at}</InputLabel>
 
                      <Typography marginBottom='15px' align='center'  variant='h6' fontWeight="bold">¿Esta seguro de eliminar esta promocion?</Typography>
@@ -102,7 +105,6 @@ const containerStyle ={
                        <Button sx={botonStyle} onClick={()=>deletePromotion(id)}>Si</Button>
                        <Button sx={botonStyle} onClick={onClose}>No</Button>
                       </Stack>
-
                </Box>
       </Modal>
   );

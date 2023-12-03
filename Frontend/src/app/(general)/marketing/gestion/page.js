@@ -221,6 +221,7 @@ import DatosCupon from '@/app/components/modalPromociones/page';
         
       </Table>
     </TableContainer>
+    < DatosCupon isOpen={mostrar} onClose={abrirCerrarModal}  id={id}/>
     <TablePagination
           component="div"
           count={filteredData.length}
@@ -230,7 +231,6 @@ import DatosCupon from '@/app/components/modalPromociones/page';
           onRowsPerPageChange={handleChangeRowsPerPage}
         />
      
-     <DatosCupon isOpen={mostrar} onClose={abrirCerrarModal}  id={id}></DatosCupon>
     </Container>
    
   
