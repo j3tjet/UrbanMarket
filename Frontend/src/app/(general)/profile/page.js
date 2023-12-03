@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { Typography, Box, Button } from '@mui/material';
 import TextAvatar from '../../components/TextAvatar';
 import AlertDialogDelete from './alertDialog';
-import BackdropDelete from './backdrop';
 import axiosInterceptorInstance from "../../axios/interceptor";
 import { DELETE_MESSAGES } from "../../constants/deletemessages";
 import { ENDPOINTS } from "../../constants/endpoints";
@@ -14,7 +13,6 @@ function Profile() {
 	const [userData, setUserData] = useState(null);
 	const [openDialog, setOpenDialog] = useState(false);
 	const [text, setText] = useState();
-	const [openBackdrop, setOpenBackdrop] = useState(false);
 	const userIdToDelete = userData?.id;
 
 	useEffect(() => {
@@ -36,20 +34,15 @@ function Profile() {
 		}
 	}
 
-	const handleCloseBackdrop = () => {
-		setOpenBackdrop(false);
-	}
-
 	const deleteAccount = () => {
 		axiosInterceptorInstance.delete(`${ENDPOINTS.user}/${userIdToDelete}`)
 			.then(() => {
-				handleCloseBackdrop();
+				localStorage.removeItem('user');
 			})
 			.catch((error) => {
 				setText(error.response.data.errors.email[0]);
 			})
 			.finally(() => {
-				handleCloseBackdrop();
 				setOpenDialog(true);
 			});
 	}
@@ -79,7 +72,6 @@ function Profile() {
 					</Typography>
 
 					<AlertDialogDelete handleClose={handleCloseDialog} handleBack={handleBack} openDialog={openDialog} text={text} />
-					<BackdropDelete handleClose={handleCloseBackdrop} open={openBackdrop} />
 					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' } }}>
 						Eliminar cuenta
 					</Button>
