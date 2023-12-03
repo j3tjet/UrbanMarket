@@ -21,7 +21,7 @@ const ShoppingCart = ({ onQuantityChange }) => {
     };
 
     const handleBackToHome = () => {
-        window.location.href = '/store';
+        window.location.href = '/reportes/usuariosRegistrados';
     };
 
     const handleInvoice = () => {
@@ -197,13 +197,6 @@ const ShoppingCart = ({ onQuantityChange }) => {
                         Total de la compra: {'$'}{getTotalBuy()}
                     </Typography>
                     <Box sx={{ marginTop: 4 }}>
-                    <Button
-                        variant="contained" onClick={handleCupon}
-                        fullWidth
-                        sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
-                    >
-                        Aplicar Cupón
-                    </Button>
                     <Button 
                         variant="contained" onClick={handleInvoice} 
                         fullWidth
