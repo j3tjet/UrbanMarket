@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react';
 import axiosInterceptorInstance from '../../../axios/interceptor';
+import { ENDPOINTS } from '../../../constants/endpoints'
 import {
   TextField,
   FormControl,
@@ -17,7 +18,7 @@ import {
 function CrearPromocion() {
   const handleSubmit = (e) => {
     e.preventDefault();
-    axiosInterceptorInstance.post("http://127.0.0.1:8000/api/discount", {
+    axiosInterceptorInstance.post(ENDPOINTS.createPromotion, {
         name,
         description,
         type_discount,
