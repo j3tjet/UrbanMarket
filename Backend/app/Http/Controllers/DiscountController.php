@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\Discount;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class DiscountController extends Controller
 {
@@ -52,9 +53,10 @@ class DiscountController extends Controller
     }
 
     public function destroy($id)
-    {
+    {   
+        $promotion = DB::table('promotions')->select('*')->where('discount_id', $id)->delete();
         $discount = Discount::destroy($id);
-        return $discount;
+        return $promotion;
     }
     
 }
