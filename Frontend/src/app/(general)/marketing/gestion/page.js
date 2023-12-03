@@ -25,6 +25,7 @@ import TablePagination from '@mui/material/TablePagination';
 import DeleteIcon from '@mui/icons-material/Delete';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import SearchIcon from '@mui/icons-material/Search';
+import DatosCupon from '@/app/components/modalPromociones/page';
   
   const TableFilter = () => {
   const [data, setData] = useState([]);
@@ -50,9 +51,6 @@ import SearchIcon from '@mui/icons-material/Search';
     setIde(id);
     setMostrar(!mostrar);
   }
-  const handleEditPromotion = (id) => {
-    router.push(`/marketing/editPromotion?id=${id}`);
-  };
   
  
   
@@ -199,7 +197,7 @@ import SearchIcon from '@mui/icons-material/Search';
            
                <Stack direction="row" spacing={1} alignItems="raight" alignContent={'center'}>
                   
-               <Button style={{ backgroundColor: 'blue', color: 'white'}}onClick={() => handleEditPromotion(row.id)} >
+               <Button style={{ backgroundColor: 'blue', color: 'white'}} >
                <EditIcon/>
                </Button>
                <Button style={{ backgroundColor: 'red', color: 'white'}}  onClick={() => abrirCerrarModal(row.id)}> 
@@ -232,7 +230,7 @@ import SearchIcon from '@mui/icons-material/Search';
           onRowsPerPageChange={handleChangeRowsPerPage}
         />
      
-       
+     <DatosCupon isOpen={mostrar} onClose={abrirCerrarModal}  id={id}></DatosCupon>
     </Container>
    
   
