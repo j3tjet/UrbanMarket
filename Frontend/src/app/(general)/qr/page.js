@@ -10,6 +10,6 @@ export default function QrPage() {
                     <PagoQR/>
             </UserProvider>
         </CartProvider>
-        );
+    );
 }
 

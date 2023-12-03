@@ -99,14 +99,13 @@ const Invoice = () => {
           </TableBody>
         </Table>
       </TableContainer>
-
         <Button
-                    variant="contained" onClick={handleCart}
-                    color="primary"
-                    fullWidth
-                    sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
-                >
-                    regresar
+            variant="contained" onClick={handleCart}
+            color="primary"
+            fullWidth
+            sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+        >
+            regresar
         </Button>
     </Paper>
   );

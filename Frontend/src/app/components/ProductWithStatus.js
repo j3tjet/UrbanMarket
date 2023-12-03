@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Card, CardMedia, CardContent, Typography, Grid } from '@mui/material';
-import EnvioStepper from './BarraProgresoEnvio';
+import EnvioStepper from './ShippingProgressBar';
 
 function ProductoConEstado({ producto }) {
   const estadosEnvio = ["Pendiente", "Procesando", "En camino", "Entregado"];
