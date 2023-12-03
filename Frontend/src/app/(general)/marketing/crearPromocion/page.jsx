@@ -149,15 +149,15 @@ function CrearPromocion() {
             </Grid>
           </Grid>
 
-          <Grid container alignItems="center" style={{ marginBottom: '2vh' }}>
+          <Grid container alignItems="center" style={{ marginBottom: '4vh' }}>
             <Typography variant="subtitle1">Tiempo de validez:</Typography>
           </Grid>
 
           <Grid container alignItems="center">
-            <Grid item xs={2}>
-              <Typography variant="subtitle1">Desde:</Typography>
-            </Grid>
-            <Grid item xs={3} style={{ marginRight: '2vh'}}>
+          <Grid item xs={2} container justifyContent="center">
+            <Typography variant="subtitle1">Desde:</Typography>
+          </Grid>
+            <Grid item xs={3}>
               <TextField
                 required
                 fullWidth
@@ -173,8 +173,8 @@ function CrearPromocion() {
                 onChange={handleInitialDateChange}
               />
             </Grid>
-            <Grid item xs={2}>
-              <Typography variant="subtitle1" >Hasta:</Typography>
+            <Grid item xs={2} container justifyContent="center">
+            <Typography variant="subtitle1" >Hasta:</Typography>
             </Grid>
             <Grid item xs={3}>
               <TextField
@@ -266,8 +266,8 @@ function CrearPromocion() {
 
           {mostrarCodigo && (
             <Grid container alignItems="center" style={{ marginBottom: '4vh' }}>
-              <Grid item xs={4}>
-                <Typography variant="subtitle1">Código:</Typography>
+              <Grid item xs={4} container justifyContent="flex-end">
+                <Typography variant="subtitle1" style={{ marginRight: '20px' }}>Código:</Typography>
               </Grid>
               <Grid item xs={6}>
                 <TextField
