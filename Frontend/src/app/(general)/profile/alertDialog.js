@@ -1,6 +1,6 @@
 import { Button, Dialog, DialogActions, DialogTitle, DialogContent, DialogContentText } from "@mui/material";
 
-export default function AlertDialogDelete({handleClose, handleBack, text, openDialog}) {
+export default function AlertDialogDelete({handleClose, handleConfirm, text, openDialog}) {
     return (
         <>
             <Dialog
@@ -16,8 +16,8 @@ export default function AlertDialogDelete({handleClose, handleBack, text, openDi
                     </DialogContentText>
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={handleClose}>Sí</Button>
-                    <Button onClick={handleBack}>No</Button>
+                    <Button onClick={handleConfirm}>Sí</Button>
+                    <Button onClick={handleClose}>No</Button>
                 </DialogActions>
             </Dialog>
         </>

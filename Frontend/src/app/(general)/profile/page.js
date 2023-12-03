@@ -20,12 +20,12 @@ function Profile() {
 		setUserData(user?.id ? user : null);
 	}, []);
 
-	const handleBack = () => {
+	const handleCloseDialog = () => {
 		setOpenDialog(false);
 		setText('');
 	}
 
-	const handleCloseDialog = () => {
+	const handleConfirm = () => {
 		deleteAccount();
 		setOpenDialog(false);
 		setText('');
@@ -71,7 +71,7 @@ function Profile() {
 						{userData.email}
 					</Typography>
 
-					<AlertDialogDelete handleClose={handleCloseDialog} handleBack={handleBack} openDialog={openDialog} text={text} />
+					<AlertDialogDelete handleClose={handleCloseDialog} handleConfirm={handleConfirm} openDialog={openDialog} text={text} />
 					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' } }}>
 						Eliminar cuenta
 					</Button>
