@@ -1,8 +1,8 @@
 "use client"
 import { Container, Typography, Paper, TextField, Button, Grid, Box, Select, MenuItem, InputLabel, Input} from '@mui/material';
 import { useState } from 'react';
-import {registerCategory} from '../../constants/schemas/register';
-import {ENDPOINTS} from '../../constants/endpoints'
+import {registerCategory} from '../../constants/schemas/category';
+import ENDPOINTS from '../../constants/endpoints'
 import axiosInterceptorInstance from '@/app/axios/interceptor';
 import { useEffect } from 'react';
 
@@ -83,6 +83,10 @@ useEffect(() => {
     console.log('Datos de la nueva categoria:', category);
     validateField('name',category.name);
     validateField('detail',category.detail);
+
+    console.log(error.name);
+    console.log(error.detail);
+
     if (!(error.name || error.detail) && handleSave()){
       const formData = new FormData();
       formData.append('name', category.name);
