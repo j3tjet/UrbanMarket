@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Promotion extends Model
 {
     use HasFactory;
+    protected $fillable = ['product_id','discount_id'];
 
     public function product()
     {
