@@ -5,7 +5,6 @@ import SellIcon from '@mui/icons-material/Sell';
 import { useRouter } from 'next/navigation'
 import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined';
 import ReportingListItem from './ReportingListItem'
-import StorefrontIcon from '@mui/icons-material/Storefront';
 
 export default function Sidebar({ open, handleDrawerState }) {
     const drawerWidth = "200px";
