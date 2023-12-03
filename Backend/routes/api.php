@@ -28,6 +28,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 Route::get ('/hello', [HelloController::class, 'hello']);
 Route::post('/create-category', [CategoryController::class, 'store']);
+Route::get('/categories', [CategoryController::class, 'index']);
 
 Route::post('/agregar-pregunta',[FAQController::class, "store"]);
 Route::get('/faqs',[FAQController::class, "getFaq"]);
