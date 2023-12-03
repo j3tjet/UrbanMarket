@@ -2,8 +2,10 @@
 import { Container, Typography, Paper, TextField, Button, Grid, Box, Select, MenuItem, InputLabel, Input} from '@mui/material';
 import { useState } from 'react';
 import {registerCategory} from '../../constants/schemas/register';
-import ENDPOINTS from '../../constants/endpoints'
+import {ENDPOINTS} from '../../constants/endpoints'
 import axiosInterceptorInstance from '@/app/axios/interceptor';
+import { useEffect } from 'react';
+
 function CreateCategory() {
   
   const [category, setCategory] = useState({
@@ -21,6 +23,23 @@ function CreateCategory() {
   }
 
   const [error, setError] = useState(errorValues);
+
+  const [Categories, setCategories] =useState([]);
+
+useEffect(() => {
+    const getCategories = async () => {
+      try {
+          const response = await axiosInterceptorInstance.get(
+            ENDPOINTS.getCategories
+          );
+          setCategories(response.data);
+          console.log(response.data);
+      } catch (error) {
+        console.error("Error al obtener las categorias:", error);
+      }
+    };
+    getCategories()
+  }, []);
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
@@ -142,9 +161,11 @@ function CreateCategory() {
                 label="Categoría"
                 sx={{ marginBottom: 0 }}
               >
-                <MenuItem value="1">Electrónica</MenuItem>
-                <MenuItem value="2">Ropa</MenuItem>
-                <MenuItem value="3">Hogar</MenuItem>
+                
+                {
+                  Categories.map((category)=>
+                  <MenuItem value={category.id}>{category.name}</MenuItem>)
+                }
               </Select>
 
             </Grid>

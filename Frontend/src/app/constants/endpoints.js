@@ -20,5 +20,6 @@ export const ENDPOINTS = {
     ordersYear:'reporting/ordersYears',
     economicReport:'reporting/economicReport',
     creatcategory: '/create-category',
+    getCategories: '/categories',
     //añadir todos los endpoints que se necesiten
 }
