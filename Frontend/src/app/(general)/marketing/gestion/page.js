@@ -52,7 +52,9 @@ import DatosCupon from '@/app/components/modalPromociones/page';
     setMostrar(!mostrar);
   }
   
- 
+  const handleEditPromotion = (id) => {
+    router.push(`/marketing/editPromotion?id=${id}`);
+  };
   
   const fetchData = async () => {
     try {
@@ -197,7 +199,7 @@ import DatosCupon from '@/app/components/modalPromociones/page';
            
                <Stack direction="row" spacing={1} alignItems="raight" alignContent={'center'}>
                   
-               <Button style={{ backgroundColor: 'blue', color: 'white'}} >
+               <Button style={{ backgroundColor: 'blue', color: 'white'}} onClick={() => handleEditPromotion(row.id)}>
                <EditIcon/>
                </Button>
                <Button style={{ backgroundColor: 'red', color: 'white'}}  onClick={() => abrirCerrarModal(row.id)}> 
