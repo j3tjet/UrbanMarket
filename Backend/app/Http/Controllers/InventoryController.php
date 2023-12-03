@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Inventary;
+use App\Models\Product;
 
 
 class InventoryController extends Controller
@@ -45,6 +46,13 @@ class InventoryController extends Controller
         $inventary -> updated_at = $request -> updated_at;
         $inventary -> created_at = $request -> created_at;
         $inventary->save();
+
+        $product = Product::find($request->product_id);
+
+        if ($product) {
+            $product->stock += $request->buying_amount;
+            $product->save();
+        }
         return response()->json(['message' => 'Inventary created successfully'], 201);
     }
 
