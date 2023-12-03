@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Validator;
 use DateTime;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
@@ -16,7 +17,14 @@ class ProductController extends Controller
      */
     public function index()
     {
-        //
+        $products = Product::all();
+
+    // Agregar la URL completa de la imagen a cada producto
+        foreach ($products as $product) {
+        $product->image = url(Storage::url($product->image));
+    }
+
+    return response()->json(['data' => $products]);
     }
 
     /**
@@ -27,6 +35,13 @@ class ProductController extends Controller
      */
     public function store(Request $request) //POST -> endpoint
     {   
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('images');
+            $productPath = Storage::url($imagePath);
+        } else {
+            $defaultImagePath = 'images/producto-sin-imagen.png';
+            $productPath = Storage::url($defaultImagePath);
+        }
         $product = new Product;
         $product -> name = $request -> name;
         $product -> code = $request -> code;
@@ -35,27 +50,8 @@ class ProductController extends Controller
         $product -> stock = $request -> stock;
         $product -> brand = $request -> brand;
         $product -> provider = $request -> provider;
-        $product->image = $request->input('image');
-        if($request->hasfile('image'))
-        {
-            $imagen = $request->file('image');
-
-            if ($imagen->getMimeType() != 'image/jpeg'
-                && $imagen->getMimeType() != 'image/png'
-                && $imagen->getMimeType() != 'image/tiff'
-                && $imagen->getMimeType() != 'image/bmp'
-                && $imagen->getMimeType() != 'image/jpg'
-                )
-            {
-                return 'image';
-            }
-        
-
-            $product -> image = base64_encode(file_get_contents($imagen->path()));
-        }
+        $product->image = $productPath;
         $product -> category_id = $request -> category_id;
-        $product -> updated_at = $request -> updated_at;
-        $product -> created_at = $request -> created_at;
         $product->save();
         return response()->json(['message' => 'Product created successfully'], 201);
     }

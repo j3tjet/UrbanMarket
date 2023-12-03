@@ -40,20 +40,11 @@ function ProductRegistration() {
     const { name, value, files } = e.target;
     
     // Si es un campo de archivo, actualiza la imagenProducto
-    if (name === 'image') {
-      const file = e.target.files[0];
-      const reader = new FileReader();
-
-      reader.onload = function () {
-        const base64String = reader.result.split(",")[1];
-        
-        setProduct((prevProducto) => ({
-          ...prevProducto,
-          [name]: base64String,
-        }));
-      };
-
-      reader.readAsDataURL(file);
+    if (name === 'icon') {
+      setCategory((prevCategory) => ({
+        ...prevCategory,
+        icon: files[0],
+      }));
     } else {
       validateField('name',product.name);
       validateField('price',product.price);
@@ -104,20 +95,23 @@ function ProductRegistration() {
     console.log("validacion final: " , ((!error.name || !error.description || !error.price || !error.stock || !error.brand) && handleSave() /*!error.image */));
 
     if ((!error.name || !error.description || !error.price || !error.stock || !error.brand) && handleSave() /*!error.image */){
-      axiosInterceptorInstance.post(ENDPOINTS.registerProduct, 
-        {name: product.name,
-        code: product.code,
-        description: product.description,
-        price: product.price,
-        stock:product.stock,
-        brand:product.brand,
-        provider:product.provider,
-        image:"imagen",
-        category_id:product.category_id,
-        updated_at:"2023-10-30",
-        created_at:"2023-10-30"}
+      console.log("estoy entrando")
+      const formData = new FormData();
+      console.log ("formData");
+      formData.append('name', product.name);
+      formData.append('code', product.code);
+      formData.append('description', product.description);
+      formData.append('price', product.price);
+      formData.append('stock', product.stock);
+      formData.append('brand', product.brand);
+      formData.append('provider', product.provider);
+      formData.append('image', product.image);
+      formData.append('category_id', 1);
+      console.log (formData.get('name'));
+      axiosInterceptorInstance.post(ENDPOINTS.registerProduct,
+        formData
         )
-      .then(() => {
+        .then(() => {
         alert("Producto registrado exitosamente")
       })
     }
