@@ -34,6 +34,7 @@ import DatosCupon from '@/app/components/modalPromociones/page';
   const [searchName, setSearchName] = useState('');
   const router = useRouter();
   const [mostrar,setMostrar] = useState(false);
+  const[id,setIde]=useState(0);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(5);
   
@@ -45,7 +46,6 @@ import DatosCupon from '@/app/components/modalPromociones/page';
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
   };  
-  const[id,setIde]=useState(0);
 
   const abrirCerrarModal = (id) => {
     setIde(id);
@@ -221,7 +221,9 @@ import DatosCupon from '@/app/components/modalPromociones/page';
         
       </Table>
     </TableContainer>
-    < DatosCupon isOpen={mostrar} onClose={abrirCerrarModal}  id={id}/>
+    {
+           mostrar &&  < DatosCupon isOpen={mostrar} onClose={abrirCerrarModal}  id={id}/>
+    }
     <TablePagination
           component="div"
           count={filteredData.length}

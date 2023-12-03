@@ -14,20 +14,16 @@ import { ENDPOINTS } from '@/app/constants/endpoints';
 
 
 const  DatosCupon = ({isOpen,onClose,id})=> {
-  const [datosCupon, setDatosCupon] = useState([]);
+  const [datosCupon, setDatosCupon] = useState({});
 
   useEffect(()=> {
     getAllDiscout();
   },[id]);
 
-  useEffect(()=> {
-    console.log(datosCupon);
-  },[datosCupon]);
-
   const getAllDiscout = async () => {
     await axiosInterceptorInstance.get(`${ENDPOINTS.discount}/${id}`)
     .then(response => {
-      setDatosCupon(response.data)
+      setDatosCupon(response.data[0])
     })
     .catch(error => {
       console.error('Error al obtener los datos del descuento:',error);
@@ -87,7 +83,8 @@ const containerStyle ={
                 onClose={onClose}
                 BackdropComponent={Backdrop}
                 BackdropProps={{
-                  style: { backgroundColor: 'rgba(0, 0, 0, 0.3)' }
+                  timeout: 600,
+                  style: { backgroundColor: 'rgba(0, 0, 0, 0.6)' }
                 }}
             >
              <Box sx={modalStyle}>
