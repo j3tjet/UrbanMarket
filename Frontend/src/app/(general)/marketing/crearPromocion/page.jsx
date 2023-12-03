@@ -111,13 +111,13 @@ function CrearPromocion() {
             </Grid>
             <Grid item xs={6}>
             <TextField 
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              fullWidth
-              size="small"
-              placeholder="Ingrese nombre"
-              />
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+            fullWidth
+            size="small"
+            placeholder="Ingrese nombre"
+            />
             </Grid>
           </Grid>
 
@@ -238,16 +238,16 @@ function CrearPromocion() {
             </Grid>
             <Grid item xs={6} container flexDirection="row">
             <FormControl component="fieldset">
-               <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={tipoPromocion === 'descuento'}
-                    onChange={handleTipoPromocionChange}
-                    value="descuento"
-                  />
-                }
-                label="Descuento"
-               />
+            <FormControlLabel
+            control={
+            <Checkbox
+                checked={tipoPromocion === 'descuento'}
+                onChange={handleTipoPromocionChange}
+                value="descuento"
+            />
+            }
+            label="Descuento"
+            />
              </FormControl>
              <FormControl component="fieldset">
                <FormControlLabel
