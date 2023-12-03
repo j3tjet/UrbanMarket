@@ -82,4 +82,5 @@ useEffect(() => {
       );    
 }
 
+
 export default ProductsCatalog;
