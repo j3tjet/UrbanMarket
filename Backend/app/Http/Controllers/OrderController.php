@@ -44,6 +44,6 @@ class OrderController extends Controller
 
         $order->payment_status = true;
         $order->save();
-        return $order;
+        return response()->json(['message' => 'pago realizado con exito '], 201);
     }
 }

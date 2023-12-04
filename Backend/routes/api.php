@@ -31,7 +31,7 @@ Route::get ('/hello', [HelloController::class, 'hello']);
 Route::prefix('/compra')->group(function () {
     Route::post('/guardar', [OrderController::class, 'store']);
     Route::get('/validar/{id}', [OrderController::class, 'validar']);
-    Route::put('/payment/{id}', [OrderController::class, 'payment']);
+    Route::get('/payment/{id}', [OrderController::class, 'payment']);
 });
 
 Route::post('/agregar-pregunta',[FAQController::class, "store"]);

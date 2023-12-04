@@ -20,6 +20,7 @@ export const ENDPOINTS = {
     ordersYear:'reporting/ordersYears',
     economicReport:'reporting/economicReport',
     saveSale:'compra/guardar',
-    
+    validar:'compra/validar',
+    payment:'compra/payment',
     //añadir todos los endpoints que se necesiten
 }
