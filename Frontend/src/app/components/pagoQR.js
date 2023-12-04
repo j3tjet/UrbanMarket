@@ -1,42 +1,48 @@
 import { QRCode } from 'react-qr-code';
 import { useState } from 'react';
-import { Box, Grid, Typography, Button} from "@mui/material";
+import { Box, Grid, Typography, Button } from "@mui/material";
 import { Snackbar, Alert } from '@mui/material';
 import emailjs from '@emailjs/browser';// Librería para enviar correos electrónicos
 
-const sendEmail = async (purchaseInfo) => {
-  var templateParams = {
-    to_name: 'James',
-    to_email: 'bobvo5736@gmail.com',
-    from_name: 'Urban Market',
-    message: `
-    Estimado Juan Pérez,
 
-    Gracias por su compra.
-
-    Su pedido ha sido confirmado.
-
-    Los detalles de su pedido son los siguientes:
-
-    Nombre: Juan Pérez
-    Dirección de correo electrónico: juan.perez@ejemplo.com
-    Dirección de envío: Calle 123, Ciudad de México
-    Productos:
-      * Producto 1
-      * Producto 2
-    Total: 100
-
-    Esperamos que disfrute de su compra.
-
-    Saludos,
-
-    Equipo de [nombre de la empresa]
-  `,
-  };
-
-  // Enviar el mensaje de correo electrónico
-  emailjs.init("j-FOsKJtMblgFlfVu");
+const PagoQR = () => {
+  const [emailStatus, setEmailStatus] = useState(null); // null, 'success', 'error'
+  const [openSnackbar, setOpenSnackbar] = useState(false);
+  const idOrder = 1;
+  const apiURL = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
+  const sendEmail = async (purchaseInfo) => {
+    var templateParams = {
+      to_name: 'James',
+      to_email: 'bobvo5736@gmail.com',
+      from_name: 'Urban Market',
+      message: `
+      Estimado Juan Pérez,
   
+      Gracias por su compra.
+  
+      Su pedido ha sido confirmado.
+  
+      Los detalles de su pedido son los siguientes:
+  
+      Nombre: Juan Pérez
+      Dirección de correo electrónico: juan.perez@ejemplo.com
+      Dirección de envío: Calle 123, Ciudad de México
+      Productos:
+        * Producto 1
+        * Producto 2
+      Total: 100
+  
+      Esperamos que disfrute de su compra.
+  
+      Saludos,
+  
+      Equipo de [nombre de la empresa]
+    `,
+    };
+
+    // Enviar el mensaje de correo electrónico
+    emailjs.init("j-FOsKJtMblgFlfVu");
+
     try {
       await emailjs.send('service_6wp5vj8', 'template_pnyak6q', templateParams);
       console.log('Correo electrónico enviado correctamente');
@@ -47,40 +53,33 @@ const sendEmail = async (purchaseInfo) => {
       setEmailStatus('error');
       setOpenSnackbar(true);
     }
-};
-
-function verifyPurchaseData() {
-  // Aquí va la lógica para verificar los datos de compra del usuario
-  // Devuelve true si la verificación es exitosa, false en caso contrario
-  return true;
-}
-
-
-function transferToShipping() {
-  // Verificar los datos de compra del usuario
-  const isVerified = verifyPurchaseData();
-
-  if (isVerified) {
-    // Preparar la información de compra para ser enviada por correo electrónico
-    const purchaseInfo = "Aquí va la información de compra";
-
-    // Enviar la información de compra a un correo de prueba
-    sendEmail(purchaseInfo);
-  } else {
-    console.error("La verificación de los datos de compra ha fallado");
-  }
-}
-
-const PagoQR = () => {
-  const [emailStatus, setEmailStatus] = useState(null); // null, 'success', 'error'
-  const [openSnackbar, setOpenSnackbar] = useState(false);
-  const idOrder = 1;
-  const apiURL = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
+  };
 
   const handleConfirmQR = () => {
     transferToShipping();
     //window.location.href = '/cart';
   };
+  function verifyPurchaseData() {
+    // Aquí va la lógica para verificar los datos de compra del usuario
+    // Devuelve true si la verificación es exitosa, false en caso contrario
+    return true;
+  }
+  
+  
+  function transferToShipping() {
+    // Verificar los datos de compra del usuario
+    const isVerified = verifyPurchaseData();
+  
+    if (isVerified) {
+      // Preparar la información de compra para ser enviada por correo electrónico
+      const purchaseInfo = "Aquí va la información de compra";
+  
+      // Enviar la información de compra a un correo de prueba
+      sendEmail(purchaseInfo);
+    } else {
+      console.error("La verificación de los datos de compra ha fallado");
+    }
+  }
 
   return (
     <Box sx={{ marginTop: "10vh", marginLeft: "26vh" }}>
@@ -136,6 +135,7 @@ const PagoQR = () => {
               open={openSnackbar}
               autoHideDuration={6000}
               onClose={() => setOpenSnackbar(false)}
+              anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
             >
               <Alert
                 onClose={() => setOpenSnackbar(false)}
