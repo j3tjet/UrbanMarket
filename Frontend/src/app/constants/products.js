@@ -12,6 +12,7 @@ export const products = [
         categoryId: 201,
         quantity: 10,
         discout: 20
+
     },
     {
         id: 2,
@@ -41,7 +42,6 @@ export const products = [
         categoryId: 201,
         quantity: 15,
         discout: 25
-
     },
     {
         id: 4,
@@ -84,7 +84,7 @@ export const products = [
         categoryId: 202,
         quantity: 25,
         discout: 17
-    },
+},
     {
         id: 7,
         name: "Men's Graphic Sweatshirt",
@@ -140,6 +140,7 @@ export const products = [
         categoryId: 202,
         quantity: 10,
         discout: 45
+
     },
     {
         id: 11,
@@ -168,5 +169,6 @@ export const products = [
         categoryId: 202,
         quantity: 12,
         discout: 20
+
     }
 ];

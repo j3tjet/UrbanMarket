@@ -10,6 +10,7 @@ import ProductoConEstado from './ProductoConEstado';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
 
 const ShoppingCart = ({ onQuantityChange }) => {
+    let i = 0;
     const { shippingItems, cartItems, removeFromCart, clearCart, clearShippingItems } = useCart();
 
     const handleRemoveProduct = (productId) => {
@@ -62,6 +63,14 @@ const ShoppingCart = ({ onQuantityChange }) => {
         return roundedTotal;
     };
 
+    const discoutOneProduct = (position) => {
+        let totalPrice = 0;
+        totalPrice = (cartItems[position].price - (cartItems[position].price*(cartItems[position].discout/100)));              
+        const roundedTotal = Number(totalPrice.toFixed(2));        
+        return roundedTotal;
+    };
+
+
     return (
     <UserProvider>
     <Container sx={{ maxWidth: 'lg', margin: '0 auto', padding: '10px', height: '100vh'}}>
@@ -107,7 +116,7 @@ const ShoppingCart = ({ onQuantityChange }) => {
                             </Grid>                    
                         </Grid>
                     </Container>
-                    {cartItems.map(item => (
+                    {cartItems.map((item, index) => (                       
                         <Box key={item.id} sx={{ mt: 1 }}>
                             <Card variant="outlined" sx={{ transition: "0.3s",'&:hover': { backgroundColor: 'rgba(0,0,0,0.00)', transform: 'scale(1.03)' }, borderRadius: '10px', borderWidth:2,}}>
                                 <Grid container alignItems="center" sx={{ padding: 1.2 }} height="200"> 
@@ -126,9 +135,9 @@ const ShoppingCart = ({ onQuantityChange }) => {
                                     </Grid>
                                     <Grid item xs={4} container justifyContent="center">
                                         <Box>
-                                            <Typography>{'$ '}{item.price}</Typography>
-                                            <Typography>{'Descuento:% '}{item.discout}</Typography>  
-
+                                        <Typography style={{ fontSize: '18px', fontWeight: 'bold' }}>{'$ '}{discoutOneProduct(index)}</Typography>
+                                        <Typography style={{ textDecoration: 'line-through' }}>{'$ '}{item.price}</Typography>
+                                        <Typography style={{ color: 'red' }}>{'-'}{item.discout}{'%'}</Typography>
                                         </Box>        
                                         
                                     </Grid>
@@ -145,7 +154,9 @@ const ShoppingCart = ({ onQuantityChange }) => {
                                 </Grid>
                             </Card>
                         </Box>
-                    ))}
+                    )
+                    )
+                    }
                 </Paper>
                 <Paper elevation={3} sx={{ paddingTop: 3, paddingRight: 2, paddingBottom: 3, paddingLeft: 18, margin: '0 auto' }}>
                     <Grid container alignItems="center">
@@ -193,9 +204,10 @@ const ShoppingCart = ({ onQuantityChange }) => {
                     <Typography variant="body1">
                         Subtotal: {'$'}{totalmount()}
                     </Typography>
-                    <Typography variant="body1">
+                    <Typography variant="body1" style={{ fontSize: '18px', fontWeight: 'bold'}}>
                         Total de la compra: {'$'}{getTotalBuy()}
                     </Typography>
+
                     <Box sx={{ marginTop: 4 }}>
                     <Button
                         variant="contained" onClick={handleCupon}
