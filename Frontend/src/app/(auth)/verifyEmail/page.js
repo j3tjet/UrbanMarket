@@ -63,7 +63,7 @@ export default function VerifyCodePage() {
 
     const sendData = () => {
         axiosInterceptorInstance.post(ENDPOINTS.emailVerification, data).then((response) => {
-        redirectToHome();
+        redirectToLogin();
         }).catch((err) => {
            let newError = { ...errorValues };
             newError.verificationCode = true;
@@ -88,10 +88,6 @@ export default function VerifyCodePage() {
             newError.verificationCodeMessage = err.response.data.message;
             setError(newError);
         })
-    }
-
-    const redirectToHome= () => {
-        router.push('/login');
     }
 
     const redirectToProfile = () => {
