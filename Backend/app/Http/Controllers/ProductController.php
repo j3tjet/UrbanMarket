@@ -14,8 +14,20 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $products = Product::all();
-        return response()->json($products);
+        $productos = Product::all();
+
+        foreach ($productos as $producto) {
+            $rutaImagen = storage_path("app/" . $producto->image);
+            
+            if (file_exists($rutaImagen)) {
+                $imagenBase64 = base64_encode(file_get_contents($rutaImagen));
+                $producto->imagen_base64 = $imagenBase64;
+            } else {
+                $producto->imagen_base64 = $rutaImagen; 
+            }
+        }
+
+        return response()->json( $productos);
     }
 
     /**
