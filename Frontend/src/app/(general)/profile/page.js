@@ -3,12 +3,10 @@ import { useEffect, useState } from 'react';
 import { Typography, Box, Button } from '@mui/material';
 import TextAvatar from '../../components/TextAvatar';
 import { useRouter } from 'next/navigation';
-import axiosInterceptorInstance from '../../axios/interceptor';
 import AlertDialogDelete from './alertDialog';
 import axiosInterceptorInstance from "../../axios/interceptor";
 import { DELETE_MESSAGES } from "../../constants/deletemessages";
 import { ENDPOINTS } from "../../constants/endpoints";
-import { useRouter } from 'next/navigation';
 
 function Profile() {
 	const router = useRouter();
@@ -27,7 +25,7 @@ function Profile() {
 
 	const redirectToVerifyEmail = () => {
 		router.push('/verifyEmail');
-  }
+    }
   
 	const handleCloseDialog = () => {
 		setOpenDialog(false);
@@ -88,7 +86,7 @@ function Profile() {
 						Verificar correo
 					</Button>}
 					<AlertDialogDelete handleClose={handleCloseDialog} handleConfirm={handleConfirm} openDialog={openDialog} text={text} />
-					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' } }}>
+					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
 						Eliminar cuenta
 					</Button>
 				</>
