@@ -37,7 +37,7 @@ class ProductController extends Controller
     {   
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('images');
-            $productPath = Storage::url($imagePath);
+            $productPath = 'images/' . basename($imagePath);
         } else {
             $defaultImagePath = 'images/producto-sin-imagen.png';
             $productPath = Storage::url($defaultImagePath);

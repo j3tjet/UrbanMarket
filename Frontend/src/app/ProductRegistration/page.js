@@ -40,10 +40,10 @@ function ProductRegistration() {
     const { name, value, files } = e.target;
     
     // Si es un campo de archivo, actualiza la imagenProducto
-    if (name === 'icon') {
-      setCategory((prevCategory) => ({
+    if (name === 'image') {
+      setProduct((prevCategory) => ({
         ...prevCategory,
-        icon: files[0],
+        image: files[0],
       }));
     } else {
       validateField('name',product.name);
@@ -223,7 +223,8 @@ function ProductRegistration() {
                 <Input
                     type="file"
                     accept="image/*"
-                    name="image"
+                    id='image'
+                    name='image'
                     onChange={handleChange}
                     /*onChange={(e) =>{
                       handleChange(e);
