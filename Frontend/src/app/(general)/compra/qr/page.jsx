@@ -41,7 +41,7 @@ const pagoQR = () => {
       const response = await axiosInterceptorInstance.get(`${ENDPOINTS.validar}/${idOrder}`);
       console.log('Respuesta de validación:', response.data.pago);
       if(response.data.pago === 0){
-        alert('No se ha podido realizar el pago');
+        alert('No se ha realizado el pago');
       }
       else{
         alert('Se ha realizado correctamente el pago');
@@ -61,7 +61,6 @@ const pagoQR = () => {
             product_amount: productAmount,
             details: details,
           });
-        console.log('Respuesta del servidor:', response);
         setIdOrder(response.data.id);
       } catch (error) {
         console.error('Error al guardar:', error);
