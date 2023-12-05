@@ -3,40 +3,38 @@ import { useState } from 'react';
 import { Box, Grid, Typography, Button } from "@mui/material";
 import { Snackbar, Alert } from '@mui/material';
 import emailjs from '@emailjs/browser';// Librería para enviar correos electrónicos
-
+import { getInvoiceData } from './Invoice';
 
 const PagoQR = () => {
+  const { totalDiscount, totalPrice, userInfo, cartItems } = getInvoiceData();
   const [emailStatus, setEmailStatus] = useState(null); // null, 'success', 'error'
   const [openSnackbar, setOpenSnackbar] = useState(false);
   const idOrder = 1;
   const apiURL = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
   const sendEmail = async (purchaseInfo) => {
     var templateParams = {
-      to_name: 'James',
+      to_name: userInfo.name,
       to_email: 'bobvo5736@gmail.com',
       from_name: 'Urban Market',
       message: `
-      Estimado Juan Pérez,
-  
-      Gracias por su compra.
-  
-      Su pedido ha sido confirmado.
-  
-      Los detalles de su pedido son los siguientes:
-  
-      Nombre: Juan Pérez
-      Dirección de correo electrónico: juan.perez@ejemplo.com
-      Dirección de envío: Calle 123, Ciudad de México
-      Productos:
-        * Producto 1
-        * Producto 2
-      Total: 100
-  
-      Esperamos que disfrute de su compra.
-  
-      Saludos,
-  
-      Equipo de [nombre de la empresa]
+      Hola ${userInfo.name},
+
+  Gracias por tu compra. Aquí está el resumen de tu factura:
+
+  Total Descuentos: ${totalDiscount.toFixed(2)} $
+  Total Final: ${totalPrice.toFixed(2)} $
+
+  Detalles de la compra:
+  ${cartItems.map(item => `
+    Cantidad: ${item.quantity}
+    Descripción: ${item.name}
+    Precio Unitario: ${item.price.toFixed(2)} $
+    Descuento: ${item.discout.toFixed(0)} %
+    Total con Descuento: ${(item.price * item.quantity * (1 - item.discout / 100)).toFixed(2)} $
+    -------------------------
+  `).join('')}
+
+  ¡Gracias por tu compra!
     `,
     };
 

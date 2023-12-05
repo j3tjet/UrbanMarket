@@ -4,6 +4,28 @@ import { useCart } from '../contexts/CartContext';
 import { useUser } from '../contexts/UserContext';
 import { Paper, Table, TableBody, TableCell, TableContainer, Button, TableHead, TableRow } from '@mui/material';
 
+export const getInvoiceData = () => {
+  const { cartItems } = useCart();
+  const { userInfo } = useUser();
+
+  const totalAmount = useMemo(() => {
+    return cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
+  }, [cartItems]);
+
+  const totalDiscount = useMemo(() => {
+    return cartItems.reduce((total, item) => total + (item.price * item.quantity * item.discout / 100), 0);
+  }, [cartItems]);
+
+  const totalPrice = totalAmount - totalDiscount;
+
+  return {
+    totalDiscount,
+    totalPrice,
+    userInfo,
+    cartItems,
+  };
+};
+
 const Invoice = () => {
   const { cartItems } = useCart();
   const { userInfo } = useUser();
