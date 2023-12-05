@@ -13,6 +13,8 @@ function Profile() {
 	const [userData, setUserData] = useState(null);
 	const [openDialog, setOpenDialog] = useState(false);
 	const [text, setText] = useState();
+	const [editModeCorreo, setEditModeCorreo] = useState(false);
+	const [editModeNombre, setEditModeNombre] = useState(false);
 	const userIdToDelete = userData?.id;
 
 	useEffect(() => {
