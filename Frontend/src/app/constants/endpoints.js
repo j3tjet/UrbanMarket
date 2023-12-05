@@ -3,7 +3,7 @@ export const ENDPOINTS = {
     user: '/user',
     profile: '/profile', 
     logout: '/logout',
-    profile: '/profile',
+    modifyProfile: '/modifyProfile',
     reports: '/reportes',
     clientReportData: '/reporting/user/',
     userReportData: '/reporting/user-register/',

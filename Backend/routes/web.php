@@ -29,6 +29,10 @@ Route::get('/profile', function () {
     return view('profile');
 });
 
+Route::get('/modifyProfile', function () {
+    return view('modifyProfile');
+});
+
 Route::get('/support', function () {
     return view('dashboard');
 });
