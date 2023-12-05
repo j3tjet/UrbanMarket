@@ -3,15 +3,17 @@ import { useEffect, useState } from 'react'
 import { QRCode } from 'react-qr-code';
 import { Box, Grid, Typography, Button } from "@mui/material";
 import { useCart } from '../contexts/CartContext';
+import { ENDPOINTS } from "../constants/endpoints";
+import axiosInterceptorInstance from "../axios/interceptor";
 
 const PagoQR = () => {
-  
+  const idOrder=localStorage.getItem('idOrder');
   const apiURL = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
-  const { userInfo,shippingItems, cartItems, transferToShipping} = useCart();
-  
+  const { shippingItems, cartItems, transferToShipping} = useCart();
+  const {userInfo}=useCart();
   const user = userInfo;
   const mail=user.user.email;
-  const idOrder=localStorage.getItem('idOrder');
+  
   const handleConfirmQR = async ()=> {
     try {
       const response = await axiosInterceptorInstance.get(`${ENDPOINTS.validar}/${idOrder}`);
