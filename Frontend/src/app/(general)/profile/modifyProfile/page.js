@@ -22,7 +22,7 @@ function ModifyProfile() {
     }, []);
 
     const handleUpdate = () => {
-        axiosInterceptorInstance.put('/user', {
+axiosInterceptorInstance.put('/user', {
             name: userData.name,
             email: userData.email,
         }).then((res) => {
@@ -42,7 +42,7 @@ function ModifyProfile() {
                         defaultValue={userData.name}
                         variant="outlined"
                     />
-                    
+
                     <TextField
                         id="outlined-email"
                         label="Correo electrónico"
