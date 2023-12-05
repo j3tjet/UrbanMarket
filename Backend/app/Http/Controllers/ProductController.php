@@ -17,14 +17,20 @@ class ProductController extends Controller
      */
     public function index()
     {
-        $products = Product::all();
+        $productos = Product::all();
 
-    // Agregar la URL completa de la imagen a cada producto
-        foreach ($products as $product) {
-        $product->image = url(Storage::url($product->image));
-    }
+        foreach ($productos as $producto) {
+            $rutaImagen = storage_path("app/" . $producto->image);
+            
+            if (file_exists($rutaImagen)) {
+                $imagenBase64 = base64_encode(file_get_contents($rutaImagen));
+                $producto->imagen_base64 = $imagenBase64;
+            } else {
+                $producto->imagen_base64 = $rutaImagen; 
+            }
+        }
 
-    return response()->json(['data' => $products]);
+        return response()->json( $productos);
     }
 
     /**
@@ -53,7 +59,7 @@ class ProductController extends Controller
         $product->image = $productPath;
         $product -> category_id = $request -> category_id;
         $product->save();
-        return response()->json(['message' => 'Product created successfully'], 201);
+                return response()->json(['message' => 'Product created successfully'], 201);
     }
     /**
      * Display the specified resource.
@@ -63,7 +69,15 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
-        //
+        $product = Product::find($id);
+        if ($product == null)
+        {
+            return response()->json([
+                'error' => 'No se encontraron eventos con ese ID.',
+            ], 404);
+        }
+        //$product = $this->translateProduct($product);
+        return response()->json($product);
     }
 
     /**
@@ -98,5 +112,23 @@ class ProductController extends Controller
     public function destroy(Product $product)
     {
         //
+    }
+    private function translateProduct($product)
+    {
+        $product->requisitos = $this->stringToArray($evento->requisitos);
+        $product->premios = $this->stringToArray($evento->premios);
+        $product->contactos = $this->stringToArray($evento->contactos);
+
+        if ($evento->afiche == null)
+            return $evento;
+
+        $evento->afiche = $this->getImageURL($evento->id);
+        return $evento;
+    }
+    public function getProducts($rowsPerPage)
+    {
+        $products = Product::with(['promotions.discount'])
+        ->paginate($perPage = $rowsPerPage, $columns = ['*'], $pageName = 'products');
+        return response()->json($products);
     }
 }

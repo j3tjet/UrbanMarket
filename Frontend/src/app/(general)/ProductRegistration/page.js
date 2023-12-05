@@ -1,11 +1,12 @@
 "use client"
 import { Container, Typography, Paper, TextField, Button, Grid, Box, Select, MenuItem, InputLabel, Input, FormHelperText } from '@mui/material';
 import { useState,useEffect } from 'react';
-import {registroProducto,productSchema} from '../constants/schemas/validacionProducto';
-import { ENDPOINTS } from '../constants/endpoints';
-import axiosInterceptorInstance from '../axios/interceptor';
+import {registroProducto,productSchema} from '../../constants/schemas/validacionProducto';
+import { ENDPOINTS } from '../../constants/endpoints';
+import axiosInterceptorInstance from '../../axios/interceptor';
 
 function ProductRegistration() {
+  const [Categories, setCategories] =useState([]);
   const [product, setProduct] = useState({
     name: '',
     code: '',
@@ -35,6 +36,22 @@ function ProductRegistration() {
   }
 
   const [error, setError] = useState(errorValues);
+
+  useEffect(() => {
+    const getCategories = async () => {
+      try {
+          const response = await axiosInterceptorInstance.get(
+            ENDPOINTS.getCategories
+          );
+          setCategories(response.data);
+          console.log(response.data);
+      } catch (error) {
+        console.error("Error al obtener las categorias:", error);
+      }
+    };
+    getCategories()
+  }, []);
+
 
   const handleChange = (e) => {
     const { name, value, files } = e.target;
@@ -210,9 +227,10 @@ function ProductRegistration() {
                 label="Categoría"
                 sx={{ marginBottom: 0 }}
               >
-                <MenuItem value={Number("1")}>Electrónica</MenuItem>
-                <MenuItem value={Number("2")}>Ropa</MenuItem>
-                <MenuItem value={Number("3")}>Hogar</MenuItem>
+                {
+                  Categories.map((category)=>
+                  <MenuItem value={category.id}>{category.name}</MenuItem>)
+                }
               </Select>
               
             </Grid>

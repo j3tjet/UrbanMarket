@@ -22,5 +22,9 @@ export const ENDPOINTS = {
     discounts:'/discounts',
     discount: '/discount',
     registerProduct: '/create-product',
+    creatcategory: '/create-category',
+    getCategories: '/categories',
+    getProduct: '/product/',
+    getProducts: '/products',
     //añadir todos los endpoints que se necesiten
 }
