@@ -25,6 +25,7 @@ import TablePagination from '@mui/material/TablePagination';
 import DeleteIcon from '@mui/icons-material/Delete';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import SearchIcon from '@mui/icons-material/Search';
+import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
   
   const TableFilter = () => {
   const [data, setData] = useState([]);
@@ -52,10 +53,18 @@ import SearchIcon from '@mui/icons-material/Search';
   }
   const handleEditPromotion = (id) => {
     router.push(`/marketing/editPromotion?id=${id}`);
-  };
-  
- 
-  
+    };
+
+  const sendNotification = async (id) => { 
+    try {
+      const product = await axiosInterceptorInstance.get(`${ENDPOINTS.discount}/${id}`)
+      const response = await axiosInterceptorInstance.get(`${ENDPOINTS.email}/${id}`);
+      console.log(response)
+    } catch (error) {
+      console.log('Error fetching data:', error);
+    }
+  }
+
   const fetchData = async () => {
     try {
       
@@ -206,7 +215,13 @@ import SearchIcon from '@mui/icons-material/Search';
                     
                   <DeleteIcon/>
                         
-                   </Button>
+                  </Button>
+                  
+                  <Button style={{ backgroundColor: 'green', color: 'white'}}  onClick={() => sendNotification(row.id)}> 
+                    
+                    <NotificationsActiveIcon/>
+                          
+                     </Button>
                   
                </Stack>
              

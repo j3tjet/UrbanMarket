@@ -17,6 +17,7 @@ export const ENDPOINTS = {
     editFAQ: '/editar-pregunta/',
     deleteFAQ: '/',
     FAQS: '/faqs',
+    email: '/correoElectronico',
     ordersYear:'reporting/ordersYears',
     economicReport:'reporting/economicReport',
     points:'/points'
