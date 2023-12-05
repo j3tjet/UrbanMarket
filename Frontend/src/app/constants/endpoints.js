@@ -19,5 +19,7 @@ export const ENDPOINTS = {
     FAQS: '/faqs',
     ordersYear:'reporting/ordersYears',
     economicReport:'reporting/economicReport',
+    forget: '/forget-password',
+    restore: '/restore',
     //añadir todos los endpoints que se necesiten
 }
