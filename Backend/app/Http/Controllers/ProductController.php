@@ -54,7 +54,6 @@ class ProductController extends Controller
                 'error' => 'No se encontraron eventos con ese ID.',
             ], 404);
         }
-        //$product = $this->translateProduct($product);
         return response()->json($product);
     }
 
@@ -92,18 +91,7 @@ class ProductController extends Controller
         //
     }
 
-    private function translateProduct($product)
-    {
-        $product->requisitos = $this->stringToArray($evento->requisitos);
-        $product->premios = $this->stringToArray($evento->premios);
-        $product->contactos = $this->stringToArray($evento->contactos);
 
-        if ($evento->afiche == null)
-            return $evento;
-
-        $evento->afiche = $this->getImageURL($evento->id);
-        return $evento;
-    }
     public function getProducts($rowsPerPage)
     {
         $products = Product::with(['promotions.discount'])

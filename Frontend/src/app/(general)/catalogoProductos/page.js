@@ -22,10 +22,10 @@ useEffect(() => {
     const getProducts = async () => {
       try {
           const response = await axiosInterceptorInstance.get(
-            ENDPOINTS.getProducts
+            ENDPOINTS.products+20
           );
-          setProducts(response.data);
-          console.log(response.data);
+          setProducts(response.data.data);
+          console.log(response.data.data);
       } catch (error) {
         console.error("Error al obtener el producto:", error);
       }

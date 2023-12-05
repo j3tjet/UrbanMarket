@@ -2,12 +2,11 @@
 import React from "react";
 import { Container, Typography, Paper, Button, Box } from '@mui/material';import Image from 'next/image'
 import { useState, useEffect } from "react";
-import { useRouter } from "next/router";
+import { useParams } from "next/navigation";
 import axiosInterceptorInstance from "@/app/axios/interceptor";
 import { ENDPOINTS } from "@/app/constants/endpoints";
 
 function Product(){
-
   const router = useRouter();
   const { id } = router.query;
   const [Product, setProduct]=useState();
@@ -16,7 +15,7 @@ function Product(){
 useEffect(() => {
   const getProduct = async () => {
     try {
-      if (id) {
+      if (hello) {
         const response = await axiosInterceptorInstance.get(
           ENDPOINTS.getProduct+id
         );
@@ -69,14 +68,6 @@ useEffect(() => {
     )}
     </div>
     )
-}
-function generateStaticParams() {
-  // Devolver los parámetros que se utilizarán durante la generación estática
-  return [
-    { params: { id: '1' } },
-    { params: { id: '2' } },
-    // ... otros valores de 'id'
-  ];
 }
 
 export default Product;
