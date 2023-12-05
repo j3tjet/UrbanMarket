@@ -1,5 +1,4 @@
 'use client'
-import React from "react";
 import { useRouter } from 'next/navigation';
 import Grid from '@mui/material/Grid';
 import Card from '@mui/material/Card';
@@ -13,8 +12,6 @@ import { ENDPOINTS } from "@/app/constants/endpoints";
 
 function ProductsCatalog(){
     const router = useRouter();
-
-const imageUrl = 'https://placekitten.com/300/201';
 
 const [Products, setProducts] =useState([]);
 
@@ -47,7 +44,7 @@ useEffect(() => {
                   component="img"
                   height="200"
                   width='100'
-                  image={imageUrl}
+                  image={`data:image/${product.image.split('.').pop()};base64, ${product.imagen_base64}`}
                   alt={product.name}
                 />
                 <CardContent >
