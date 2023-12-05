@@ -18,7 +18,7 @@ import {
 function CrearPromocion() {
   const handleSubmit = (e) => {
     e.preventDefault();
-    axiosInterceptorInstance.post(ENDPOINTS.createPromotion, {
+    axiosInterceptorInstance.post(ENDPOINTS.discount, {
         name,
         description,
         type_discount,
