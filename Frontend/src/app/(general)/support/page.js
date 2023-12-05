@@ -23,6 +23,7 @@ export default function SupportPage() {
       } catch (error) {
         console.error('Error fetching data:', error);
       }
+
     };
 
     fetchFaqs();
