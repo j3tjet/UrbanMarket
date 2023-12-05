@@ -21,5 +21,6 @@ export const ENDPOINTS = {
     economicReport:'reporting/economicReport',
     discounts:'/discounts',
     discount: '/discount',
+    registerProduct: '/create-product',
     //añadir todos los endpoints que se necesiten
 }

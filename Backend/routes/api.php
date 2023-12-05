@@ -9,7 +9,7 @@ use App\Http\Controllers\FAQController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DiscountController;
 use App\Http\Controllers\PromotionController;
-
+use App\Http\Controllers\ProductController;
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -73,3 +73,4 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
 });
 
+Route::post('/create-product', [ProductController::class, 'store']);
