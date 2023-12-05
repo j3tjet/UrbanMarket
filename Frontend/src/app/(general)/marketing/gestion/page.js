@@ -151,7 +151,7 @@ import SearchIcon from '@mui/icons-material/Search';
               <SearchIcon/>
              </IconButton>
                   
-              <Button  style={{ backgroundColor: 'blue', color: 'white'}} onClick={() => router.push('/general/marketing/crearPromocion')}> 
+              <Button  style={{ backgroundColor: 'blue', color: 'white'}} onClick={() => router.push('/marketing/crearPromocion')}> 
                           Añadir
               </Button>
         
