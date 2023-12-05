@@ -1,15 +1,34 @@
+'use client'
+import { useEffect, useState } from 'react'
 import { QRCode } from 'react-qr-code';
 import { Box, Grid, Typography, Button } from "@mui/material";
 import { useCart } from '../contexts/CartContext';
 
 const PagoQR = () => {
-  const idOrder = 1;
+  
   const apiURL = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
-  const { shippingItems, cartItems, transferToShipping} = useCart();
-
-  const handleConfirmQR = () => {
-    transferToShipping();
-    window.location.href = '/cart';
+  const { userInfo,shippingItems, cartItems, transferToShipping} = useCart();
+  
+  const user = userInfo;
+  const mail=user.user.email;
+  const idOrder=localStorage.getItem('idOrder');
+  const handleConfirmQR = async ()=> {
+    try {
+      const response = await axiosInterceptorInstance.get(`${ENDPOINTS.validar}/${idOrder}`);
+      console.log('Respuesta de validación:', response.data.pago);
+      if(response.data.pago === 0){
+        alert('No se ha realizado el pago');
+      }
+      else{
+        alert('Se ha realizado correctamente el pago');
+        alert(cartItems.length);
+        transferToShipping();
+        window.location.href = '/cart';
+      }
+    } catch (error) {
+      console.error('Error al validar el pago:', error);
+    }
+    
   };
 
   return (
@@ -19,7 +38,7 @@ const PagoQR = () => {
           <Typography variant="h4">Paga con QR</Typography>
           <Box mt={4}>
             <Typography variant="body1" sx={{ marginTop: "10vh", marginLeft: "5vh", marginRight: "5vh" }}>
-              Por favor, verifique si el correo electrónico es correcto para el envío de su factura. En caso de error, presione el botón Cancelar, corrija su correo y vuelva a generar el código QR.
+              Por favor, verifique si el correo electrónico {mail} es correcto para el envío de su factura. En caso de error, presione el botón Cancelar, corrija su correo y vuelva a generar el código QR.
             </Typography>
             <Typography variant="body1" sx={{ marginTop: "10vh", marginLeft: "5vh", marginRight: "5vh" }}>
               Escanee el código QR, luego verifique con el botón “Verificar Pago QR” para validar su transacción

@@ -23,5 +23,8 @@ export const ENDPOINTS = {
     emailResend: '/resend-email',
     discounts:'/discounts',
     discount: '/discount',
+    saveSale:'compra/guardar',
+    validar:'compra/validar',
+    payment:'compra/payment',
     //añadir todos los endpoints que se necesiten
 }
