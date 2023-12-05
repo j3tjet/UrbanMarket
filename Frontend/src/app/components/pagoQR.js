@@ -1,10 +1,12 @@
 import { QRCode } from 'react-qr-code';
 import { Box, Grid, Typography, Button } from "@mui/material";
+import { useCart } from '../contexts/CartContext';
 
 const PagoQR = () => {
   const idOrder = 1;
   const apiURL = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
-
+  const { shippingItems, cartItems, transferToShipping} = useCart();
+  
   const handleConfirmQR = () => {
     transferToShipping();
     window.location.href = '/cart';
