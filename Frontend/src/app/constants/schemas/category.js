@@ -4,6 +4,4 @@ import { object, string } from 'yup';
 export const registerCategory = object().shape({
     name: string().matches(/^[a-zA-Z\s]+$/,VALIDATION_MESSAGES.name).required(VALIDATION_MESSAGES.required),
     detail: string().matches(/^[a-zA-Z0-9\s_-]+$/,VALIDATION_MESSAGES.name).required(VALIDATION_MESSAGES.required),
-    //icon: required(VALIDATION_MESSAGES.required),
-    //categoria_id : number(VALIDATION_MESSAGES.numero).integer(VALIDATION_MESSAGES.entero).required(VALIDATION_MESSAGES.required)
 });

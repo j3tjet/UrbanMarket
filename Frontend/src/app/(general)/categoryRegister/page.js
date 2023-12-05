@@ -33,7 +33,6 @@ useEffect(() => {
             ENDPOINTS.getCategories
           );
           setCategories(response.data);
-          console.log(response.data);
       } catch (error) {
         console.error("Error al obtener las categorias:", error);
       }
@@ -153,14 +152,6 @@ useEffect(() => {
                 fullWidth
                 value={category.category_parent_id}
                 onChange={handleChange}
-                /*
-                onChange={(e) =>{
-                  handleChange(e);
-                  validateField(e);
-                }}
-                error = {error.categoria_parent_id}
-                helperText = {error.categoria_parent_idMessage}
-                */
 
                 label="Categoría"
                 sx={{ marginBottom: 0 }}
@@ -183,13 +174,6 @@ useEffect(() => {
                     id='icon'
                     name="icon"
                     onChange={handleChange}
-                    /* 
-                    onChange={(e) =>{
-                    handleChange(e);
-                    validateField(e);
-                    }}
-                    error = {error.icon}
-                    helperText = {error.iconMessage} */
                     sx={{ marginTop: 1, marginBottom: 1 }}
                 />
                 <Typography variant="caption">
