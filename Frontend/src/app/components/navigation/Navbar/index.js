@@ -5,6 +5,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import Cart from "../Cart";
 import User from "../User";
 import Sidebar from "../Sidebar";
+import Notification from "../Notifications/notifications";
 
 export default function Navbar() {
     const [open, setOpen] = useState(true);
@@ -32,10 +33,15 @@ export default function Navbar() {
                         }}
                     >
                         <MenuIcon />
-                    </IconButton>
+            </IconButton>
                     <Typography sx={{ color: '#FFF',  fontFamily:'Skeina', fontSize: '40px', fontWeight: 500}}>UrbanMarket</Typography>
 
                     <Box sx={{ flexGrow: 1 }} />
+               
+                    <Box>
+                        <Notification/>
+                    </Box>
+                    
                     <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
                         <Cart />
                         <User />
