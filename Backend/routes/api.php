@@ -9,7 +9,11 @@ use App\Http\Controllers\FAQController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DiscountController;
 use App\Http\Controllers\PromotionController;
+
 use App\Http\Controllers\OrdersController;
+
+use App\Http\Controllers\VerificationController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -76,5 +80,12 @@ Route::controller(AuthController::class)->group(function (){
 
 Route::middleware('auth:sanctum')->group(function(){
     Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
+    Route::get('user', [App\Http\Controllers\AuthController::class, 'user']);
 });
+
+Route::middleware('auth:sanctum')->group(function(){
+    Route::post('/verify-email', [VerificationController::class, 'verify'])->name('verification.verify');
+    Route::get('/resend-email', [VerificationController::class, 'resend'])->name('verification.resend');
+});
+
 
