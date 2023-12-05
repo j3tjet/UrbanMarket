@@ -9,7 +9,11 @@ use App\Http\Controllers\FAQController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DiscountController;
 use App\Http\Controllers\PromotionController;
+
+use App\Http\Controllers\OrdersController;
+
 use App\Http\Controllers\VerificationController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -27,6 +31,10 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
+
+Route::controller(OrdersController::class) -> group(function(){
+    Route::get('/points/{id}','getPoints');
+});
 
 Route::controller(DiscountController::class) -> group(function(){
     Route::get('/discounts','index');
