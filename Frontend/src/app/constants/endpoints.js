@@ -19,6 +19,7 @@ export const ENDPOINTS = {
     FAQS: '/faqs',
     ordersYear:'reporting/ordersYears',
     economicReport:'reporting/economicReport',
-    discounts:'/discounts'
+    discounts:'/discounts',
+    points:'/points'
     //añadir todos los endpoints que se necesiten
 }
