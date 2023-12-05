@@ -4,11 +4,19 @@ import { Typography, Box, Button } from '@mui/material';
 import TextAvatar from '../../components/TextAvatar';
 import { useRouter } from 'next/navigation';
 import axiosInterceptorInstance from '../../axios/interceptor';
-
+import AlertDialogDelete from './alertDialog';
+import axiosInterceptorInstance from "../../axios/interceptor";
+import { DELETE_MESSAGES } from "../../constants/deletemessages";
+import { ENDPOINTS } from "../../constants/endpoints";
+import { useRouter } from 'next/navigation';
 
 function Profile() {
-	const [userData, setUserData] = useState(null);
 	const router = useRouter();
+	const [userData, setUserData] = useState(null);
+	const [openDialog, setOpenDialog] = useState(false);
+	const [text, setText] = useState();
+	const userIdToDelete = userData?.id;
+
 	useEffect(() => {
 		axiosInterceptorInstance.get('/user').then((res) => {
 			setUserData(res.data);
@@ -19,10 +27,43 @@ function Profile() {
 
 	const redirectToVerifyEmail = () => {
 		router.push('/verifyEmail');
+  }
+  
+	const handleCloseDialog = () => {
+		setOpenDialog(false);
+		setText('');
+	}
+
+	const handleConfirm = () => {
+		deleteAccount();
+		setOpenDialog(false);
+		setText('');
+		if (text === DELETE_MESSAGES.question) {
+			router.push('/login');
+		}
+	}
+
+	const deleteAccount = () => {
+		axiosInterceptorInstance.delete(`${ENDPOINTS.user}/${userIdToDelete}`)
+			.then(() => {
+				localStorage.removeItem('user');
+			})
+			.catch((error) => {
+				setText(error.response.data.errors.email[0]);
+			})
+			.finally(() => {
+				setOpenDialog(true);
+			});
+	}
+
+	const handleAlert = (event) => {
+		event.preventDefault();
+		setText(DELETE_MESSAGES.question);
+		setOpenDialog(true);
 	}
 
 	return (
-		<Box sx={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor: 'white', }}>
+		<Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor: 'white', }}>
 			{userData && (
 				<>
 					<TextAvatar name={userData.name} />
@@ -46,10 +87,14 @@ function Profile() {
 					{!userData.email_verified_at && <Button sx={{ color: "white", marginTop: "2rem" }} variant='contained' onClick={redirectToVerifyEmail}>
 						Verificar correo
 					</Button>}
+					<AlertDialogDelete handleClose={handleCloseDialog} handleConfirm={handleConfirm} openDialog={openDialog} text={text} />
+					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' } }}>
+						Eliminar cuenta
+					</Button>
 				</>
 			)
 			}
-		</Box>
+		</Box >
 	);
 }
 export default Profile;
