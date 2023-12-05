@@ -20,7 +20,7 @@ export const ENDPOINTS = {
     email: '/correoElectronico',
     ordersYear:'reporting/ordersYears',
     economicReport:'reporting/economicReport',
-    points:'/points'
+    points:'/points',
     discount: '/discount',
     emailVerification: '/verify-email',
     emailResend: '/resend-email',
