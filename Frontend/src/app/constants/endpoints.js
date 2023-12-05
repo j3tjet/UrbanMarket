@@ -19,6 +19,8 @@ export const ENDPOINTS = {
     FAQS: '/faqs',
     ordersYear:'reporting/ordersYears',
     economicReport:'reporting/economicReport',
+    emailVerification: '/verify-email',
+    emailResend: '/resend-email',
     discounts:'/discounts',
     discount: '/discount',
     //añadir todos los endpoints que se necesiten
