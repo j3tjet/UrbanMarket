@@ -9,8 +9,12 @@ use App\Http\Controllers\FAQController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DiscountController;
 use App\Http\Controllers\PromotionController;
+
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
+
+use App\Http\Controllers\VerificationController;
+
 /*
 |--------------------------------------------------------------------------
 | API Routes
@@ -72,7 +76,9 @@ Route::controller(AuthController::class)->group(function (){
 
 Route::middleware('auth:sanctum')->group(function(){
     Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
+    Route::get('user', [App\Http\Controllers\AuthController::class, 'user']);
 });
+
 
 Route::post('/create-product', [ProductController::class, 'store']);
 Route::post('/create-category', [CategoryController::class, 'store']);
@@ -80,3 +86,11 @@ Route::get('/categories', [CategoryController::class, 'index']);
 Route::get ('/product/{id}', [ProductController::class, 'show']);
 Route::get ('/products', [ProductController::class, 'index']);
 Route::get('/products/{rowsPerPage}', [ProductController::class, 'getProducts']);
+=======
+Route::middleware('auth:sanctum')->group(function(){
+    Route::post('/verify-email', [VerificationController::class, 'verify'])->name('verification.verify');
+    Route::get('/resend-email', [VerificationController::class, 'resend'])->name('verification.resend');
+});
+
+
+
