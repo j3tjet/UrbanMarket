@@ -23,7 +23,6 @@ const PagoQR = () => {
       }
       else{
         alert('Se ha realizado correctamente el pago');
-        alert(cartItems.length);
         transferToShipping();
         window.location.href = '/cart';
       }
