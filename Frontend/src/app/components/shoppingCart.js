@@ -6,7 +6,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import ProductQuantityButtons from "./productQuantityButtons";
 import { useCart } from '../contexts/CartContext';
 import { UserProvider } from '../contexts/UserContext';
-import ProductoConEstado from './ProductoConEstado';
+import ProductoConEstado from './ProductWithStatus';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
 
 const ShoppingCart = ({ onQuantityChange }) => {
