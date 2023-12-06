@@ -1,9 +1,6 @@
 'use client'
-import * as React from 'react';
-import { useState, useEffect, useMemo} from 'react';
+import React,{ useState, useEffect, useMemo} from 'react';
 import PropTypes from 'prop-types';
-import Button from '@mui/material/Button';
-import { alpha } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
@@ -13,16 +10,8 @@ import TableHead from '@mui/material/TableHead';
 import TablePagination from '@mui/material/TablePagination';
 import TableRow from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
-import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
 import Paper from '@mui/material/Paper';
 import Checkbox from '@mui/material/Checkbox';
-import IconButton from '@mui/material/IconButton';
-import Tooltip from '@mui/material/Tooltip';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Switch from '@mui/material/Switch';
-import DeleteIcon from '@mui/icons-material/Delete';
-import FilterListIcon from '@mui/icons-material/FilterList';
 import { visuallyHidden } from '@mui/utils';
 import axiosInterceptorInstance from '@/app/axios/interceptor';
 import { ENDPOINTS } from '@/app/constants/endpoints';
@@ -114,8 +103,7 @@ EnhancedTableHead.propTypes = {
 };
 
 
-export default function EnhancedTable(props) {
-  const { idDiscount } = props;
+function EnhancedTable({idDiscount}) {
   const [filteredData, setFilteredData] = useState([]);
   const [filteredDataProduct, setFilteredDataProduct] = useState([]);
 
@@ -145,7 +133,6 @@ useEffect(() => {
   const [orderBy, setOrderBy] = React.useState('id');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(0);
-  const [dense, setDense] = React.useState(false);
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
 
   const handleRequestSort = (event, property) => {
@@ -157,39 +144,36 @@ useEffect(() => {
  
   const [clickedRows, setClickedRows] = useState([]);
 
-const handleClick = (event, id) => {
-  const selectedIndex = selected.indexOf(id);
-  let newSelected = [];
-  if (selectedIndex === -1) {
-    newSelected = newSelected.concat(selected, id);
-  } else {
-    newSelected = newSelected.concat(selected.slice(0, selectedIndex), selected.slice(selectedIndex + 1));
-  }
-  setSelected(newSelected);
-  setClickedRows([...clickedRows, id]);
+  const handleClick = (event, id) => {
+    const selectedIndex = selected.indexOf(id);
+    let newSelected = [];
+    if (selectedIndex === -1) {
+      newSelected = newSelected.concat(selected, id);
+    } else {
+      newSelected = newSelected.concat(selected.slice(0, selectedIndex), selected.slice(selectedIndex + 1));
+    }
 
-  const dataPromotion = {
-    discount_id: idDiscount,
-    product_id: id,
+    const dataPromotion = {
+      discount_id: idDiscount,
+      product_id: id,
+    };
+    const insertProduct = async () => {
+      const response = await axiosInterceptorInstance.post(`${ENDPOINTS.promotionAndProduct}`,dataPromotion)
+        if(response.status === 200){
+          console.log("Producto añadido correctamente");
+          setFilteredData(response.data); 
+        }
+    };
+    if (selectedIndex === -1) {
+      insertProduct();
+    }
+    setSelected(newSelected);
+    setClickedRows([...clickedRows, id]);
   };
-  const insertProduct = async () => {
-    const response = await axiosInterceptorInstance.get(`${ENDPOINTS.promotionAndProduct}`,dataPromotion)
-      if(response.status === 200){
-        setFilteredData(response.data); 
-      }
-  };
-  if (selectedIndex === -1) {
-    insertProduct();
-  }
-};
   
-
   const handleChangePage = (event, newPage) => {
     setPage(newPage);
   };
-
-  
-
 
   const isSelected = (id) => {
     if (selected.indexOf(id) !== -1 || filteredDataProduct.some(item => item.product_id === id)) {
@@ -279,3 +263,4 @@ const handleClick = (event, id) => {
     </Box>
   );
 }
+export default EnhancedTable;

@@ -3,9 +3,7 @@ import React, { useState, useEffect } from 'react';
 import Modal from '@mui/material/Modal';
 import Box from '@mui/material/Box'
 import InputLabel from '@mui/material/InputLabel';
-import Container  from '@mui/material/Container';
 import Button from '@mui/material/Button';
-import Backdrop from '@mui/material/Backdrop';
 import Typography from '@mui/material/Typography';
 import Stack from '@mui/material/Stack';
 import { useRouter } from 'next/navigation';
@@ -88,7 +86,7 @@ useEffect(()=> {
       </Stack>
       </Box>
       <Box sx={containerStyle}>
-        <EnhancedTable idDiscount={discountData?.id} margin='15px'></EnhancedTable> 
+        <EnhancedTable idDiscount={discountData?.id} margin='15px'/>
       </Box>
       <Box sx={buttonContainerStyle}>
           <Button variant="contained" color="primary" onClick={handleCancel}>

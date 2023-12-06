@@ -35,7 +35,6 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
   const [searchName, setSearchName] = useState('');
   const router = useRouter();
   const [mostrar,setMostrar] = useState(false);
-  const [isSaleOpen, setIsSaleOpen] = useState(false);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(5);
   
