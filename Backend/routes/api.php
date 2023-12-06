@@ -12,6 +12,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiscountController;
 use App\Http\Controllers\PromotionController;
 
+use App\Http\Controllers\ForgotPasswordController;
+
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\OrdersController;
@@ -118,6 +120,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/verify-email', [VerificationController::class, 'verify'])->name('verification.verify');
     Route::get('/resend-email', [VerificationController::class, 'resend'])->name('verification.resend');
 });
+// Route::put('/restore/{id}', [App\Http\Controllers\UserController::class,'recoverPassword']);
+
+Route::post('/forget-password', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('forget.password.post');
+Route::post('/restore', [ForgotPasswordController::class, 'submitResetPasswordForm']);
 
 Route::controller(EmailController::class)->group(function () {
 

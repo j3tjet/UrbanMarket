@@ -20,11 +20,11 @@ export const ENDPOINTS = {
     email: '/correoElectronico',
     ordersYear:'reporting/ordersYears',
     economicReport:'reporting/economicReport',
-
+    forget: '/forget-password',
+    restore: '/restore',
     registerInventary:'/agregar-stock',
     points:'/points',
     discount: '/discount',
-
     registerProduct: '/create-product',
     creatcategory: '/create-category',
     getCategories: '/categories',
@@ -39,6 +39,5 @@ export const ENDPOINTS = {
     dashboardUsers: '/reporting/users/',
     dashboardMostSelleds: '/reporting/mostSelleds/',
     dashboardIncomes: '/reporting/incomes/',
-
     //añadir todos los endpoints que se necesiten
 }
