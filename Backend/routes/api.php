@@ -7,6 +7,7 @@ use App\Http\Controllers\ReportingController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\FAQController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiscountController;
 use App\Http\Controllers\PromotionController;
 
@@ -34,31 +35,27 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::get ('/hello', [HelloController::class, 'hello']);
+Route::get('/hello', [HelloController::class, 'hello']);
 
-Route::controller(OrdersController::class) -> group(function(){
-    Route::get('/points/{id}','getPoints');
+Route::controller(DiscountController::class)->group(function () {
+    Route::get('/discounts', 'index');
+    Route::post('/discount', 'store');
+    Route::get('/discount/{id}', 'show');
+    Route::put('/discount/{id}', 'update');
+    Route::delete('/discount/{id}', 'destroy');
 });
 
-Route::controller(DiscountController::class) -> group(function(){
-    Route::get('/discounts','index');
-    Route::post('/discount','store');
-    Route::get('/discount/{id}','show');
-    Route::put('/discount/{id}','update');
-    Route::delete('/discount/{id}','destroy');
-});
-
-Route::controller(PromotionController::class) -> group(function(){
+Route::controller(PromotionController::class)->group(function () {
     Route::get('/promotions/product', 'getProductNames');
     Route::get('/products/{id}', 'getProductsThisPromotion');
 });
 
 
-Route::post('/agregar-pregunta',[FAQController::class, "store"]);
-Route::get('/faqs',[FAQController::class, "getFaq"]);
+Route::post('/agregar-pregunta', [FAQController::class, "store"]);
+Route::get('/faqs', [FAQController::class, "getFaq"]);
 
-Route::post('/editar-pregunta/{id}',[FAQController::class, "update"]);
-Route::delete('/{id}',[FAQController::class, "delete"]);
+Route::post('/editar-pregunta/{id}', [FAQController::class, "update"]);
+Route::delete('/{id}', [FAQController::class, "delete"]);
 
 Route::prefix('/reporting')->group(function () {
     Route::get('/sale/{startDate}/{endDate}', [ReportingController::class, 'getSalesReport']);
@@ -68,9 +65,18 @@ Route::prefix('/reporting')->group(function () {
     Route::delete('/user-register/{id}', [ReportingController::class, 'destroyUserRegistred']);
     Route::get('/economicReport', [ReportingController::class, 'getEconomicReport']);
     Route::get('/ordersYears', [ReportingController::class, 'getOrdersYears']);
+    Route::get('/mostSelleds/{startDate}/{endDate}', [DashboardController::class, 'mostSelleds']);
+    Route::get('/incomes/{year}', [DashboardController::class, 'incomesYear']);
+    Route::get('/incomes/{startDate}/{endDate}', [DashboardController::class, 'incomes']);
+    Route::get('/expensives/{year}', [DashboardController::class, 'expensivesYear']);
+    Route::get('/expensives/{startDate}/{endDate}', [DashboardController::class, 'expensives']);
+    Route::get('/users/{year}', [DashboardController::class, 'usersYear']);
+    Route::get('/users/{startDate}/{endDate}', [DashboardController::class, 'users']);
+    Route::get('/orders/{year}', [DashboardController::class, 'ordersYear']);
+    Route::get('/orders/{startDate}/{endDate}', [DashboardController::class, 'orders']);
 });
 
-Route::controller(UserController::class)->group(function (){
+Route::controller(UserController::class)->group(function () {
     Route::get('/user', 'index');
     Route::post('/user', 'store');
     Route::get('/user/{id}', 'show');
@@ -78,11 +84,11 @@ Route::controller(UserController::class)->group(function (){
     Route::delete('/user/{id}', 'destroy');
 });
 
-Route::controller(AuthController::class)->group(function (){
+Route::controller(AuthController::class)->group(function () {
     Route::post('/login', 'login');
 });
 
-Route::middleware('auth:sanctum')->group(function(){
+Route::middleware('auth:sanctum')->group(function () {
     Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
     Route::get('user', [App\Http\Controllers\AuthController::class, 'user']);
 });
@@ -91,11 +97,19 @@ Route::middleware('auth:sanctum')->group(function(){
 Route::post('/create-product', [ProductController::class, 'store']);
 Route::post('/create-category', [CategoryController::class, 'store']);
 Route::get('/categories', [CategoryController::class, 'index']);
-Route::get ('/product/{id}', [ProductController::class, 'show']);
-Route::get ('/products', [ProductController::class, 'index']);
+Route::get('/product/{id}', [ProductController::class, 'show']);
+Route::get('/products', [ProductController::class, 'index']);
 Route::get('/products/{rowsPerPage}', [ProductController::class, 'getProducts']);
 
-Route::middleware('auth:sanctum')->group(function(){
+
+Route::post('/create-product', [ProductController::class, 'store']);
+Route::post('/create-category', [CategoryController::class, 'store']);
+Route::get('/categories', [CategoryController::class, 'index']);
+Route::get('/product/{id}', [ProductController::class, 'show']);
+Route::get('/products', [ProductController::class, 'index']);
+Route::get('/products/{rowsPerPage}', [ProductController::class, 'getProducts']);
+
+Route::middleware('auth:sanctum')->group(function () {
     Route::post('/verify-email', [VerificationController::class, 'verify'])->name('verification.verify');
     Route::get('/resend-email', [VerificationController::class, 'resend'])->name('verification.resend');
 });
@@ -103,8 +117,4 @@ Route::middleware('auth:sanctum')->group(function(){
 Route::controller(EmailController::class)->group(function () {
 
     Route::get('/correoElectronico/{id}', 'index');
-  });
-
-
-
-
+});
