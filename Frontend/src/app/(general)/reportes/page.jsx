@@ -9,7 +9,6 @@ import { MONTHS } from '@/app/constants/months'
 import { ENDPOINTS } from "@/app/constants/endpoints"
 import axiosInterceptorInstance from "@/app/axios/interceptor"
 import { CHART_NAMES } from "@/app/constants/chartNames"
-import RevenueChart from './revenueChart';
 import MostSelledProduct from './mostSelledProduct';
 import GenericChart from "@/app/components/GenericChart"
 
@@ -17,29 +16,38 @@ const Reports = () => {
 
     const [year, setYear] = useState("" + dayjs().year());
     const [month, setMonth] = useState("");
-    let startDate = "";
-    let endDate = "";
-    let daysOfMonth = 0;
     const [data, setData] = useState([])
     const [expensesData, setExpensesData] = useState([]);
     const [incomeData, setIncomeData] = useState([]);
     const [usersData, setUsersData] = useState([]);
     const [mostSelledData, setMostSelledData] = useState([]);
     const [ordersData, setOrdersData] = useState([]);
+    const [totalOrders, setTotalOrders] = useState(0);
+    const [totalUsers, setTotalUsers] = useState(0);
+    const [totalExpenses, setTotalExpenses] = useState(0);
+    const [totalIncome, setTotalIncome] = useState(0);
+    let yearDate = "" + dayjs().year();
+    let startDate = "";
+    let endDate = "";
+    let daysOfMonth = 0;
 
     useEffect(() => {
+        getAllData();
+    }, []);
+
+    const getAllData = () => {
         getEconomicData();
         getExpensesData();
         getMostSelledsData();
         getOrdersData();
         getUsersData();
-    }, []);
+    }
 
     const getEconomicData = async () => {
         const res = await axiosInterceptorInstance.get(
             ENDPOINTS.economicReport,
             {
-                params: { year: 2023, typeReport: 'month' }
+                params: { year: year, typeReport: 'month' }
             })
         if (res.status === 200) {
             getOnlyTotal(res.data.data);
@@ -47,7 +55,12 @@ const Reports = () => {
     };
 
     const getOnlyTotal = (arrayTotalPerMonth) => {
-        const onlyTotal = arrayTotalPerMonth.map((totalPerMonth) => totalPerMonth.total);
+        let total = 0;
+        const onlyTotal = arrayTotalPerMonth.map((totalPerMonth) => {
+            total += totalPerMonth.total;
+            return totalPerMonth.total;
+        });
+        setTotalIncome(total);
         setIncomeData(onlyTotal);
     }
 
@@ -56,10 +69,13 @@ const Reports = () => {
         const expenses = await getData(ruta);
         let arraySize = month === "" ? 12 : daysOfMonth;
         let expensesArray = Array(arraySize).fill(0);
+        let total = 0;
         expenses.map(expense => {
+            total += expense.total_amount;
             let index = expense.month ? expense.month - 1 : expense.day - 1;
             expensesArray[index] = expense.total_amount;
         });
+        setTotalExpenses(total);
         setExpensesData(expensesArray);
         setData(expensesArray);
     };
@@ -69,10 +85,13 @@ const Reports = () => {
         const users = await getData(ruta);
         let arraySize = month === "" ? 12 : daysOfMonth;
         let usersArray = Array(arraySize).fill(0);
+        let total = 0;
         users.map(user => {
+            total += user.total_users;
             let index = user.month ? user.month - 1 : user.day - 1;
-            usersArray[index] = user.total_amount;
+            usersArray[index] = user.total_users;
         });
+        setTotalUsers(total);
         setUsersData(users);
     }
 
@@ -81,17 +100,20 @@ const Reports = () => {
         const orders = await getData(ruta);
         let arraySize = month === "" ? 12 : daysOfMonth;
         let ordersArray = Array(arraySize).fill(0);
+        let total = 0;
         orders.map(order => {
+            total += order.total_orders;
             let index = order.month ? order.month - 1 : order.day - 1;
-            ordersArray[index] = order.total_amount;
+            ordersArray[index] = order.total_orders;
         });
+        setTotalOrders(total);
         setOrdersData(orders);
     };
 
     const getMostSelledsData = async () => {
         let ruta = ENDPOINTS.dashboardMostSelleds;
-        startDate = year + "-01-01";
-        endDate = year + "-12-31";
+        startDate = yearDate + "-01-01";
+        endDate = yearDate + "-12-31";
         ruta += startDate + "/" + endDate;
         const mostSelled = await axiosInterceptorInstance.get(ruta)
             .then(response => {
@@ -102,8 +124,8 @@ const Reports = () => {
     };
 
     const getData = async (ruta) => {
-        if (month === "") {
-            ruta += year;
+        if (daysOfMonth === 0) {
+            ruta += yearDate;
         } else {
             ruta += startDate + "/" + endDate;
         }
@@ -115,7 +137,9 @@ const Reports = () => {
     };
 
     const handleYearChange = (newYear) => {
-        setYear("" + newYear.year());
+        yearDate = "" + newYear.year();
+        setYear(yearDate);
+        getAllData();
     };
 
     const handleMonthChange = (newMonth) => {
@@ -131,6 +155,22 @@ const Reports = () => {
             daysOfMonth = 0;
         }
         setMonth(newMonth);
+        getAllData();
+    };
+
+    const setGraphicData = (source) => {
+        if (source === "users") {
+            setData(usersData);
+        }
+        if (source === "orders") {
+            setData(ordersData);
+        }
+        if (source === "income") {
+            setData(incomeData);
+        }
+        if (source === "expenses") {
+            setData(expensesData);
+        }
     };
 
     return (
@@ -190,7 +230,7 @@ const Reports = () => {
             <Grid container sx={{ marginTop: "10px" }}>
                 <Grid item xs={7} sx={{ minHeight: "425px", padding: "1rem" }}>
                     <GenericChart
-                        xaxisData={MONTHS}
+                        xaxisData={month === "" ? MONTHS : Array.apply(null, Array(daysOfMonth)).map(function (x, i) { return i + 1; })}
                         yaxisData={data}
                         chartName={CHART_NAMES.revenueChart}
                         month={month}
