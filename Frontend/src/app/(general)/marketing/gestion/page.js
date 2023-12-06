@@ -57,9 +57,7 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
 
   const sendNotification = async (id) => { 
     try {
-      const product = await axiosInterceptorInstance.get(`${ENDPOINTS.discount}/${id}`)
-      const response = await axiosInterceptorInstance.get(`${ENDPOINTS.email}/${id}`);
-      console.log(response)
+     await axiosInterceptorInstance.get(`${ENDPOINTS.email}/${id}`);
     } catch (error) {
       console.log('Error fetching data:', error);
     }

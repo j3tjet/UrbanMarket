@@ -9,7 +9,9 @@
     <h2>Productos en promocion Urban Market</h2>
     <ul>
         <li>Estimado cliente conozca los productos en promocion de nuestro mercado</li>
-
+        <li>Tenemos la PROMOCION {{ $info->name }}</li>
+        <li>IMPERDIBLE {{ $info->description }}</li>
+        <li>Hasta agotar stock!!!</li>
     </ul>
 </body>
 </html>

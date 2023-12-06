@@ -10,27 +10,21 @@ use Illuminate\Support\Facades\Mail;
 use App\models\Discount;
 use App\models\Product;
 use App\models\Promotion;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
 class EmailController extends Controller
 {
     public function index($id)
     {
-      $product = $discount = Discount::find($id);
+      $product = Discount::find($id);
+      $dataObject = json_decode($product);
+      $adminUsers = User::where('is_admin', 0)->get();
 
-
-      // echo $product;
-
-        Mail::to('mariananatv@gmail.com')
-        ->send(new userMail($product));
-        
-        $request = new Notification();
-        $request->message = "g";
-        $request->user_id = 1;
+      foreach ($adminUsers as $user) {
+          Mail::to($user->email)->send(new userMail($dataObject));
+      }
       
-        
-        // Asegúrate de devolver un objeto o un valor válido aquí
-        return $request; // o lo que sea necesario devolver
     }
    
    
