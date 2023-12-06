@@ -10,6 +10,7 @@ import { ENDPOINTS } from "@/app/constants/endpoints"
 import axiosInterceptorInstance from "@/app/axios/interceptor"
 import { CHART_NAMES } from "@/app/constants/chartNames"
 import RevenueChart from './revenueChart';
+import MostSelledProduct from './mostSelledProduct';
 import GenericChart from "@/app/components/GenericChart"
 
 const Reports = () => {
@@ -189,8 +190,8 @@ const Reports = () => {
                         year={year}
                     />
                 </Grid>
-                <Grid item xs={5} sx={{ minHeight: "425px", padding: "1rem" }}>
-                    <Box sx={{ border: 1, minHeight: "100%" }}>Item 2</Box>
+                <Grid item xs="5" sx={{ minHeight: "425px", padding: "1rem" }}>
+                    <MostSelledProduct data={[]}/>
                 </Grid>
             </Grid>
         </Container>
