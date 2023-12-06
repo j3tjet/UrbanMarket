@@ -7,7 +7,6 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use App\Notifications\VerifyEmailNotification;
 
-
 class UserController extends Controller
 {
     /**
@@ -107,5 +106,19 @@ class UserController extends Controller
         return $user;
     }
 
+    public function updatePassword(Request $request, $id)
+    {
+        $user = auth()->user();
+        $user->password = bcrypt($request->password);
+        $user->save();
+        return response()->json(['message' => 'Contraseña actualizada correctamente']);
+    }
+    public function recoverPassword(Request $request, $id)
+    {
+        $user = User::findOrFail($id);
+        $user->password = bcrypt($request->input('password'));
+        $user->save();
+        return response()->json(['message' => 'Contraseña actualizada correctamente']);
+    }
 }
 
