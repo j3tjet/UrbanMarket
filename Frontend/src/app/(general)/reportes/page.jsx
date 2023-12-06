@@ -39,6 +39,7 @@ const Reports = () => {
 
     useEffect(() => {
         getAllData();
+        setData(ordersData);
     }, []);
 
     useEffect(() => {
