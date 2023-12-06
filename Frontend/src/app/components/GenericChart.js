@@ -1,7 +1,7 @@
 import ReactApexChart from 'react-apexcharts';
 import { cyan } from '@mui/material/colors';
 import { Box } from '@mui/material';
-const GenericChart = ({yaxisData,xaxisData,chartName}) => {
+const GenericChart = ({ yaxisData, xaxisData, chartName }) => {
 
    const data = [
       {
@@ -35,7 +35,7 @@ const GenericChart = ({yaxisData,xaxisData,chartName}) => {
       },
       grid: {
          row: {
-            colors: ['#f3f3f3', 'transparent'], 
+            colors: ['#f3f3f3', 'transparent'],
             opacity: 0.5,
          },
       },
@@ -54,11 +54,11 @@ const GenericChart = ({yaxisData,xaxisData,chartName}) => {
          },
       },
    };
-  return (
-    <Box  style={{width:'100%'}}>
-      <ReactApexChart options={chartOptions} series={data} height={'auto'}/>
-    </Box>
-  )
+   return (
+      <Box sx={{ minHeight: "100%", width: "100%" }}>
+         <ReactApexChart options={chartOptions} series={data} height={425} />
+      </Box>
+   )
 }
 
 export default GenericChart
