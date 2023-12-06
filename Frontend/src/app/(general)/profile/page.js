@@ -7,6 +7,8 @@ import AlertDialogDelete from './alertDialog';
 import axiosInterceptorInstance from "../../axios/interceptor";
 import { DELETE_MESSAGES } from "../../constants/deletemessages";
 import { ENDPOINTS } from "../../constants/endpoints";
+import EditIcon from '@mui/icons-material/Edit';
+
 
 function Profile() {
 	const router = useRouter();
@@ -16,6 +18,10 @@ function Profile() {
 	const [editModeCorreo, setEditModeName] = useState(userData?.name || '');
 	const [editModeNombre, setEditModeEmail] = useState(userData?.email || '');
 	const userIdToDelete = userData?.id;
+
+	const redirectToModify = () => {	
+		router.push('/profile/modifyProfile');
+	}
 
 	useEffect(() => {
 		axiosInterceptorInstance.get('/user').then((res) => {
@@ -85,6 +91,7 @@ function Profile() {
 							{userData.email_verified_at && 'Verificado'}
 						</Typography>
 					</Box>
+					<EditIcon sx={{ color: '#98436C', marginTop: "2rem" }} onClick={redirectToModify}/>
 					{!userData.email_verified_at && <Button sx={{ color: "white", marginTop: "2rem" }} variant='contained' onClick={redirectToVerifyEmail}>
 						Verificar correo
 					</Button>}
