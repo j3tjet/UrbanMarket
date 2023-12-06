@@ -7,13 +7,28 @@ import { ENDPOINTS } from "../constants/endpoints";
 import axiosInterceptorInstance from "../axios/interceptor";
 
 const PagoQR = () => {
-  const idOrder=localStorage.getItem('idOrder');
+  const [idOrder, setIdOrder] = useState(0);
   const apiURL = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
   const { shippingItems, cartItems, transferToShipping} = useCart();
-  const {userInfo}=useCart();
-  const user = userInfo;
+  const user = JSON.parse(localStorage.getItem("user"));
+
   const mail=user.user.email;
-  
+  const cart = JSON.parse(localStorage.getItem("cartItems"));
+  let totalPrice = 0;
+  let productAmount = 0;
+  const details = cart.map((item) => {
+    const subtotal = item.quantity * item.price;
+    const discount = 0; 
+    totalPrice += subtotal;
+    productAmount += item.quantity;
+    return {
+      product_id: item.id,
+      quantity: item.quantity,
+      price_unit: item.price,
+      subtotal,
+      discount,
+    };
+  })
   const handleConfirmQR = async ()=> {
     try {
       const response = await axiosInterceptorInstance.get(`${ENDPOINTS.validar}/${idOrder}`);
@@ -31,7 +46,25 @@ const PagoQR = () => {
     }
     
   };
-
+  useEffect(() => {
+           
+    const sendData = async () => {
+      try {
+        const response = await axiosInterceptorInstance.post(ENDPOINTS.saveSale,
+          {
+            total: totalPrice,
+            user_id: 3,
+            product_amount: productAmount,
+            details: details,
+          });
+        setIdOrder(response.data.id);
+      } catch (error) {
+        console.error('Error al guardar:', error);
+      }
+    };
+  
+    sendData();
+  }, []);
   return (
     <Box sx={{ marginTop: "10vh", marginLeft: "26vh" }}>
       <Grid container sx={{ width: '100%' }} alignItems="center" justifyContent="center">
