@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use App\Notifications\VerifyEmailNotification;
 
 
@@ -78,6 +79,21 @@ class UserController extends Controller
         $user->save();
         return $user;
     }
+
+    public function updateProfile(Request $request)
+    {
+        $user = auth()->user();
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->city = $request->city;
+        $user->address = $request->address;
+        $user->phone = $request->phone;
+        $user->avatar = $request->avatar;
+        $user->is_admin = $request->is_admin;
+        $user->save();
+        return $user;
+    }
+
 
     /**
      * Remove the specified resource from storage.

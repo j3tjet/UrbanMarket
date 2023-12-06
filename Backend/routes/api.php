@@ -80,4 +80,8 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::get('/resend-email', [VerificationController::class, 'resend'])->name('verification.resend');
 });
 
+Route::middleware('auth:sanctum')->group(function(){
+    Route::put('updateProfile', [App\Http\Controllers\UserController::class,'updateProfile']);
+});
+
 

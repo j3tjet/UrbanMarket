@@ -23,5 +23,6 @@ export const ENDPOINTS = {
     emailResend: '/resend-email',
     discounts:'/discounts',
     discount: '/discount',
+    updateProfile: '/updateProfile',
     //añadir todos los endpoints que se necesiten
 }

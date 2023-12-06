@@ -4,91 +4,193 @@ import { Typography, Box, Button, TextField, FormControl } from '@mui/material';
 import TextAvatar from '../../../components/TextAvatar';
 import { useRouter } from 'next/navigation';
 import axiosInterceptorInstance from "../../../axios/interceptor";
-
+import { ENDPOINTS } from '@/app/constants/endpoints';
+import { modifyProfileSchema } from '@/app/constants/schemas/modifyProfile';
 
 function ModifyProfile() {
     const router = useRouter();
-    const [userData, setUserData] = useState(null);
+
+    const initialValues = {
+        name: '',
+        email: '',
+        city: '',
+        address: '',
+        phone: ''
+    }
+
+    const errorValues = {
+        name: false,
+        nameMessage: '',
+        email: false,
+        emailMessage: '',
+        city: false,
+        cityMessage: '',
+        address: false,
+        addressMessage: '',
+        phone: false,
+        phoneMEssage: ''
+    }
+
+    const [userData, setUserData] = useState(initialValues);
+    const [error, setError] = useState(errorValues);
     const [openDialog, setOpenDialog] = useState(false);
-    const [editModeCorreo, setEditModeCorreo] = useState(userData?.name || '');
-    const [editModeNombre, setEditModeNombre] = useState(userData?.email || '');
-    const userIdToDelete = userData?.id;
 
     useEffect(() => {
         axiosInterceptorInstance.get('/user').then((res) => {
-            setUserData(res.data);
+            const { data } = res;
+            if (data !== null) {
+                const newData = {};
+                Object.keys(data).forEach((key) => {
+                    if (data[key] !== null) {
+                        newData[key] = data[key];
+                    }
+                });
+                setUserData(newData);
+            }
         }).catch((err) => {
         })
 
     }, []);
 
-    const handleUpdate = () => {
-        axiosInterceptorInstance.put('/user', {
-            name: userData.name,
-            email: userData.email,
-        }).then((res) => {
-            setUserData(res.data);
-        }).catch((err) => {
-        })
+    const handleChange = (event) => {
+        validateField(event);
+        setUserData({
+            ...userData,
+            [event.target.name]: event.target.value
+        });
     }
-    /* export default function FormattedInputs() {
-         const classes = useStyles();
-         const [values, setValues] = React.useState({
-           textmask: '(591)     -    ',
-           numberformat: '1320',
-         }); */
+
+
+    const validateField = (event) => {
+        const actualData = { ...userData, [event.target.name]: event.target.value }
+        modifyProfileSchema.validateAt(event.target.name, actualData)
+            .then(() => {
+                setError({
+                    ...error,
+                    [event.target.name]: false,
+                    [event.target.name + 'Message']: ''
+                })
+            })
+            .catch((err) => {
+                setError({
+                    ...error,
+                    [event.target.name]: true,
+                    [event.target.name + 'Message']: err.message
+                })
+            })
+    }
+
+    const validateAll = () => {
+        try {
+            console.log(userData);
+            modifyProfileSchema.validateSync(userData, { abortEarly: false });
+            
+            sendData();
+        } catch (err) {
+            let newError = { ...errorValues };
+            err.inner.forEach((error) => {
+                newError[error.path] = true;
+                newError[error.path + 'Message'] = error.message;
+            })
+            setError(newError);
+        }
+    }
+
+    const sendData = () => {
+        axiosInterceptorInstance.put(ENDPOINTS.updateProfile, userData)
+            .then(() => {
+                redirectToProfile();
+            })
+            .catch((error) => {
+                // Handle error
+            });
+    }
+
+
+    const handleUpdate = (event) => {
+        event.preventDefault();
+        validateAll();
+    }
+
+    const redirectToProfile = () => {
+        router.push('/profile');
+    }
+
+
 
     return (
-        <Box component="form" sx={{
+        <Box component="form" onSubmit={handleUpdate} sx={{
             display: 'flex', alignItems: 'center',
             flexDirection: 'column', backgroundColor: 'white',
         }}>
-            {userData && (
+            {userData !== null && (
                 <>
                     <TextAvatar name={userData.name} />
                     <TextField
-                        id="outlined-name"
+                        id="registerName"
+                        name="name"
                         label="Nombre"
-                        defaultValue={userData.name}
                         variant="outlined"
+                        margin="dense"
+                        helperText={error.nameMessage}
+                        error={error.name}
+                        value={userData.name}
+                        onChange={handleChange}
                     />
-
                     <TextField
-                        id="outlined-email"
-                        label="Correo electrónico"
-                        defaultValue={userData.email}
+                        id="registerEmail"
+                        name="email"
+                        label="Email"
                         variant="outlined"
                         margin="normal"
+                        helperText={error.emailMessage}
+                        type="email"
+                        onChange={handleChange}
+                        error={error.email}
+                        value={userData.email}
                     />
                     <TextField
-                        id="outlined-city"
+                        id="registerPassword"
+                        name="city"
                         label="Ciudad"
-                        defaultValue=" "
                         variant="outlined"
                         margin="normal"
+                        type="text"
+                        helperText={error.cityMessage}
+                        error={error.city}
+                        onChange={handleChange}
+                        value={userData.city}
                     />
-                 
                     <TextField
-                        id="address-user"
+                        id="registerRepeatPassword"
+                        name="address"
                         label="Direccion"
-                        defaultValue= ""
                         variant="outlined"
                         margin="normal"
+                        helperText={error.addressPasswordMessage}
+                        type="text"
+                        onChange={handleChange}
+                        error={error.address}
+                        value={userData.address}
                     />
                     <TextField
-                        id="phone-user"
+                        id="registerRepeatPassword"
+                        name="phone"
                         label="Telefono"
-                        defaultValue= ""
                         variant="outlined"
                         margin="normal"
+                        helperText={error.phoneMessage}
+                        type="text"
+                        onChange={handleChange}
+                        error={error.phone}
+                        value={userData.phone}
                     />
-
-
-
-                    <Button variant="contained" onClick={handleUpdate} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
+                    <Button variant="contained" type="submit" sx={{ backgroundColor: '#32569B', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
                         Guardar cambios
                     </Button>
-
+                    <Button variant="contained" onClick={redirectToProfile} sx={{ backgroundColor: '#98436C', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
+                        Cancelar
+                    </Button>
                 </>
             )
             }
