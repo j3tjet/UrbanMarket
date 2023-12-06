@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\Inventary;
-use App\Models\SelectionDetail;
 use App\Models\Product;
 use App\Models\Order;
 use App\Models\User;
@@ -45,6 +44,8 @@ class DashboardController extends Controller
         $incomes = Order::whereBetween('created_at', [$dateStart, $dateEnd])->where('payment_status', 1)->with(['selectionDetails'])->orderBy('created_at', 'desc')->get();
         return $incomes;
     }
+
+
 
     public function expensivesYear($year)
     {
