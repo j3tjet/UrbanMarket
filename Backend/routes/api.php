@@ -16,6 +16,7 @@ use App\Http\Controllers\OrdersController;
 
 
 use App\Http\Controllers\VerificationController;
+use App\Http\Controllers\EmailController;
 
 
 /*
@@ -98,6 +99,12 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::post('/verify-email', [VerificationController::class, 'verify'])->name('verification.verify');
     Route::get('/resend-email', [VerificationController::class, 'resend'])->name('verification.resend');
 });
+
+Route::controller(EmailController::class)->group(function () {
+
+    Route::get('/correoElectronico/{id}', 'index');
+  });
+
 
 
 
