@@ -11,22 +11,24 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use App\Notifications\ForgetEmailNotification;
+use App\Models\PassworResets;
+use Illuminate\Support\Facades\Password;
   
 class ForgotPasswordController extends Controller
 {
-      public function submitForgetPasswordForm(Request $request)
-      {
-          $request->validate([
-              'email' => 'required|email|exists:users',
-          ]);
+    public function submitForgetPasswordForm(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email|exists:users',
+        ]);
   
-          $token = Str::random(64);
+        $token = Str::random(64);
   
-          DB::table('password_resets')->insert([
-              'email' => $request->email, 
-              'token' => $token, 
-              'created_at' => Carbon::now()
-            ]);
+        DB::table('password_resets')->insert([
+            'email' => $request->email, 
+            'token' => $token, 
+            'created_at' => Carbon::now()
+        ]);
   
         $resetPasswordLink = url("/restore/reset?token={$token}");
 
@@ -34,15 +36,15 @@ class ForgotPasswordController extends Controller
         $user->notify(new ForgetEmailNotification($resetPasswordLink));
 
         return back()->with('message', 'Hemos enviado un enlace para restablecer su contraseña por correo electrónico.');
-      }
+    }
       
-      public function submitResetPasswordForm(Request $request)
-      {
-          $request->validate([
-              'email' => 'required|email|exists:users',
-              'password' => 'required|string|min:8|confirmed',
-              'password_confirmation' => 'required'
-          ]);
+    public function submitResetPasswordForm(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email|exists:users',
+            'password' => 'required|string|min:8|confirmed',
+            'password_confirmation' => 'required'
+        ]);
   
           $updatePassword = DB::table('password_resets')
                               ->where([

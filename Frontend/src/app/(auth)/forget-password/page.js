@@ -4,18 +4,19 @@ import { recoverSchema } from '../../constants/schemas/recover';
 import { Typography, TextField, Button, Box } from "@mui/material"
 import axiosInterceptorInstance from "../../axios/interceptor";
 import { ENDPOINTS } from "../../constants/endpoints";
-import { useRouter } from "next/navigation";
 
 function PasswordRecoveryPage() {
-    const router = useRouter();
     const [error, setError] = useState(false);
     const [data, setData] = useState({ email: '' });
 
     const handlePasswordRecovery = async (event) => {
-        event.preventDefault();
-        console.log(ENDPOINTS.forget+'?email='+data.email);
-        axiosInterceptorInstance.post(ENDPOINTS.forget+'?email='+data.email)
-        // router.push(ENDPOINTS.restore);
+        try {
+            event.preventDefault();
+            console.log(ENDPOINTS.forget+'?email='+data.email);
+            axiosInterceptorInstance.post(ENDPOINTS.forget+'?email='+data.email)
+        } catch (error) {
+            console.log(error);
+        }
     };
     const handleChange = (event) => {
         validateField(event);
