@@ -97,6 +97,15 @@ class ProfileImageController extends Controller
      */
     public function destroy($id)
     {
-        //
+        try {
+            $image = ProfileImage::findOrFail($id);
+            $image->delete();
+
+            return response()->json(['message' => 'Imagen eliminada correctamente']);
+        } catch (\Exception $e) {
+            \Log::error('Error al eliminar la imagen: ' . $e->getMessage());
+
+            return response()->json(['error' => 'Error al eliminar la imagen'], 500);
+        }
     }
 }

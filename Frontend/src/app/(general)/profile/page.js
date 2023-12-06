@@ -47,7 +47,8 @@ function Profile() {
 			},
 		  });
 	  
-		  const imageId = response.data.imageId;		
+		  const imageId = response.data.imageId;
+		  window.location.reload();		
 		setImageUrl(imageId);
 		} catch (error) {
 		  console.error('Error al subir la imagen', error);
@@ -98,12 +99,20 @@ function Profile() {
 		setText(DELETE_MESSAGES.question);
 		setOpenDialog(true);
 	}
-
+	const handleEliminarImagen = (event) => {
+		event.preventDefault();
+		setText(DELETE_MESSAGES.imageElimination);
+		setOpenDialog(true);
+	}
 	return (
 		<Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor: 'white', }}>
 			{userData && (
 				<>
 					<TextAvatar name={userData.name} imageUrl={`http://localhost:8000/api/profile-image/${userData.id}`} />
+					<input type="file" accept="image/*" style={{ display: 'none' }} onChange={handleImageUpload} ref={inputFileRef} />
+					<Button variant="contained" onClick={() => inputFileRef.current.click()} sx={{ backgroundColor: '#42A5F5', '&:hover': { backgroundColor: '#1E88E5' }, marginTop: "2rem" }}>
+						Subir imagen
+					</Button>
 					<Typography sx={{ color: 'black', fontWeight: 600 }}>
 						Nombre:
 					</Typography>
@@ -128,10 +137,7 @@ function Profile() {
 					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
 						Eliminar cuenta
 					</Button>
-					<input type="file" accept="image/*" style={{ display: 'none' }} onChange={handleImageUpload} ref={inputFileRef} />
-					<Button variant="contained" onClick={() => inputFileRef.current.click()} sx={{ backgroundColor: '#42A5F5', '&:hover': { backgroundColor: '#1E88E5' }, marginTop: "2rem" }}>
-						Subir imagen
-					</Button>
+					
 				</>
 			)
 			}
