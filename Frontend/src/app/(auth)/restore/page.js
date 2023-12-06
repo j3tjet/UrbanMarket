@@ -1,5 +1,5 @@
 'use client'
-import React, { useState } from 'react';
+import  { useState, useEffect } from 'react';
 import { restoreSchema } from '../../constants/schemas/restore';
 import { Typography, TextField, Button, Box } from "@mui/material"
 import axiosInterceptorInstance from "../../axios/interceptor";
@@ -14,16 +14,38 @@ function PasswordRecoveryPage() {
         repeatPasswordMessage: ''
     }
     
-    const id = 7;
+    const initialValues = {
+        password: '',
+        email: '',
+        token: ''
+    }
+
     const router = useRouter();
     const [error, setError] = useState(errorValues);
-    const [data, setData] = useState({ password: '' });
+    const [data, setData] = useState(initialValues);
+
+
+    useEffect(() => {
+        try {
+            const token= JSON.parse(localStorage.getItem('token'));
+            const email = JSON.parse(localStorage.getItem('email'));
+            console.log(token, email);
+            setData((data) => { return { ...data, token: token, email: email } });
+        } catch (error) {
+            console.log(error);
+        }
+
+    }, []);
+    
 
     const handlePasswordRecovery = (event) => {
         event.preventDefault();
-        axiosInterceptorInstance.put(ENDPOINTS.restore+"/"+id+"?password=123456789")
+        axiosInterceptorInstance.post(ENDPOINTS.restore, data).then((response) => {
+            console.log(response);
+        });
         router.push(ENDPOINTS.login);
     };
+
     const handleChange = (event) => {
         validateField(event);
         setData({

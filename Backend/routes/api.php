@@ -76,6 +76,6 @@ Route::middleware('auth:sanctum')->group(function(){
 });
 // Route::put('/restore/{id}', [App\Http\Controllers\UserController::class,'recoverPassword']);
 
-Route::post('/forget-password', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('forget.password.post'); 
-Route::post('/restore', [ForgotPasswordController::class, 'passworRestore']);
+Route::post('/forget-password', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('forget.password.post');
+Route::post('/restore', [ForgotPasswordController::class, 'submitResetPasswordForm']);
 

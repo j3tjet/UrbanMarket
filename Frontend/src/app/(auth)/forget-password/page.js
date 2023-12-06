@@ -8,12 +8,16 @@ import { ENDPOINTS } from "../../constants/endpoints";
 function PasswordRecoveryPage() {
     const [error, setError] = useState(false);
     const [data, setData] = useState({ email: '' });
+    const [message, setMessage] = useState('');
 
     const handlePasswordRecovery = async (event) => {
         try {
             event.preventDefault();
-            console.log(ENDPOINTS.forget+'?email='+data.email);
-            axiosInterceptorInstance.post(ENDPOINTS.forget+'?email='+data.email)
+            axiosInterceptorInstance.post(ENDPOINTS.forget+'?email='+data.email).then((response) => {
+               setMessage(response.data.message);
+               localStorage.setItem('token', JSON.stringify(response.data.token));
+               localStorage.setItem('email', JSON.stringify(response.data.email));
+            })
         } catch (error) {
             console.log(error);
         }
@@ -25,6 +29,7 @@ function PasswordRecoveryPage() {
             [event.target.name]: event.target.value
         });
     }
+    
     const validateField = (event) => {
         const actualData = { ...data, [event.target.name]: event.target.value }
         recoverSchema.validateAt(event.target.name, actualData)
@@ -51,6 +56,7 @@ function PasswordRecoveryPage() {
             minWidth: '100vw'
         }}>
             <Typography variant="h3" sx={{ color: 'black', marginBottom: '2rem', textAlign: 'center' }}>Recuperar Contreseña</Typography>
+            <Typography variant='body1' sx={{ color: 'black', marginBottom: '2rem', textAlign: 'center' }}>{message}</Typography>
             <TextField
                 id="recoverEmail"
                 name="email"
