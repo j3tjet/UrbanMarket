@@ -9,6 +9,7 @@ import axiosInterceptorInstance from "../axios/interceptor";
 import { Snackbar, Alert } from '@mui/material';
 import emailjs from '@emailjs/browser';// Librería para enviar correos electrónicos
 import { getInvoiceData } from './Invoice';
+import { useState,useEffect } from 'react';
 
 const PagoQR = () => {
   const [idOrder, setIdOrder] = useState(0);
