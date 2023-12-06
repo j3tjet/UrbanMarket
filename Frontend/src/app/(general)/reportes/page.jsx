@@ -97,7 +97,7 @@ const Reports = () => {
             usersArray[index] = user.total_users;
         });
         setTotalUsers(total);
-        setUsersData(users);
+        setUsersData(usersArray);
     }
 
     const getOrdersData = async () => {
@@ -112,7 +112,7 @@ const Reports = () => {
             ordersArray[index] = order.total_orders;
         });
         setTotalOrders(total);
-        setOrdersData(orders);
+        setOrdersData(ordersArray);
     };
 
     const getMostSelledsData = async () => {
@@ -162,19 +162,20 @@ const Reports = () => {
         getAllData();
     };
 
-    const setGraphicData = (source) => {
-        if (source === 0) {
-            setData(ordersData);
-        }
-        if (source === 1) {
-            setData(incomeData);
-        }
-        if (source === 2) {
-            setData(expensesData);
-        }
-        if (source === 3) {
-            setData(usersData);
-        }
+    const setOrderGraphic = () => {
+        setData(ordersData);
+    };
+
+    const setIncomeGraphic = () => {
+        setData(incomeData);
+    };
+
+    const setExpenseGraphic = () => {
+        setData(expensesData);
+    };
+
+    const setUsersGraphic = () => {
+        setData(usersData);
     };
 
     return (
@@ -218,16 +219,16 @@ const Reports = () => {
 
             <Grid container sx={{ marginTop: "25px" }}>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Cards fun={setGraphicData} title="Ventas" amount={totalOrders} color="#f44336" icono={<ShoppingBasketIcon fontSize='large' />} />
+                    <Cards fun={setOrderGraphic} title="Ventas" amount={totalOrders} color="#f44336" icono={<ShoppingBasketIcon fontSize='large' />} />
                 </Grid>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Cards fun={setGraphicData} title="Ingresos" amount={totalIncome} color="#4caf50" icono={<AttachMoneyIcon fontSize='large' />} />
+                    <Cards control={1} fun={setIncomeGraphic} title="Ingresos" amount={totalIncome} color="#4caf50" icono={<AttachMoneyIcon fontSize='large' />} />
                 </Grid>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Cards fun={setGraphicData} title="Gastos" amount={totalExpenses} color="#2196f3" icono={<ArticleIcon fontSize='large' />} />
+                    <Cards control={1} fun={setExpenseGraphic} title="Gastos" amount={totalExpenses} color="#2196f3" icono={<ArticleIcon fontSize='large' />} />
                 </Grid>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Cards fun={setGraphicData} title="Usuarios" amount={totalUsers} color="#ffd301" icono={< AccountCircleIcon fontSize='large' />} />
+                    <Cards fun={setUsersGraphic} title="Usuarios" amount={totalUsers} color="#ffd301" icono={< AccountCircleIcon fontSize='large' />} />
                 </Grid>
             </Grid>
 

@@ -6,7 +6,7 @@ import CardMedia from "@mui/material/CardMedia";
 import Typography from "@mui/material/Typography";
 import { CardActions, Button } from "@mui/material";
 
-export default function ActionAreaCard({ identify, title, amount, color, icono, fun }) {
+export default function ActionAreaCard({ control, title, amount, color, icono, fun }) {
   return (
     <Card sx={{ maxWidth: "100%", height: "100%", backgroundColor: color }}>
       <CardContent sx={{ color: "white" }}>
@@ -28,7 +28,7 @@ export default function ActionAreaCard({ identify, title, amount, color, icono, 
               component="div"
               fontWeight={"bold"}
             >
-              {identify === 1 || identify === 2 ? "Bs. " + amount : amount}
+              {control === 1 || control === 2 ? "Bs. " + amount : amount}
             </Typography>
           </div>
           <div
