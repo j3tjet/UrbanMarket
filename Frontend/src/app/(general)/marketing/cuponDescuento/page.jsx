@@ -38,20 +38,25 @@ export default function BasicModal() {
 
  const getRandomId = async () => {
   const response = await axiosInterceptorInstance.get(`${ENDPOINTS.discounts}`);
-  const ids = Object.keys(response.data).map(key => response.data[key].id);
+  const ids = Object.keys(response.data)
+   .filter(key => response.data[key].cupon === 1)
+   .map(key => response.data[key].id);
   const randomId = ids[Math.floor(Math.random() * ids.length)];
   getAllDiscount(randomId);
  };
-
+ 
  const getAllDiscount = async (id) => {
   await axiosInterceptorInstance.get(`${ENDPOINTS.discount}/${id}`)
   .then(response => {
-    setDatosCupon(response.data[0])
+   if (response.data[0].cupon === 1) { 
+     setDatosCupon(response.data[0]);
+   }
   })
   .catch(error => {
-    console.error('Error al obtener los datos de la promocion:',error);
+   console.error('Error al obtener los datos de la promocion:',error);
   })
  };
+ 
 
  return (
   <Box style={{position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)'}}>
