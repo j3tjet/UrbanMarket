@@ -10,9 +10,6 @@ class Product extends Model
     protected $table = 'products';
     protected $fillable = ['name', 'code', 'description', 'price', 'stock', 'brand', 'provider', 'image', 'category_id', 'updated_at', 'created_at'];
     use HasFactory;
-    protected $table = 'products';
-    protected $fillable = ['name', 'code', 'description', 'price', 'stock', 'brand', 'provider', 'image', 'category_id', 'updated_at', 'created_at'];
-
     public function inventories()
     {
         return $this->hasMany(Inventary::class);
