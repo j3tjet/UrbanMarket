@@ -146,7 +146,6 @@ const Reports = () => {
         } else {
             ruta += startDate + "/" + endDate;
         }
-        console.log(ruta);
         let res = await axiosInterceptorInstance.get(ruta)
             .then(response => {
                 return response.data
@@ -156,6 +155,13 @@ const Reports = () => {
 
     const handleYearChange = (newYear) => {
         yearDate = "" + newYear.year();
+        if (month != "") {
+            let index = MONTHS.findIndex(data => data === month) + 1;
+            index = index < 10 ? "0" + index : "" + index;
+            startDate = yearDate + "-" + index + "-01";
+            endDate = dayjs(startDate).endOf("month").format("YYYY-MM-DD");
+            daysOfMonth = dayjs(startDate).daysInMonth();
+        }
         setYear(yearDate);
         getAllData();
     };
@@ -164,6 +170,7 @@ const Reports = () => {
         if (newMonth != "") {
             let index = MONTHS.findIndex(month => month === newMonth) + 1;
             index = index < 10 ? "0" + index : "" + index;
+            yearDate = year;
             startDate = yearDate + "-" + index + "-01";
             endDate = dayjs(startDate).endOf("month").format("YYYY-MM-DD");
             daysOfMonth = dayjs(startDate).daysInMonth();
