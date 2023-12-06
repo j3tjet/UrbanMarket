@@ -8,11 +8,10 @@ import { useCart } from '../contexts/CartContext';
 import { UserProvider } from '../contexts/UserContext';
 import ProductoConEstado from './ProductWithStatus';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
-import { ENDPOINTS } from "../constants/endpoints";
-import axiosInterceptorInstance from "../axios/interceptor";
 
 const ShoppingCart = ({ onQuantityChange }) => {
     const { shippingItems, cartItems, removeFromCart, clearCart, clearShippingItems } = useCart();
+
     const handleRemoveProduct = (productId) => {
         removeFromCart(productId);
     };
@@ -29,10 +28,10 @@ const ShoppingCart = ({ onQuantityChange }) => {
         window.location.href = '/invoice';
     };
 
-    const handleQR = async () => {
-       window.location.href = '/qr';
+    const handleQR = () => {
+        window.location.href = '/qr';
     };
-    
+
     const handleCupon = () => {
     }
 

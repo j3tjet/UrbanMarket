@@ -10,9 +10,6 @@ const CartContext = createContext({
     clearShippingItems: () => {},
     clearCart: () => {},
     itemCount: 0,
-    userInfo: [],
-    orderID: 0,
-    setOrder:()=>{}
 });
 
 export const useCart = () => useContext(CartContext);
@@ -20,8 +17,6 @@ export const useCart = () => useContext(CartContext);
 export const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState([]);
     const [shippingItems, setShippingItems] = useState([]);
-    const userInfo=JSON.parse(localStorage.getItem("user"));
-    const [orderID, setOrderId] = useState([]);
     useEffect(() => {
         const localData = localStorage.getItem('cartItems');
         const localShippingData = localStorage.getItem('shippingItems');
@@ -98,10 +93,7 @@ export const CartProvider = ({ children }) => {
         setShippingItems([]);
         localStorage.removeItem('shippingItems');
     };
-
-    const setOrder= async(id)=>{
-        localStorage.setItem('idOrder',id);
-    }
+    
     return (
         <CartContext.Provider value={{ 
             cartItems, 
@@ -113,10 +105,6 @@ export const CartProvider = ({ children }) => {
             clearShippingItems,
             clearCart, 
             itemCount
-            ,
-            userInfo,
-            orderID,
-            setOrder
         }}>
             {children}
         </CartContext.Provider>
