@@ -1,28 +1,60 @@
-'use client'
 import React from 'react';
-import { useRouter } from 'next/router';
-import Card from '@mui/material/Card';
-import CardMedia from '@mui/material/CardMedia';
-import CardContent from '@mui/material/CardContent';
-import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
-import { Box, Stack } from '@mui/material';
+import { Card, CardMedia, CardContent, Typography, Button, Box, Stack } from '@mui/material';
+import { useCart } from '../contexts/CartContext';
+
+function transformProduct(item) {
+    let discount = 0;
+    if (item.promotions && item.promotions.length > 0) {
+        discount = parseFloat(item.promotions[0].discount.value);
+    }
+
+    return {
+        id: item.id,
+        name: item.name,
+        productCode: item.code,
+        description: item.description,
+        price: parseFloat(item.price),
+        stockAmount: item.stock,
+        productBrand: item.brand,
+        provider: item.provider,
+        image: item.image,
+        categoryId: item.category_id,
+        quantity: 10,
+        discout: discount
+    };
+}
 
 const ProductCard = ({ product }) => {
-  //const router = useRouter();
-
-  const handleCardClick = () => {
-  //  router.push(`/product/${product.id}`);
-  };
-
-  const handleAddToCart = () => {
-  //  console.log("Producto añadido al carrito:", product.id);
-  };
-
+    const { addToCart } = useCart();
   const hasPromotion = product.promotions && product.promotions.length > 0;
 
+  const handleAddToCart = (product) => {
+    const transformedProduct = transformProduct(product);
+    const productString = JSON.stringify(transformedProduct, null, 2);
+    alert(productString);
+    addToCart(transformedProduct);
+};
+  const styleLabel = {
+    position: 'absolute',
+    top:0,
+    left: 0,
+    zIndex: 99,
+    backgroundColor: 'rgba(255, 255, 255, 0.7)',
+    padding: '2px 20px',
+  };
+
+  const styleDescription = {
+    width:'100%',
+    position:'absolute',
+    top: '40%',
+    left: 0,
+    zIndex:99,
+    padding:'2px 15px',
+    backgroundColor: 'rgba(255, 255, 255, 0.7)'
+  };
+
   return (
-    <Card sx={{ position: 'relative' }} onClick={handleCardClick}>
+    <Card sx={{ position: 'relative' }}>
       <CardMedia
         component="img"
         height="200"
@@ -32,25 +64,10 @@ const ProductCard = ({ product }) => {
 
       {hasPromotion && (
         <>
-          <Box sx={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            zIndex: 99,
-            backgroundColor: 'rgba(255, 255, 255, 0.7)',
-            padding: '2px 20px',
-          }}>
+          <Box sx={styleLabel}>
             <Typography>Oferta limitada</Typography>
           </Box>
-          <Box sx={{
-            width: '100%',
-            position: 'absolute',
-            top: '40%',
-            left: 0,
-            zIndex: 99,
-            padding: '2px 15px',
-            backgroundColor: 'rgba(255, 255, 255, 0.7)'
-          }}>
+          <Box sx={styleDescription}>
             <Typography>{product.promotions[0].discount.name}</Typography>
           </Box>
         </>
@@ -84,7 +101,6 @@ const ProductCard = ({ product }) => {
 
         <div style={{ width: '100%', textAlign: 'center', display: 'flex', justifyContent: 'center' }}>
           <Button
-            onClick={handleAddToCart}
             variant="contained"
             color="primary"
             sx={{
@@ -95,6 +111,7 @@ const ProductCard = ({ product }) => {
                 backgroundColor: '#6788D9',
               },
             }}
+            onClick={() => handleAddToCart(product)}
           >
             Añadir al carrito
           </Button>
