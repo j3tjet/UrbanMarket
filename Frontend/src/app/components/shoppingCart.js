@@ -14,17 +14,23 @@ import { useCart } from '../contexts/CartContext';
 import { UserProvider } from '../contexts/UserContext';
 import ProductoConEstado from './ProductWithStatus';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+import Alert from '@mui/material/Alert';
+
+
+let globalTotalDiscount = 0;
+let globalgetTotalBuy = 0;
+let globalTotalmount = 0;
 
 
 
 
 
 
-
-const couponCode = [['123abc',5],['456def',20],['789ghi',10],['101jkl',25],['135mno',15],['159pqr',30]];
+const couponCode = [['123abc',5],['456def',20],['789ghi',10],['101jkl',25],['135mno',15],['159pqr',30],['259pqr',30]];
 const UsedCouponCode = [];
 var value = 0;  
 var res;
+var captura;
 
 
 
@@ -41,9 +47,9 @@ const totalmount = (cartItems) => {
     return roundedTotal;
 };
 
-const Alert = React.forwardRef(function Alert(props, ref) {
+/*const Alert = React.forwardRef(function Alert(props, ref) {
     return <MuiAlert elevation={6} ref={ref} variant="filled" {...props} />;
-});
+});*/
 
 
 
@@ -60,7 +66,12 @@ const ShoppingCart = ({ onQuantityChange }) => {
 
     const handleApplyCoupon = () => {
         const result = checkCoupon(couponInput);
-    };  
+        setSnackbarMessage(result);
+        setSnackbarOpen(true);
+    };
+
+
+    
 
     const handleRemoveProduct = (productId) => {
         removeFromCart(productId);
@@ -101,8 +112,11 @@ const ShoppingCart = ({ onQuantityChange }) => {
         return roundedTotal;
     };
 
-    const setTotalMount = (mount) =>{
-        setTotalBuy(mount);
+    const applyCouponDiscuount =(mountvalue) =>{
+
+        globalTotalDiscount += mountvalue;
+        globalgetTotalBuy -= globalgetTotalBuy ;
+        globalTotalmount = mountvalue ;          
         
     }
 
@@ -135,7 +149,9 @@ const ShoppingCart = ({ onQuantityChange }) => {
               if (currentCode === coupon) {
                   value = couponCode[i][1];
                   UsedCouponCode.push(coupon);
-                  setTotalMount(value);
+                  res = 'Código de cupón válido "' + coupon + '" se aplico un descuento de ' +value + ' $';
+                  couponCode.splice(i, 1);
+                  applyCouponDiscuount(value);
                  
               return res;
               }   
@@ -145,7 +161,7 @@ const ShoppingCart = ({ onQuantityChange }) => {
               const currentCode = UsedCouponCode[i];
               if (currentCode === coupon) {
                   value = 0;
-                  res = 'Código de cupón NO válido "' + coupon + '" ya se usó o está expirado';
+                  res = 'Código de cupón NO válido "' + coupon + '" ya se usó';
                   return res; 
               }
         }
@@ -157,6 +173,7 @@ const ShoppingCart = ({ onQuantityChange }) => {
 
         getTotalBuy()-value;
     }
+    
      
 
     return (
@@ -317,10 +334,10 @@ const ShoppingCart = ({ onQuantityChange }) => {
         <Box sx={{ marginTop: 0 , marginBottom: 1}}>
             {/* Campo de texto para el código del cupón */}
             <TextField
-                value={couponInput}
-                onChange={handleCouponInputChange}
-                label="Código del cupón"
-            />
+    value={couponInput}
+    onChange={handleCouponInputChange}
+    label="Código del cupón"
+/>
         </Box>
 
         <Button
@@ -332,11 +349,28 @@ const ShoppingCart = ({ onQuantityChange }) => {
         </Button>
 
                     {/* Snackbar para mostrar el mensaje del cupón */}
-                <Snackbar open={snackbarOpen} autoHideDuration={6000} onClose={handleSnackbarClose}>
-                    <Alert onClose={handleSnackbarClose} severity="info">
-                        {snackbarMessage}
-                    </Alert>
-                </Snackbar>
+                    <Snackbar
+    open={snackbarOpen}
+    autoHideDuration={6000}
+    onClose={handleSnackbarClose}
+    anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+    sx={{
+        position: 'fixed',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        bottom: '10px',
+        zIndex: 200000,
+    }}
+>
+    <Alert onClose={handleSnackbarClose} severity="info">
+        {res}
+    </Alert>
+</Snackbar>
+
+
+
+
+
                 
 {/* Diálogo */}                    
                     <Button 
