@@ -8,6 +8,7 @@ import { IconButton } from '@mui/material';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import axiosInterceptorInstance from '@/app/axios/interceptor';
 import { ENDPOINTS } from '@/app/constants/endpoints';
+import DoneIcon from '@mui/icons-material/Done';
 
 const style = {
  position: 'absolute',
@@ -44,6 +45,17 @@ export default function BasicModal() {
   const randomId = ids[Math.floor(Math.random() * ids.length)];
   getAllDiscount(randomId);
  };
+
+ const [showDoneIcon, setShowDoneIcon] = useState(false);
+
+  const handleCopyOne = (text) => {
+  navigator.clipboard.writeText(text);
+  setShowDoneIcon(true);
+  setTimeout(() => {
+    setShowDoneIcon(false);
+  }, 1000);
+  };
+
  
  const getAllDiscount = async (id) => {
   await axiosInterceptorInstance.get(`${ENDPOINTS.discount}/${id}`)
@@ -84,10 +96,10 @@ export default function BasicModal() {
         Descuento de: {datosCupon && datosCupon.value} {datosCupon && datosCupon.type_discount === 1 ? '%' : 'Bs'}
         </Typography>
         <Typography sx={{ mt: 2, textAlign: 'center' }}>
-          Código: {codigo}
-          <IconButton onClick={() => handleCopy(codigo)}>
-            <ContentCopyIcon />
-          </IconButton>
+        Código: {codigo}
+        {showDoneIcon ? <DoneIcon /> : <IconButton onClick={() => handleCopyOne(codigo)}>
+          <ContentCopyIcon />
+        </IconButton>}
         </Typography>
         <Typography id="modal-modal-description" sx={{ mt: 2, textAlign: 'center' }}>
         • {datosCupon && datosCupon.date_start} - {datosCupon && datosCupon.date_end}
