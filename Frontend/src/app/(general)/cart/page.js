@@ -12,9 +12,9 @@ export default function CarritoPage() {
         );
     };
     
-    return (
+    return (   
         <CartProvider>
             <ShoppingCart onQuantityChange={onQuantityChange} />
         </CartProvider>
-        );
+    );
 }
