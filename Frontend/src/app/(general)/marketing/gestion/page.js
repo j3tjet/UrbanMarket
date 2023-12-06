@@ -1,5 +1,6 @@
 'use client'
-import { useState, useEffect } from 'react';
+
+import { useState, useEffect } from 'react' ;
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -55,13 +56,17 @@ function TableFilter () {
     setIde(id);
     setMostrar(!mostrar);
   }
-  
+
+  const abrirCerrarModalProducto = (id) => {
+    router.push(`/marketing/sales?id=${id}`);
+  }
+
+
   const handleEditPromotion = (id) => {
     router.push(`/marketing/editPromotion?id=${id}`);
 
   };
   
-
 
 
   const sendNotification = async (id) => { 
@@ -207,9 +212,9 @@ function TableFilter () {
               <TableCell align="center">{row.description }</TableCell>
               <TableCell align="center">{row.cupon===1?("cupón"):("descuento")}</TableCell>
               <TableCell align="center">
-                    <IconButton   onClick={() => abrirCerrarModal(row.id)}>
-                    <AddCircleOutlineIcon/>
-                    </IconButton>
+                <IconButton onClick={() => abrirCerrarModalProducto(row.id)}>
+                  <AddCircleOutlineIcon/>
+                </IconButton>
                </TableCell>
               
               <TableCell aling="center">

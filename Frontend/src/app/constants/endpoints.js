@@ -33,6 +33,8 @@ export const ENDPOINTS = {
     products:'/getProducts',
     emailVerification: '/verify-email',
     emailResend: '/resend-email',
+    promotionAndProduct:'promotions/product',
+    promotionAndProducts:'promotions/products',
     saveSale:'compra/guardar',
     validar:'compra/validar',
     payment:'compra/payment',

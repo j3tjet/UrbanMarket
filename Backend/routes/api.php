@@ -54,7 +54,12 @@ Route::controller(DiscountController::class)->group(function () {
 
 Route::controller(PromotionController::class)->group(function () {
     Route::get('/promotions/product', 'getProductNames');
-    Route::get('/products/{id}', 'getProductsThisPromotion');
+    Route::get('/promotions/products/{idDiscount}', 'getProductsThisPromotion');
+    Route::get('/promotions/productsSelected/{idDiscount}', 'getProductsThisPromotionWithDetails');
+    Route::post('/promotions/product', 'storePromotionDiscountAndProduct');
+    Route::delete('/promotions/product', 'deletePromotionDiscountAndProduct');
+    Route::delete('/promotions/{idPromotion}', 'destroyPromotion');
+    Route::get('/promotions/productsNotSelected/{idDiscount}', 'getProductsNotThisPromotionWithDetails');
 });
 
 
