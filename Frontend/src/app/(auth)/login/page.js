@@ -75,6 +75,9 @@ export default function LoginPage() {
     const redirectToRegister = () => {
         router.push('/register');
     }
+    const redirectToForgotPassword = () => {
+        router.push(ENDPOINTS.forget);
+    }
     const sendData = () => {
         axiosInterceptorInstance.post(ENDPOINTS.login, data).then((response) => {
             handleCloseBackdrop();
@@ -130,6 +133,9 @@ export default function LoginPage() {
             <AlertDialogLogin handleClose={handleCloseDialog} openDialog={openDialog} text={text} />
             <BackdropLogin handleClose={handleCloseBackdrop} open={openBackdrop} />
             <Button variant="contained" type="submit" sx={{ backgroundColor: '#6788C3' }}>Ingresar</Button>
+            <Typography variant="body1" sx={{ color: '#E4D8D8', margin: '1rem' }} >¿Olvidaste tu Contraseña?
+                <Button onClick={redirectToForgotPassword} variant="text" sx={{ "&:hover": { backgroundColor: 'white' } }}>Click aquí</Button>
+            </Typography>
         </Box>
     )
 }

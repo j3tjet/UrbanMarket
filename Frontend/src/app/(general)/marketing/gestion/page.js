@@ -1,5 +1,5 @@
 'use client'
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from ;
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -25,7 +25,11 @@ import TablePagination from '@mui/material/TablePagination';
 import DeleteIcon from '@mui/icons-material/Delete';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import SearchIcon from '@mui/icons-material/Search';
+
+import DatosCupon from '@/app/components/modalPromociones/page';
+
 import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
+
   
   const TableFilter = () => {
   const [data, setData] = useState([]);
@@ -34,6 +38,7 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
   const [searchName, setSearchName] = useState('');
   const router = useRouter();
   const [mostrar,setMostrar] = useState(false);
+  const[id,setIde]=useState(0);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(5);
   
@@ -45,14 +50,18 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
     setRowsPerPage(parseInt(event.target.value, 10));
     setPage(0);
   };  
-  const[id,setIde]=useState(0);
 
   const abrirCerrarModal = (id) => {
     setIde(id);
     setMostrar(!mostrar);
   }
+  
   const handleEditPromotion = (id) => {
     router.push(`/marketing/editPromotion?id=${id}`);
+
+  };
+  
+
     };
 
   const sendNotification = async (id) => { 
@@ -62,6 +71,7 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
       console.log('Error fetching data:', error);
     }
   }
+
 
   const fetchData = async () => {
     try {
@@ -206,7 +216,7 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
            
                <Stack direction="row" spacing={1} alignItems="raight" alignContent={'center'}>
                   
-               <Button style={{ backgroundColor: 'blue', color: 'white'}}onClick={() => handleEditPromotion(row.id)} >
+               <Button style={{ backgroundColor: 'blue', color: 'white'}} onClick={() => handleEditPromotion(row.id)}>
                <EditIcon/>
                </Button>
                <Button style={{ backgroundColor: 'red', color: 'white'}}  onClick={() => abrirCerrarModal(row.id)}> 
@@ -236,6 +246,9 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
         
       </Table>
     </TableContainer>
+    {
+           mostrar &&  < DatosCupon isOpen={mostrar} onClose={abrirCerrarModal}  id={id}/>
+    }
     <TablePagination
           component="div"
           count={filteredData.length}
@@ -245,7 +258,6 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
           onRowsPerPageChange={handleChangeRowsPerPage}
         />
      
-       
     </Container>
    
   
