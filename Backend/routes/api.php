@@ -7,9 +7,12 @@ use App\Http\Controllers\ReportingController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\FAQController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiscountController;
 use App\Http\Controllers\PromotionController;
+
+use App\Http\Controllers\ForgotPasswordController;
 
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
@@ -17,6 +20,7 @@ use App\Http\Controllers\OrdersController;
 
 
 use App\Http\Controllers\VerificationController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\EmailController;
 
 
@@ -35,7 +39,10 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::get('/hello', [HelloController::class, 'hello']);
+Route::get ('/hello', [HelloController::class, 'hello']);
+ 
+Route::post('/agregar-stock',[InventoryController::class, "store"]);
+
 
 Route::controller(DiscountController::class)->group(function () {
     Route::get('/discounts', 'index');
@@ -102,9 +109,10 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::post('/create-product', [ProductController::class, 'store']);
 Route::post('/create-category', [CategoryController::class, 'store']);
 Route::get('/categories', [CategoryController::class, 'index']);
-Route::get('/product/{id}', [ProductController::class, 'show']);
-Route::get('/products', [ProductController::class, 'index']);
-Route::get('/products/{rowsPerPage}', [ProductController::class, 'getProducts']);
+Route::get ('/product/{id}', [ProductController::class, 'show']);
+Route::get ('/products', [ProductController::class, 'index']);
+Route::get('/getProducts/{rowsPerPage}/{productsType}', [ProductController::class, 'getProducts']);
+
 
 
 Route::post('/create-product', [ProductController::class, 'store']);
@@ -118,8 +126,20 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/verify-email', [VerificationController::class, 'verify'])->name('verification.verify');
     Route::get('/resend-email', [VerificationController::class, 'resend'])->name('verification.resend');
 });
+// Route::put('/restore/{id}', [App\Http\Controllers\UserController::class,'recoverPassword']);
 
+Route::post('/forget-password', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('forget.password.post');
+Route::post('/restore', [ForgotPasswordController::class, 'submitResetPasswordForm']);
+
+Route::middleware('auth:sanctum')->group(function(){
+    Route::put('updateProfile', [App\Http\Controllers\UserController::class,'updateProfile']);
+});
+
+Route::prefix('/compra')->group(function () {
+    Route::post('/guardar', [OrderController::class, 'store']);
+    Route::get('/validar/{id}', [OrderController::class, 'validar']);
+    Route::get('/payment/{id}', [OrderController::class, 'payment']);
+});
 Route::controller(EmailController::class)->group(function () {
-
     Route::get('/correoElectronico/{id}', 'index');
 });

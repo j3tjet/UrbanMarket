@@ -9,6 +9,15 @@ class SelectionDetail extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'order_id',
+        'product_id',
+        'quantity',
+        'price_unit',
+        'subtotal',
+        'discount',
+    ];
+
     public function order()
     {
         return $this->belongsTo(Order::class);
