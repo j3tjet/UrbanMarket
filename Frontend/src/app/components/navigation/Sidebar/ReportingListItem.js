@@ -36,7 +36,7 @@ const reportingOptions = [
     {
         optionName: "Promociones",
         icon: CardGiftcardIcon,
-        route: "/marketing/crearPromocion"
+        route: "/marketing/gestion"
     },
 ];
 
