@@ -68,7 +68,7 @@ const ShoppingCart = ({ onQuantityChange }) => {
     };
 
     const handleBackToHome = () => {
-        window.location.href = '/store';
+        window.location.href = '/reportes/usuariosRegistrados';
     };
 
     const handleInvoice = () => {
