@@ -41,6 +41,21 @@ const Reports = () => {
         getAllData();
     }, []);
 
+    useEffect(() => {
+        if (chart === "Ventas") {
+            setOrderGraphic();
+        }
+        if (chart === "Egresos") {
+            setExpenseGraphic();
+        }
+        if (chart === "Ingresos") {
+            setIncomeGraphic();
+        }
+        if (chart === "Usuarios") {
+            setUsersGraphic();
+        }
+    }, [expensesData]);
+
     const getAllData = () => {
         getEconomicData();
         getExpensesData();
@@ -145,8 +160,8 @@ const Reports = () => {
 
     const handleYearChange = (newYear) => {
         yearDate = "" + newYear.year();
-        getAllData();
         setYear(yearDate);
+        getAllData();
     };
 
     const handleMonthChange = (newMonth) => {
@@ -161,8 +176,8 @@ const Reports = () => {
             endDate = "";
             daysOfMonth = 0;
         }
-        getAllData();
         setMonth(newMonth);
+        getAllData();
     };
 
     const setOrderGraphic = () => {
@@ -232,7 +247,7 @@ const Reports = () => {
                     <Cards control={1} fun={setIncomeGraphic} title="Total Ingresos" amount={totalIncome} color="#4caf50" icono={<AttachMoneyIcon fontSize='large' />} />
                 </Grid>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Cards control={1} fun={setExpenseGraphic} title="Total Gastos" amount={totalExpenses} color="#2196f3" icono={<ArticleIcon fontSize='large' />} />
+                    <Cards control={1} fun={setExpenseGraphic} title="Total Egresos" amount={totalExpenses} color="#2196f3" icono={<ArticleIcon fontSize='large' />} />
                 </Grid>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
                     <Cards fun={setUsersGraphic} title="Nuevos Usuarios" amount={totalUsers} color="#ffd301" icono={< AccountCircleIcon fontSize='large' />} />
@@ -242,7 +257,7 @@ const Reports = () => {
             <Grid container sx={{ marginTop: "10px" }}>
                 <Grid item xs={7} sx={{ minHeight: "425px", padding: "1rem" }}>
                     <GenericChart
-                        xaxisData={daysOfMonth === 0 ? MONTHS : Array.apply(null, Array(daysOfMonth)).map(function (x, i) { return i + 1; })}
+                        xaxisData={month === "" ? MONTHS : Array.apply(null, Array(daysOfMonth)).map(function (x, i) { return i + 1; })}
                         yaxisData={data}
                         chartName={chart}
                         month={month}
