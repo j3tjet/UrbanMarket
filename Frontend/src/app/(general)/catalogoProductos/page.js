@@ -10,6 +10,7 @@ import { Box,Stack,MenuItem,TextField } from '@mui/material';
 import { useState, useEffect } from "react";
 import axiosInterceptorInstance from "@/app/axios/interceptor";
 import { ENDPOINTS } from "@/app/constants/endpoints";
+import BasicModal from '../marketing/cuponDescuento/page';
 import { PRODUCT_SELECT_OPTIONS } from '@/app/constants/productSelectOptions';
 
 function ProductsCatalog(){
@@ -52,6 +53,8 @@ function ProductsCatalog(){
   }
 
     return (
+      <>
+        <BasicModal />
        <Grid container spacing={3} sx={{width: '70%' , margin: 'auto', marginTop: 12, }}>
           <Grid item xs={12}>
             <TextField label="Productos" select variant="filled" fullWidth onChange={(e) => {setSelectValue(e.target.value) }}>
@@ -130,6 +133,7 @@ function ProductsCatalog(){
           </Grid>
           ))}
         </Grid>
+        </>
       );    
 }
 
