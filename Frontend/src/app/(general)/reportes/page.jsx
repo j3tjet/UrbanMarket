@@ -235,22 +235,22 @@ const Reports = () => {
             </Box>
 
             <Grid container sx={{ marginTop: "25px" }}>
-                <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
+                <Grid item xs={3} sx={{ minHeight: "200px", padding: "1rem" }}>
                     <Cards fun={setOrderGraphic} title="Nuevas Ventas" amount={totalOrders} color="#f44336" icono={<ShoppingBasketIcon fontSize='large' />} />
                 </Grid>
-                <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
+                <Grid item xs={3} sx={{ minHeight: "200px", padding: "1rem" }}>
                     <Cards control={1} fun={setIncomeGraphic} title="Total Ingresos" amount={totalIncome} color="#4caf50" icono={<AttachMoneyIcon fontSize='large' />} />
                 </Grid>
-                <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
+                <Grid item xs={3} sx={{ minHeight: "200px", padding: "1rem" }}>
                     <Cards control={1} fun={setExpenseGraphic} title="Total Egresos" amount={totalExpenses} color="#2196f3" icono={<ArticleIcon fontSize='large' />} />
                 </Grid>
-                <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
+                <Grid item xs={3} sx={{ minHeight: "200px", padding: "1rem" }}>
                     <Cards fun={setUsersGraphic} title="Nuevos Usuarios" amount={totalUsers} color="#ffd301" icono={< AccountCircleIcon fontSize='large' />} />
                 </Grid>
             </Grid>
 
             <Grid container sx={{ marginTop: "10px" }}>
-                <Grid item xs={7} sx={{ minHeight: "425px", padding: "1rem" }}>
+                <Grid item xs={7} sx={{ minHeight: "400px", padding: "1rem" }}>
                     <GenericChart
                         xaxisData={month === "" ? MONTHS : Array.apply(null, Array(daysOfMonth)).map(function (x, i) { return i + 1; })}
                         yaxisData={data}
@@ -259,7 +259,7 @@ const Reports = () => {
                         year={year}
                     />
                 </Grid>
-                <Grid item xs="5" sx={{ minHeight: "425px", padding: "1rem" }}>
+                <Grid item xs="5" sx={{ minHeight: "400px", padding: "1rem" }}>
                     <MostSelledProduct data={mostSelledData} />
                 </Grid>
             </Grid>

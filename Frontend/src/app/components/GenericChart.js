@@ -63,7 +63,7 @@ const GenericChart = ({ yaxisData, xaxisData, chartName, month, year }) => {
          >
             Grafica de {chartName} - {month} {year} 
          </Typography>
-         <ReactApexChart options={chartOptions} series={data} height={425} />
+         <ReactApexChart options={chartOptions} series={data} height={400} />
       </Box>
    )
 }
