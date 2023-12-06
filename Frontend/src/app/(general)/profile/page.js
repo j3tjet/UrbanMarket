@@ -14,6 +14,7 @@ function Profile() {
 	const [openDialog, setOpenDialog] = useState(false);
 	const [text, setText] = useState();
 	const userIdToDelete = userData?.id;
+ const [points,setpoints]=useState({});
 
 	useEffect(() => {
 		axiosInterceptorInstance.get('/user').then((res) => {
@@ -22,6 +23,27 @@ function Profile() {
 		})
 
 	}, []);
+	
+	const fetchData = async () => {
+		
+		try {
+		  
+		  const response = await axiosInterceptorInstance.get(`${ENDPOINTS.points}/${userData.id}`);
+		  
+		 setpoints(response.data); 
+		 
+
+		} catch (error) {
+		  console.error('Error al obtener datos:', error);
+		}
+	  };
+	 useEffect(()=>{
+		fetchData();
+	 },[userData]) ; 
+
+
+	   
+	
 
 	const redirectToVerifyEmail = () => {
 		router.push('/verifyEmail');
@@ -74,6 +96,17 @@ function Profile() {
 					<Typography sx={{ color: 'black', fontWeight: 600 }}>
 						Correo electrónico:
 					</Typography>
+
+					<Typography sx={{ color: 'black', paddingBottom: 4 }}>
+						{userData.email}
+					</Typography>
+					<Typography sx={{ color: 'black', fontWeight: 600 }}>
+						Puntos de fidelidad:
+					</Typography>
+					<Typography sx={{ color: 'black', paddingBottom: 4 }}>
+						{points.puntos}
+					</Typography>
+
 					<Box sx={{ height: '1rem', display: "flex", flexDirection: "row" }} >
 						<Typography sx={{ color: 'black', paddingBottom: 4 }}>
 							{userData.email}
@@ -89,6 +122,7 @@ function Profile() {
 					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
 						Eliminar cuenta
 					</Button>
+
 				</>
 			)
 			}
