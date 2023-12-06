@@ -28,6 +28,7 @@ export const ENDPOINTS = {
     dashboardExpenses: '/reporting/expensives/',
     dashboardUsers: '/reporting/users/',
     dashboardMostSelleds: '/reporting/mostSelleds/',
+    dashboardIncomes: '/reporting/incomes/',
 
     //añadir todos los endpoints que se necesiten
 }

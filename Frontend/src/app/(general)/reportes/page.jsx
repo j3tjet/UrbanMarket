@@ -65,25 +65,19 @@ const Reports = () => {
     }
 
     const getEconomicData = async () => {
-        const res = await axiosInterceptorInstance.get(
-            ENDPOINTS.economicReport,
-            {
-                params: { year: year, typeReport: 'month' }
-            })
-        if (res.status === 200) {
-            getOnlyTotal(res.data.data);
-        }
-    };
-
-    const getOnlyTotal = (arrayTotalPerMonth) => {
+        let ruta = ENDPOINTS.dashboardIncomes;
+        const incomes = await getData(ruta);
+        let arraySize = month === "" ? 12 : daysOfMonth;
+        let incomeArray = Array(arraySize).fill(0);
         let total = 0;
-        const onlyTotal = arrayTotalPerMonth.map((totalPerMonth) => {
-            total += parseFloat(totalPerMonth.total);
-            return totalPerMonth.total;
+        incomes.map(income => {
+            total += parseFloat(income.total);
+            let index = income.month ? income.month - 1 : income.day - 1;
+            incomeArray[index] = income.total;
         });
         setTotalIncome(total);
-        setIncomeData(onlyTotal);
-    }
+        setIncomeData(incomeArray);
+    };
 
     const getExpensesData = async () => {
         let ruta = ENDPOINTS.dashboardExpenses;
