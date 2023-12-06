@@ -103,7 +103,7 @@ function Profile() {
 		<Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor: 'white', }}>
 			{userData && (
 				<>
-					<TextAvatar name={userData.name} imageUrl= 'http://localhost:8000/api/profile-image/1'/>
+					<TextAvatar name={userData.name} imageUrl={`http://localhost:8000/api/profile-image/${userData.id}`} />
 					<Typography sx={{ color: 'black', fontWeight: 600 }}>
 						Nombre:
 					</Typography>

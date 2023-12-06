@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\ProfileImage;
+use App\Models\User;
 
 class ProfileImageController extends Controller
 {
@@ -50,25 +51,31 @@ class ProfileImageController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
-    {
-        try {
-            $image = ProfileImage::find($id);
-    
-            if (!$image) {
-                abort(404);
-            }
-    
-            return response()->make($image->image_data, 200, [
-                'Content-Type' => 'image/png',
-                'Content-Disposition' => 'inline; filename="' . $image->filename . '"',
-            ]);
-        } catch (\Exception $e) {
-            \Log::error('Error al mostrar la imagen: ' . $e->getMessage());
-    
-            return response()->json(['error' => 'Error al mostrar la imagen'], 500);
+    public function show($userId)
+{
+    try {
+        $user = User::find($userId);
+
+        if (!$user) {
+            abort(404);
         }
+
+        $image = $user->profileImage;
+
+        if (!$image) {
+            return null;
+        }
+
+        return response()->make($image->image_data, 200, [
+            'Content-Type' => 'image/png',
+            'Content-Disposition' => 'inline; filename="' . $image->filename . '"',
+        ]);
+    } catch (\Exception $e) {
+        \Log::error('Error al mostrar la imagen: ' . $e->getMessage());
+
+        return response()->json(['error' => 'Error al mostrar la imagen'], 500);
     }
+}
 
     /**
      * Update the specified resource in storage.
