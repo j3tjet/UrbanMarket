@@ -81,6 +81,9 @@ export default function BasicModal() {
         {datosCupon && datosCupon.name}
         </Typography>
         <Typography sx={{ mt: 2, textAlign: 'center' }}>
+        Descuento de: {datosCupon && datosCupon.value} {datosCupon && datosCupon.type_discount === 1 ? '%' : 'Bs'}
+        </Typography>
+        <Typography sx={{ mt: 2, textAlign: 'center' }}>
           Código: {codigo}
           <IconButton onClick={() => handleCopy(codigo)}>
             <ContentCopyIcon />
