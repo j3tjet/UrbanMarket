@@ -17,10 +17,9 @@ const AlignItemsList = ({ data }) => {
       <List
         sx={{
           width: "100%",
-          maxWidth: 360,
           bgcolor: "background.paper",
           overflowY: "scroll",
-          maxHeight: 425,
+          maxHeight: "100%",
         }}
       >
         {data?.map((data) => {
@@ -34,9 +33,7 @@ const AlignItemsList = ({ data }) => {
                   <Avatar
                     alt={"producto"}
                     title={data.name}
-                    src={
-                      "https://amarket.com.bo/cdn/shop/products/7771609001448_c886ee2d-09be-4c6e-a448-ad1ca3ca3ac2_626x626.jpg?v=1671219389"
-                    }
+                    src={data.image}
                     variant="rounded"
                   />
                 </ListItemAvatar>
