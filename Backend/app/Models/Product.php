@@ -8,9 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Product extends Model
 {
     use HasFactory;
-    protected $table = 'products';
-    protected $fillable = ['name', 'code', 'description', 'price', 'stock', 'brand', 'provider', 'image', 'category_id', 'updated_at', 'created_at'];
-
     public function inventories()
     {
         return $this->hasMany(Inventary::class);
@@ -28,10 +25,5 @@ class Product extends Model
 
     public function selectionDetails(){
         return $this->hasMany(SelectionDetail::class);
-    }
-
-    public function discount()
-    {
-        return $this->belongsToMay(Discount::class, promotions);
     }
 }

@@ -1,11 +1,11 @@
 <?php
 
 namespace App\Http\Controllers;
+
+
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
-use App\Notifications\VerifyEmailNotification;
-
 
 class UserController extends Controller
 {
@@ -35,14 +35,12 @@ class UserController extends Controller
         ], [
             'email.unique' => 'El correo electrónico ya está registrado. Por favor, elige otro.',
         ]);
-
-        $user = User::create([
+        
+        return User::create([
             'name' => $request->input('name'),
             'email' => $request->input('email'),
             'password' => bcrypt($request->input('password')),
         ]);
-
-        return $user;
     }
 
     /**
@@ -86,10 +84,10 @@ class UserController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function destroy($id)
-    {
+    {        
         $user = User::destroy($id);
         return $user;
     }
-
+  
 }
 

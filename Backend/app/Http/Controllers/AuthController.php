@@ -27,7 +27,7 @@ class AuthController extends Controller
                 'message' => 'Invalid credentials'
             ], Response::HTTP_UNAUTHORIZED);
         }
-
+    
         $user = Auth::user();
         $token = $user->createToken('authToken')->plainTextToken;
 
@@ -35,9 +35,9 @@ class AuthController extends Controller
         return response([
             'message' => 'Success',
             'token' => $token,
-            'user' => $user
+            'user' => $user	
         ]);
-    }
+    }  
     public function user(){
         return Auth::user();
     }

@@ -22,7 +22,6 @@ class CreateUsersTable extends Migration
             $table->string('city')->nullable();
             $table->string('address')->nullable();
             $table->string('phone')->nullable();
-            $table->string('verification_code')->nullable();
             $table->string('avatar')->nullable();
             $table->boolean('is_admin')->default(0);
             $table->rememberToken();

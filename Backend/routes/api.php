@@ -7,16 +7,7 @@ use App\Http\Controllers\ReportingController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\FAQController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\DiscountController;
-use App\Http\Controllers\PromotionController;
 
-use App\Http\Controllers\ProductController;
-use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\OrdersController;
-
-
-use App\Http\Controllers\VerificationController;
-use App\Http\Controllers\EmailController;
 
 
 /*
@@ -35,23 +26,6 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
-
-Route::controller(OrdersController::class) -> group(function(){
-    Route::get('/points/{id}','getPoints');
-});
-
-Route::controller(DiscountController::class) -> group(function(){
-    Route::get('/discounts','index');
-    Route::post('/discount','store');
-    Route::get('/discount/{id}','show');
-    Route::put('/discount/{id}','update');
-    Route::delete('/discount/{id}','destroy');
-});
-
-Route::controller(PromotionController::class) -> group(function(){
-    Route::get('/promotions/product', 'getProductNames');
-    Route::get('/products/{id}', 'getProductsThisPromotion');
-});
 
 
 Route::post('/agregar-pregunta',[FAQController::class, "store"]);
@@ -84,27 +58,4 @@ Route::controller(AuthController::class)->group(function (){
 
 Route::middleware('auth:sanctum')->group(function(){
     Route::post('logout', [App\Http\Controllers\AuthController::class, 'logout']);
-    Route::get('user', [App\Http\Controllers\AuthController::class, 'user']);
 });
-
-
-Route::post('/create-product', [ProductController::class, 'store']);
-Route::post('/create-category', [CategoryController::class, 'store']);
-Route::get('/categories', [CategoryController::class, 'index']);
-Route::get ('/product/{id}', [ProductController::class, 'show']);
-Route::get ('/products', [ProductController::class, 'index']);
-Route::get('/products/{rowsPerPage}', [ProductController::class, 'getProducts']);
-
-Route::middleware('auth:sanctum')->group(function(){
-    Route::post('/verify-email', [VerificationController::class, 'verify'])->name('verification.verify');
-    Route::get('/resend-email', [VerificationController::class, 'resend'])->name('verification.resend');
-});
-
-Route::controller(EmailController::class)->group(function () {
-
-    Route::get('/correoElectronico/{id}', 'index');
-  });
-
-
-
-

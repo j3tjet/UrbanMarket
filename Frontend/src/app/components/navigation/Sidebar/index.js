@@ -5,6 +5,7 @@ import SellIcon from '@mui/icons-material/Sell';
 import { useRouter } from 'next/navigation'
 import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined';
 import ReportingListItem from './ReportingListItem'
+import StorefrontIcon from '@mui/icons-material/Storefront';
 
 export default function Sidebar({ open, handleDrawerState }) {
     const drawerWidth = "200px";
@@ -28,6 +29,30 @@ export default function Sidebar({ open, handleDrawerState }) {
                 </IconButton>
             </Box>
             <Divider />
+
+            {open && <Typography sx={{ margin: '0.2rem' }}>Productos</Typography>}
+
+            <ListItem disablePadding sx={{ display: 'block' }}>
+                <ListItemButton
+                    sx={{
+                        minHeight: 48,
+                        justifyContent: open ? 'initial' : 'center',
+                        px: 2.5,
+                    }}
+                    onClick={() => { router.push('/store') }}
+                >
+                    <ListItemIcon
+                        sx={{
+                            minWidth: 0,
+                            mr: open ? 3 : 'auto',
+                            justifyContent: 'center',
+                        }}
+                    >
+                        <StorefrontIcon />
+                    </ListItemIcon>
+                    <ListItemText sx={{ opacity: open ? 1 : 0 }} >Tienda</ListItemText>
+                </ListItemButton>
+            </ListItem>
 
             {open && <Typography sx={{ margin: '0.2rem' }}>Administracion y Analisis</Typography>}
             <ListItem disablePadding sx={{ display: 'block' }}>
