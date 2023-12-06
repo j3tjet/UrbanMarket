@@ -4,6 +4,7 @@ import { Typography, Box } from '@mui/material';
 import TextAvatar from '../components/TextAvatar';
 import axiosInterceptorInstance from '../axios/interceptor';
 
+
 function Profile() {
 	const [userData, setUserData] = useState(null);
 
@@ -32,9 +33,12 @@ function Profile() {
 					<Typography sx={{ color: 'black', paddingBottom: 4 }}>
 						{userData.email}
 					</Typography>
+					
 				</>
 			)
 			}
+			
+			
 		</Box>
 	);
 }

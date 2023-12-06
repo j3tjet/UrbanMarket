@@ -6,6 +6,8 @@ import SearchBar from "../components/soporte-cliente/SearchBar";
 import { Box } from "@mui/material";
 import axios from '../axios/interceptor'
 
+
+
 export default function Page() {
   
   const [data, setData] = useState([]);
@@ -31,6 +33,9 @@ export default function Page() {
     <BasicModal></BasicModal>
       <SearchBar faqs={faqs} setFaqs={setFaqs} initialData={data} />
       <FAQ faqs={faqs} />
+      
+      
+      
    </Box>
    
   )
