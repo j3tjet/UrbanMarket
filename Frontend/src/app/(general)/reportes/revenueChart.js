@@ -23,6 +23,7 @@ const RenevueChart = () => {
 
    const getOnlyTotal = (arrayTotalPerMonth) => {
       const onlyTotal = arrayTotalPerMonth.map((totalPerMonth) => totalPerMonth.total);
+      console.log(onlyTotal);
       setData(onlyTotal);
    }
 
@@ -41,4 +42,4 @@ const RenevueChart = () => {
    )
 }
 
-export default RenevueChart
+export default RenevueChart;
