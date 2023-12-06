@@ -7,6 +7,7 @@ use App\Http\Controllers\ReportingController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\FAQController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiscountController;
 use App\Http\Controllers\PromotionController;
@@ -35,7 +36,10 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::get('/hello', [HelloController::class, 'hello']);
+Route::get ('/hello', [HelloController::class, 'hello']);
+ 
+Route::post('/agregar-stock',[InventoryController::class, "store"]);
+
 
 Route::controller(DiscountController::class)->group(function () {
     Route::get('/discounts', 'index');
