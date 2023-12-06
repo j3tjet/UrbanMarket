@@ -24,7 +24,6 @@ class ForgetEmailNotification extends Notification
             ->line('Hemos recibido una solicitud para restablecer su contraseña.')
             ->action('Restablecer Contraseña', $this->resetPasswordLink)
             ->line('Si no solicitó esto, puede ignorar este correo electrónico.')
-            ->line('El enlace de restablecimiento de contraseña caducará en 60 minutos.')
             ->line('Gracias por usar nuestra aplicación!');
     }
 

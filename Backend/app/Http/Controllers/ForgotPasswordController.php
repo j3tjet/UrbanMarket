@@ -13,7 +13,9 @@ use Illuminate\Support\Str;
 use App\Notifications\ForgetEmailNotification;
 use App\Models\PassworResets;
 use Illuminate\Support\Facades\Password;
-  
+use Illuminate\Notifications\Notifiable;
+
+
 class ForgotPasswordController extends Controller
 {
     public function submitForgetPasswordForm(Request $request)
@@ -30,7 +32,8 @@ class ForgotPasswordController extends Controller
             'created_at' => Carbon::now()
         ]);
   
-        $resetPasswordLink = url("/restore/reset?token={$token}");
+        $nextJsDomain = 'http://localhost:3000';
+        $resetPasswordLink = "{$nextJsDomain}/restore?email={$request->email}&token={$token}";
 
         $user = User::where('email', $request->email)->first();
         $user->notify(new ForgetEmailNotification($resetPasswordLink));
@@ -62,6 +65,6 @@ class ForgotPasswordController extends Controller
  
           DB::table('password_resets')->where(['email'=> $request->email])->delete();
   
-          return redirect('/login')->with('message', 'Your password has been changed!');
-      }
+          return;
+    }
 }
