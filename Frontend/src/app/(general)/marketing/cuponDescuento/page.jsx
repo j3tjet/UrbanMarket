@@ -59,7 +59,7 @@ export default function BasicModal() {
         • 23/12/2023 - 31/12/2023
         </Typography>
         <Typography sx={{ mt: 2, textAlign: 'center' }}>
-        • Valido solo para productos seleccionados.
+        • Valido solo para productos seleccionados: Apple MacBook Air M2, Dell XPS 13, Lenovo Chromebook Duet 3.
         </Typography>
       </Box>
     </Modal>
