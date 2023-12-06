@@ -21,6 +21,12 @@ export const ENDPOINTS = {
     economicReport:'reporting/economicReport',
     points:'/points'
     discount: '/discount',
+
+    registerProduct: '/create-product',
+    creatcategory: '/create-category',
+    getCategories: '/categories',
+    getProduct: '/product/',
+    getProducts: '/products',
     emailVerification: '/verify-email',
     emailResend: '/resend-email',
     discounts:'/discounts',
