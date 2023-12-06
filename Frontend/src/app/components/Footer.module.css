@@ -1,10 +1,14 @@
-.footer{
-    background-color:#181c3e;
+.footer {
+    position: fixed; /* O también puedes usar 'absolute' dependiendo del diseño */
+    bottom: 0;
+    right: 0;
+    width: calc(100% - 10rem); /* Resta los márgenes de izquierda y derecha del cuerpo */
+    background-color: #181c3e;
     padding: 1rem 0;
-    margin-top: 3.5rem; 
-    margin-left: 3.5rem;
-   
-}
+
+    /* Otras propiedades según tu diseño */
+  }
+  
 
 @media (min-width:768px){
     .contenido{
