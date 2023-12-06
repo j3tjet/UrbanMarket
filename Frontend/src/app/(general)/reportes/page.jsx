@@ -31,6 +31,7 @@ const Reports = () => {
     const [totalUsers, setTotalUsers] = useState(0);
     const [totalExpenses, setTotalExpenses] = useState(0);
     const [totalIncome, setTotalIncome] = useState(0);
+    const [chart, setChart] = useState("Ventas");
     let yearDate = "" + dayjs().year();
     let startDate = "";
     let endDate = "";
@@ -82,7 +83,9 @@ const Reports = () => {
         });
         setTotalExpenses(total);
         setExpensesData(expensesArray);
-        setData(expensesArray);
+        if (data.length === 0) {
+            setData(expensesArray);
+        }
     };
 
     const getUsersData = async () => {
@@ -142,8 +145,8 @@ const Reports = () => {
 
     const handleYearChange = (newYear) => {
         yearDate = "" + newYear.year();
-        setYear(yearDate);
         getAllData();
+        setYear(yearDate);
     };
 
     const handleMonthChange = (newMonth) => {
@@ -158,23 +161,27 @@ const Reports = () => {
             endDate = "";
             daysOfMonth = 0;
         }
-        setMonth(newMonth);
         getAllData();
+        setMonth(newMonth);
     };
 
     const setOrderGraphic = () => {
+        setChart("Ventas");
         setData(ordersData);
     };
 
     const setIncomeGraphic = () => {
+        setChart("Ingresos");
         setData(incomeData);
     };
 
     const setExpenseGraphic = () => {
+        setChart("Egresos");
         setData(expensesData);
     };
 
     const setUsersGraphic = () => {
+        setChart("Usuarios");
         setData(usersData);
     };
 
@@ -237,7 +244,7 @@ const Reports = () => {
                     <GenericChart
                         xaxisData={daysOfMonth === 0 ? MONTHS : Array.apply(null, Array(daysOfMonth)).map(function (x, i) { return i + 1; })}
                         yaxisData={data}
-                        chartName={CHART_NAMES.revenueChart}
+                        chartName={chart}
                         month={month}
                         year={year}
                     />
