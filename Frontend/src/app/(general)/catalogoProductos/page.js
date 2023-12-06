@@ -9,6 +9,7 @@ import Button from '@mui/material/Button';
 import { useState, useEffect } from "react";
 import axiosInterceptorInstance from "@/app/axios/interceptor";
 import { ENDPOINTS } from "@/app/constants/endpoints";
+import BasicModal from '../marketing/cuponDescuento/page';
 
 function ProductsCatalog(){
     const router = useRouter();
@@ -35,6 +36,8 @@ useEffect(() => {
 
 
     return (
+      <>
+        <BasicModal />
         <Grid container spacing={3} sx={{width: '70%' , margin: 'auto', marginTop: 12, }}>
           {Products.map((product) => (
             <Grid item key={product.id} xs={12} sm={6} md={4} >
@@ -76,6 +79,7 @@ useEffect(() => {
             </Grid>
           ))}
         </Grid>
+        </>
       );    
 }
 
