@@ -5,7 +5,7 @@ import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import Snackbar from '@mui/material/Snackbar';
-import { Paper, Card, Box, Grid, Typography, Container, Button, IconButton, TextField } from '@mui/material';
+import { Paper, Card, Box, Grid, Typography, Container, Button, IconButton } from '@mui/material';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -14,41 +14,17 @@ import { useCart } from '../contexts/CartContext';
 import { UserProvider } from '../contexts/UserContext';
 import ProductoConEstado from './ProductWithStatus';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+import TextField from '@mui/material/TextField';
 
-
-
-
-
-
-
-const couponCode = [['123abc',5],['456def',20],['789ghi',10],['101jkl',25],['135mno',15],['159pqr',30]];
-const UsedCouponCode = [];
-var value = 0;  
-var res;
-
-
-
-
-const applyCoupon = (discountValue) => {
-    const updatedTotal = totalmount() - discountValue;
-    return updatedTotal;
-};
-
-const totalmount = (cartItems) => {
-    montoTotal = 0;
-    cartItems.forEach(item => { montoTotal += item.price * item.quantity; });
-    const roundedTotal = Number(montoTotal.toFixed(2));
-    return roundedTotal;
-};
-
-const Alert = React.forwardRef(function Alert(props, ref) {
-    return <MuiAlert elevation={6} ref={ref} variant="filled" {...props} />;
-});
-
-
+let globalTotalDiscount = 0;
+let globalTotalBuy = 0;
+let globaltotalmount = 0;
 
 const ShoppingCart = ({ onQuantityChange }) => {
-
+    const couponCode = [['123abc',5],['456def',20],['789ghi',10],['101jkl',25],['135mno',15],['159pqr',30]];
+    const UsedCouponCode = [];
+    var value = 0;  
+    var res;
     const [openDialog, setOpenDialog] = useState(false);
     const [snackbarOpen, setSnackbarOpen] = useState(false);
     const [snackbarMessage, setSnackbarMessage] = useState('');
@@ -61,6 +37,10 @@ const ShoppingCart = ({ onQuantityChange }) => {
     const handleApplyCoupon = () => {
         const result = checkCoupon(couponInput);
     };  
+    const obtenerValorTextField = () => {
+        console.log(couponInput);
+        // Puedes usar el valor de couponInput como desees aquí
+      };
 
     const handleRemoveProduct = (productId) => {
         removeFromCart(productId);
@@ -93,33 +73,39 @@ const ShoppingCart = ({ onQuantityChange }) => {
     const handleEnvios = () => {
         clearShippingItems();
     }
-
     const totalmount = () => {
-        let totalPrice = 0;    
-        cartItems.forEach(item => {totalPrice += item.price * item.quantity;});
-        const roundedTotal = Number(totalPrice.toFixed(2));        
-        return roundedTotal;
-    };
-
-    const setTotalMount = (mount) =>{
-        setTotalBuy(mount);
-        
-    }
-
-    const totalDiscount = () => {
         let totalPrice = 0;
-    
         cartItems.forEach(item => {
-            totalPrice += (item.price * (item.discout/100))*item.quantity;
+            totalPrice += item.price * item.quantity;
         });
         const roundedTotal = Number(totalPrice.toFixed(2));        
         return roundedTotal;
     };
-
+    globaltotalmount = totalmount();
+    
+    const totalDiscount = () => {
+        let totalPrice = 0;
+        cartItems.forEach(item => {
+            totalPrice += (item.price * (item.discout/100))*item.quantity;
+        });
+        const roundedTotal = Number(totalPrice.toFixed(2));        
+            return roundedTotal;
+    };
+    globalTotalDiscount = totalDiscount();
     const getTotalBuy = () => {    
         const roundedTotal = Number((totalmount()-totalDiscount()).toFixed(2));        
         return roundedTotal;
     };
+    globalTotalBuy = getTotalBuy();
+    const discoutOneProduct = (position) => {
+        let totalPrice = 0;
+        totalPrice = (cartItems[position].price - (cartItems[position].price*(cartItems[position].discout/100)));              
+        const roundedTotal = Number(totalPrice.toFixed(2));        
+        return roundedTotal;
+    };
+    const setTotalBuy = () =>{
+        globalTotalBuy-(globaltotalmount*(12/100));
+    }
     const handleSnackbarClose = (event, reason) => {
         if (reason === 'clickaway') {
             return;
@@ -127,37 +113,35 @@ const ShoppingCart = ({ onQuantityChange }) => {
         setSnackbarOpen(false);
     };
 
-    
-    const checkCoupon = (coupon) => {
-
-        for (let i = 0; i < couponCode.length; i++) {
-          const currentCode = couponCode[i][0]; 
-              if (currentCode === coupon) {
-                  value = couponCode[i][1];
-                  UsedCouponCode.push(coupon);
-                  setTotalMount(value);
-                 
-              return res;
-              }   
-          }
-      
-        for (let i = 0; i < UsedCouponCode.length; i++) {
-              const currentCode = UsedCouponCode[i];
-              if (currentCode === coupon) {
-                  value = 0;
-                  res = 'Código de cupón NO válido "' + coupon + '" ya se usó o está expirado';
-                  return res; 
-              }
-        }
-          res = 'Código de cupón NO válido "' + coupon + '" no existe';
-          value = 0;
-          return res;
-      };
-    const setTotalBuy = (value) =>{
-
-        getTotalBuy()-value;
+    const setTotalMount = (mount) =>{
+        setTotalBuy(mount);
     }
-     
+    const checkCoupon = (coupon) => {
+        for (let i = 0; i < couponCode.length; i++) {
+            const currentCode = couponCode[i][0]; 
+            if (currentCode === coupon) {
+                value = couponCode[i][1];
+                UsedCouponCode.push(coupon);
+                setTotalMount(value);
+                return res;
+            }   
+        }  
+        for (let i = 0; i < UsedCouponCode.length; i++) {
+            const currentCode = UsedCouponCode[i];
+            if (currentCode === coupon) {
+                value = 0;
+                res = 'Código de cupón NO válido "' + coupon + '" ya se usó o está expirado';
+                return res; 
+            }
+        }
+        res = 'Código de cupón NO válido "' + coupon + '" no existe';
+        value = 0;
+        return res;
+    };
+
+    var Alert = React.forwardRef(function Alert(props, ref) {
+        return <MuiAlert elevation={6} ref={ref} variant="filled" {...props} />;
+    });
 
     return (
     <UserProvider>
@@ -204,7 +188,7 @@ const ShoppingCart = ({ onQuantityChange }) => {
                             </Grid>                    
                         </Grid>
                     </Container>
-                    {cartItems.map(item => (
+                    {cartItems.map((item, index) => (                       
                         <Box key={item.id} sx={{ mt: 1 }}>
                             <Card variant="outlined" sx={{ transition: "0.3s",'&:hover': { backgroundColor: 'rgba(0,0,0,0.00)', transform: 'scale(1.03)' }, borderRadius: '10px', borderWidth:2,}}>
                                 <Grid container alignItems="center" sx={{ padding: 1.2 }} height="200"> 
@@ -223,9 +207,9 @@ const ShoppingCart = ({ onQuantityChange }) => {
                                     </Grid>
                                     <Grid item xs={4} container justifyContent="center">
                                         <Box>
-                                            <Typography>{'$ '}{item.price}</Typography>
-                                            <Typography>{'Descuento:% '}{item.discout}</Typography>  
-
+                                        <Typography style={{ fontSize: '18px', fontWeight: 'bold' }}>{'$ '}{discoutOneProduct(index)}</Typography>
+                                        <Typography style={{ textDecoration: 'line-through' }}>{'$ '}{item.price}</Typography>
+                                        <Typography style={{ color: 'red' }}>{'-'}{item.discout}{'%'}</Typography>
                                         </Box>        
                                         
                                     </Grid>
@@ -242,7 +226,9 @@ const ShoppingCart = ({ onQuantityChange }) => {
                                 </Grid>
                             </Card>
                         </Box>
-                    ))}
+                    )
+                    )
+                    }
                 </Paper>
                 <Paper elevation={3} sx={{ paddingTop: 3, paddingRight: 2, paddingBottom: 3, paddingLeft: 18, margin: '0 auto' }}>
                     <Grid container alignItems="center">
@@ -281,90 +267,75 @@ const ShoppingCart = ({ onQuantityChange }) => {
                     </Button>
                 </Grid>
                 <Paper elevation={3} sx={{ padding: 2 }}>
-                    <Typography variant="h6" sx={{ marginBottom: 2 }}>
+                <Typography variant="h6" sx={{ marginBottom: 2 }}>
                         Resumen de pedido
                     </Typography>
                     <Typography variant="body1">
-                        Descuento total: {'$'}{totalDiscount()}
+                        Descuento total: {'$'}{globalTotalDiscount}
                     </Typography>      
                     <Typography variant="body1">
-                        Subtotal: {'$'}{totalmount()}
+                        Subtotal: {'$'}{globaltotalmount}
                     </Typography>
-                    <Typography variant="body1">
-                        Total de la compra: {'$'}{getTotalBuy()}
+                    <Typography variant="body1" style={{ fontSize: '18px', fontWeight: 'bold'}}>
+                        Total de la compra: {'$'}{globalTotalBuy}
                     </Typography>
                     <Box sx={{ marginTop: 1 }}>
-                    
-                    <Button
-                variant="contained" onClick={handleCupon}
-                fullWidth
-                sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
-            >
-                info Codigo del cupon
-                
-            </Button>
-            {/* Diálogo */}  
-
-            <Dialog open={openDialog} onClose={handleCloseDialog}>
-            <DialogTitle>{'Ingresa el código de tu cupón, este está compuesto por tres números y tres letras'}</DialogTitle>
-            <DialogActions>
-                <Button onClick={handleCloseDialog} color="primary">
-                    Cerrar
-                </Button>
-            </DialogActions>
-        </Dialog>
-
-        <Box sx={{ marginTop: 0 , marginBottom: 1}}>
-            {/* Campo de texto para el código del cupón */}
-            <TextField
-                value={couponInput}
-                onChange={handleCouponInputChange}
-                label="Código del cupón"
-            />
-        </Box>
-
-        <Button
-            variant="contained" onClick={handleApplyCoupon}
-            fullWidth
-            sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
-        >
-            Aplicar Cupón
-        </Button>
-
-                    {/* Snackbar para mostrar el mensaje del cupón */}
-                <Snackbar open={snackbarOpen} autoHideDuration={6000} onClose={handleSnackbarClose}>
-                    <Alert onClose={handleSnackbarClose} severity="info">
-                        {snackbarMessage}
-                    </Alert>
-                </Snackbar>
-                
-{/* Diálogo */}                    
-                    <Button 
-                        variant="contained" onClick={handleInvoice} 
-                        fullWidth
-                        sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
-                        >
-                        Ver Factura
-                    </Button>
-                    <Button
-                        variant="contained" onClick={handleQR}
-                        color="primary"
-                        fullWidth
-                        sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
-                    >
-                        Finalizar Compra
-                    </Button>
+                        <Button
+                            variant="contained" onClick={handleCupon}
+                            fullWidth
+                            sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                            >info Codigo del cupon
+                        </Button>
+                        {/* Diálogo */}  
+                        <Dialog open={openDialog} onClose={handleCloseDialog}>
+                            <DialogTitle>{'Ingresa el código de tu cupón, este está compuesto por tres números y tres letras'}</DialogTitle>
+                            <DialogActions>
+                                <Button onClick={handleCloseDialog} color="primary">Cerrar</Button>
+                            </DialogActions>
+                        </Dialog>
+                        <Box sx={{ marginTop: 0 , marginBottom: 1}}>
+                            {/* Campo de texto para el código del cupón */}
+                            <TextField
+                                value={couponInput}
+                                onChange={handleCouponInputChange}
+                                label="Código del cupón"
+                            />
+                        </Box>
+                        <Button
+                            variant="contained" onClick={setTotalBuy}
+                            fullWidth
+                            sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                            >Aplicar Cupón
+                        </Button>
+                        {/* Snackbar para mostrar el mensaje del cupón */}
+                        <Snackbar open={snackbarOpen} autoHideDuration={6000} onClose={handleSnackbarClose}>
+                            <Alert onClose={handleSnackbarClose} severity="info">
+                                {snackbarMessage}
+                            </Alert>
+                        </Snackbar>
+                        {/* Diálogo */}                    
+                        <Button 
+                            variant="contained" onClick={handleInvoice} 
+                            fullWidth
+                            sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                            >Ver Factura
+                        </Button>
+                        <Button
+                            variant="contained" onClick={handleQR}
+                            color="primary"
+                            fullWidth
+                            sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                            >Finalizar Compra
+                        </Button>
                     </Box>
                 </Paper>
             </Grid>
         </Grid>        
     </Container>
-    </UserProvider>
-    );
+</UserProvider>
+);
 };
-
 ShoppingCart.propTypes = {
     onQuantityChange: PropTypes.func.isRequired
 };
-
 export default ShoppingCart;
