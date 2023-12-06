@@ -45,7 +45,7 @@ const Reports = () => {
 
     useEffect(() => {
         setGraphic();
-    }, [expensesData]);
+    }, [expensesData, incomeData, mostSelledData, usersData]);
 
     const getAllData = async () => {
         await getEconomicData();
