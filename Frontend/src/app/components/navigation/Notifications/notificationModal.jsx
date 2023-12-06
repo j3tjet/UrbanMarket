@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import './modal.css';
 import {IconButton, Tooltip } from '@mui/material'; 
 import NotificationAddIcon from '@mui/icons-material/NotificationAdd';
+import axiosInterceptorInstance from '@/app/axios/interceptor';  // Agregar esta línea
+
+
 
 const Modal = ({ isOpen, onClose }) => {
   const [title, setTitle] = useState('');
@@ -15,11 +18,21 @@ const Modal = ({ isOpen, onClose }) => {
     setMessage(e.target.value);
   };
 
-  const handleSave = () => {
-    // enviar correo.
-    console.log('Título:', title);
-    console.log('Mensaje:', message);
-    onClose();
+  const handleSave = async () => {
+    try {
+      // axios.defaults.baseURL = 'http://localhost:8000/';
+      const emailData = {
+        title,
+        message,
+      };
+
+      await axiosInterceptorInstance.post('api/sendEmailToAllUsers', emailData);
+
+      console.log('Correo electrónico enviado con éxito');
+  } catch (error) {
+      console.error('Error al enviar el correo electrónico:', error);
+  }
+  onClose();
   };
   const handleModalClick = (e) => {
     e.stopPropagation();
@@ -32,7 +45,7 @@ const Modal = ({ isOpen, onClose }) => {
       <h2>Enviar Correo</h2>
         <div>
           <label>Asunto:</label>
-          <input className='asunto' type="text" value={title} onChange={handleTitleChange} />
+          <textarea className='asunto' type="text" value={title} onChange={handleTitleChange} />
         </div>
         <div>
           <label>Mensaje:</label>
@@ -58,10 +71,10 @@ function App() {
   return (
     <div className="App">
         <IconButton onClick={openModal} >
-        <Tooltip title="Notificar" arrow>
+        {/* <Tooltip title="Notificar" arrow> */}
         <NotificationAddIcon sx ={{color:'white'}}/>
       <Modal isOpen={modalOpen} onClose={closeModal} />
-      </Tooltip>
+      {/* </Tooltip> */}
       </IconButton>
     </div>
   );

@@ -14,6 +14,10 @@ use App\Http\Controllers\OrdersController;
 
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\EmailController;
+use App\Http\Controllers\EmailControllerManual;
+use App\Models\User;  // Agregar esta línea
+
+
 
 
 /*
@@ -53,6 +57,8 @@ Route::controller(PromotionController::class) -> group(function(){
 
 Route::post('/agregar-pregunta',[FAQController::class, "store"]);
 Route::get('/faqs',[FAQController::class, "getFaq"]);
+Route::post('/sendEmailToAllUsers/{data}', [EmailControllerManual::class, "sendEmailToAllUsers"]);
+
 
 Route::post('/editar-pregunta/{id}',[FAQController::class, "update"]);
 Route::delete('/{id}',[FAQController::class, "delete"]);
