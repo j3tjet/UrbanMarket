@@ -26,16 +26,9 @@ const style = {
 export default function BasicModal() {
  const [open, setOpen] = useState(true);
  const handleClose = () => setOpen(false);
- const handleCopy = (text) => {
-  navigator.clipboard.writeText(text);
- }; 
  const [codigo, setCodigo] = useState('');
-
  const [datosCupon, setDatosCupon] = useState({});
-
- useEffect(()=> {
-  getRandomId();
- },[]);
+ const [showDoneIcon, setShowDoneIcon] = useState(false);
 
  const getRandomId = async () => {
   const response = await axiosInterceptorInstance.get(`${ENDPOINTS.discounts}`);
@@ -46,9 +39,11 @@ export default function BasicModal() {
   getAllDiscount(randomId);
  };
 
- const [showDoneIcon, setShowDoneIcon] = useState(false);
+ useEffect(()=> {
+  getRandomId();
+ },[]);
 
-  const handleCopyOne = (text) => {
+  const handleCopyCode = (text) => {
   navigator.clipboard.writeText(text);
   setShowDoneIcon(true);
   setTimeout(() => {
@@ -56,7 +51,6 @@ export default function BasicModal() {
   }, 1000);
   };
 
- 
  const getAllDiscount = async (id) => {
   await axiosInterceptorInstance.get(`${ENDPOINTS.discount}/${id}`)
   .then(response => {
@@ -86,7 +80,7 @@ export default function BasicModal() {
         >
           <CloseIcon />
         </IconButton>
-        <Typography id="modal-modal-title" variant="h6" component="h2" sx={{ textAlign: 'center'}}>
+        <Typography id="modal-modal-title" variant="h4" component="h2" sx={{ textAlign: 'center'}}>
           Cupón
         </Typography>
         <Typography sx={{ mt: 2, textAlign: 'center' }}>
@@ -97,7 +91,7 @@ export default function BasicModal() {
         </Typography>
         <Typography sx={{ mt: 2, textAlign: 'center' }}>
         Código: {codigo}
-        {showDoneIcon ? <DoneIcon /> : <IconButton onClick={() => handleCopyOne(codigo)}>
+        {showDoneIcon ? <DoneIcon /> : <IconButton onClick={() => handleCopyCode(codigo)}>
           <ContentCopyIcon />
         </IconButton>}
         </Typography>
