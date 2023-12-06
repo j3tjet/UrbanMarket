@@ -1,7 +1,7 @@
 import ReactApexChart from 'react-apexcharts';
 import { cyan } from '@mui/material/colors';
-import { Box } from '@mui/material';
-const GenericChart = ({ yaxisData, xaxisData, chartName }) => {
+import { Box, Typography } from '@mui/material';
+const GenericChart = ({ yaxisData, xaxisData, chartName, month, year }) => {
 
    const data = [
       {
@@ -56,9 +56,16 @@ const GenericChart = ({ yaxisData, xaxisData, chartName }) => {
    };
    return (
       <Box sx={{ minHeight: "100%", width: "100%" }}>
-         <ReactApexChart options={chartOptions} series={data} height={425} />
+         <Typography
+            sx={{ fontWeight: 'bold', color: '#16193b', marginTop: "10px" }}
+            variant="h6"
+            id="dashBoardTitle"
+         >
+            Grafica de {chartName} - {month} {year} 
+         </Typography>
+         <ReactApexChart options={chartOptions} series={data} height={400} />
       </Box>
    )
 }
 
-export default GenericChart
+export default GenericChart;

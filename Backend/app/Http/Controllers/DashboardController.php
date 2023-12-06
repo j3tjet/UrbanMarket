@@ -39,12 +39,36 @@ class DashboardController extends Controller
     }
 
 
-    public function incomes($dateStart, $dateEnd)
+    public function incomesYear($year)
     {
-        $incomes = Order::whereBetween('created_at', [$dateStart, $dateEnd])->where('payment_status', 1)->with(['selectionDetails'])->orderBy('created_at', 'desc')->get();
+        $incomes = Order::select(
+            DB::raw('YEAR(created_at) as year'),
+            DB::raw('MONTH(created_at) as month'),
+            DB::raw('SUM(total) as total')
+        )->whereYear('created_at', $year)
+            ->where('payment_status', 1)
+            ->groupBy(DB::raw('YEAR(created_at)'), DB::raw('MONTH(created_at)'))
+            ->orderBy('year')
+            ->orderBy('month')
+            ->get();
         return $incomes;
     }
 
+    public function incomes($dateStart, $dateEnd)
+{
+    $incomes = Order::select(
+            DB::raw('DATE(created_at) as order_date'),
+            DB::raw('SUM(total) as total'),
+            DB::raw('DAY(created_at) as day')
+        )
+        ->whereBetween('created_at', [$dateStart, $dateEnd])
+        ->where('payment_status', 1)
+        ->groupBy('order_date', 'day')
+        ->orderBy('order_date', 'asc')
+        ->get();
+
+    return $incomes;
+}
 
 
     public function expensivesYear($year)
@@ -65,7 +89,11 @@ class DashboardController extends Controller
 
     public function expensives($dateStart, $dateEnd)
     {
-        $expensives = Inventary::select('buying_date', DB::raw('SUM(buying_price) as total_amount'))
+        $expensives = Inventary::select(
+            'buying_date',
+            DB::raw('SUM(buying_price) as total_amount'),
+            DB::raw('DAY(buying_date) as day')
+        )
             ->whereBetween('buying_date', [$dateStart, $dateEnd])
             ->groupBy('buying_date')
             ->orderBy('buying_date', 'asc')
@@ -94,13 +122,20 @@ class DashboardController extends Controller
 
     public function users($dateStart, $dateEnd)
     {
-        $user = User::select(DB::raw('DATE(created_at) as date_registered'), DB::raw('COUNT(*) as total_users'))->whereBetween('created_at', [$dateStart, $dateEnd])
-            ->groupBy('date_registered')
-            ->orderBy('date_registered', 'asc')
+        $users = User::select(
+            DB::raw('DATE(created_at) as date_registered'),
+            DB::raw('DAY(created_at) as day'),
+            DB::raw('COUNT(*) as total_users')
+        )
+            ->whereBetween('created_at', [$dateStart, $dateEnd])
             ->where('is_admin', 0)
+            ->groupBy('date_registered', 'day')
+            ->orderBy('date_registered', 'asc')
             ->get();
-        return $user;
+
+        return $users;
     }
+
 
     public function ordersYear($year)
     {
@@ -119,10 +154,14 @@ class DashboardController extends Controller
     }
     public function orders($dateStart, $dateEnd)
     {
-        $orders = Order::select(DB::raw('DATE(created_at) as order_date'), DB::raw('COUNT(*) as total_orders'))
+        $orders = Order::select(
+            DB::raw('DATE(created_at) as order_date'),
+            DB::raw('DAY(created_at) as day'),
+            DB::raw('COUNT(*) as total_orders')
+        )
             ->whereBetween('created_at', [$dateStart, $dateEnd])
             ->where('payment_status', 1)
-            ->groupBy('order_date')
+            ->groupBy('order_date', 'day')
             ->orderBy('order_date', 'asc')
             ->get();
 
