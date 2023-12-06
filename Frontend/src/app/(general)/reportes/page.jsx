@@ -7,6 +7,7 @@ import dayjs from 'dayjs';
 import { useState } from 'react';
 import { MONTHS } from '@/app/constants/months'
 import RevenueChart from './revenueChart';
+import MostSelledProduct from './mostSelledProduct';
 
 const Reports = () => {
 
@@ -92,7 +93,7 @@ const Reports = () => {
                     <RevenueChart />
                 </Grid>
                 <Grid item xs="5" sx={{ minHeight: "425px", padding: "1rem" }}>
-                    <Box sx={{ border: 1, minHeight: "100%" }}>Item 2</Box>
+                    <MostSelledProduct data={[]}/>
                 </Grid>
             </Grid>
         </Container>
