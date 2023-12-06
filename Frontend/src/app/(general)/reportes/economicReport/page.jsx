@@ -17,6 +17,9 @@ import axiosInterceptorInstance from "@/app/axios/interceptor";
 import { useEffect, useState } from "react";
 import { ENDPOINTS } from "@/app/constants/endpoints";
 import { MONTHS } from "@/app/constants/months";
+import { Button } from '@mui/material';
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
 
 function EconomicReport(){
    const [data, setData] = useState([]);
@@ -47,7 +50,44 @@ function EconomicReport(){
    useEffect(() => {
       yearSelected && getData({year:yearSelected,typeReport:typeReport});
    }, [yearSelected,typeReport])
-   
+
+ 
+   const generatePdf = () => {
+      const doc = new jsPDF();
+
+      doc.setFontSize(18);
+      doc.text('Reporte de Ingresos', 14, 22);
+
+      doc.setFontSize(12);
+      doc.text(`Tipo de informe: ${typeReport === 'month' ? 'Mensual' : 'Anual'}`, 14, 32);
+      
+      if (typeReport === 'month') {
+          doc.text(`Año: ${yearSelected}`, 14, 42);
+      }
+
+      const headers = typeReport === 'month' ? [['Mes', 'Subtotal']] : [['Año', 'Subtotal']];
+
+      const bodyData = typeReport === 'month' 
+          ? data.map(element => [MONTHS[element.month - 1], `${element.total} Bs`])
+          : data.map(element => [element.year, `${element.total} Bs`]);
+
+      autoTable(doc, {
+          startY: 50,
+          head: headers,
+          body: bodyData,
+          theme: 'striped',
+          headStyles: { fillColor: [196, 196, 196] }, 
+          styles: { cellPadding: 5, fontSize: 11 },
+      });
+
+      doc.setFontSize(12);
+      let finalY = doc.lastAutoTable.finalY || 50; 
+      doc.text(`Total: ${total} Bs`, doc.internal.pageSize.getWidth() - 70, finalY + 20);
+
+      doc.save('reporte_ingresos.pdf');
+  }
+
+
    return(
    <>
    <Container maxWidth={'lg'} sx={{paddingLeft:'200px'}}>
@@ -101,7 +141,10 @@ function EconomicReport(){
                {'Total:    '}
                {`     ${total} Bs`}
             </Typography>
-         </Box>
+         </Box>  
+         <Box alignSelf={'end'} sx={{ display: 'flex', justifyContent: 'flex-end'}}>
+            <Button variant="outlined" onClick={generatePdf}>Generar PDF</Button>
+         </Box>      
    </Stack>
    </Container>
    </>

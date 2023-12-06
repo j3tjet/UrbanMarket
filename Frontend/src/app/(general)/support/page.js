@@ -20,13 +20,19 @@ export default function SupportPage() {
         setUser(JSON.parse(localStorage.getItem('user')));
         setFaqs(response.data.faqs);
         setData(response.data.faqs);
+
       } catch (error) {
         console.error('Error fetching data:', error);
       }
+
     };
 
     fetchFaqs();
   }, []);
+
+
+
+
 
   return (
     <Box sx={ {margin: "10rem"  }}>
