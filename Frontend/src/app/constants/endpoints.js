@@ -24,5 +24,6 @@ export const ENDPOINTS = {
     discounts:'/discounts',
     discount: '/discount',
     uploadProfileImage: '/upload-profile-image',
+    profileImage: '/profile-image',
     //añadir todos los endpoints que se necesiten
 }

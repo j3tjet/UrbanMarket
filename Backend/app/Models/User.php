@@ -9,6 +9,7 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+
 class User extends Authenticatable implements MustVerifyEmail
 {
     use HasApiTokens, HasFactory, Notifiable;
@@ -72,5 +73,10 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         $this->email_verified_at = now();
         $this->save();
+    }
+
+    public function profileImage()
+    {
+        return $this->hasOne(ProfileImage::class);
     }
 }

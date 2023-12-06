@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\ProfileImage;
 
@@ -27,15 +28,22 @@ class ProfileImageController extends Controller
     {
         $request->validate([
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+            'user_id' => 'required|exists:users,id', // Asegúrate de que user_id sea un ID válido en la tabla de usuarios
         ]);
+
         $image = $request->file('image');
         $imageData = file_get_contents($image->path());
-        $newImage = ProfileImage::create(['image_data' => $imageData]);
+
+        // Crea la imagen asociada al usuario
+        $newImage = ProfileImage::create([
+            'image_data' => $imageData,
+            'user_id' => $request->input('user_id'),
+        ]);
+
         $imageId = $newImage->id;
-    
+
         return response()->json(['imageId' => $imageId]);
     }
-
     /**
      * Display the specified resource.
      *

@@ -16,6 +16,7 @@ class CreateProfileImagesTable extends Migration
         Schema::create('profile_images', function (Blueprint $table) {
             $table->id();
             $table->binary('image_data');
+            $table->unsignedBigInteger('user_id')->index('profile_images_user_id_foreign');
             $table->timestamps();
         });
     }

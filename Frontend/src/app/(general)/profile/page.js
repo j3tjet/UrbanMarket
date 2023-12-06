@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, use } from 'react';
 import { Typography, Box, Button } from '@mui/material';
 import TextAvatar from '../../components/TextAvatar';
 import { useRouter } from 'next/navigation';
@@ -18,38 +18,41 @@ function Profile() {
 	const userIdToDelete = userData?.id;
 	const [selectedFile, setSelectedFile] = useState(null);
 	const inputFileRef = useRef(null);
+	const [imageUrl, setImageUrl] = useState(null);
+
+	useEffect(() => {
+		if (selectedFile!==null) 
+			handleUpload();
+	}, [selectedFile]);
 
 	const handleImageUpload = (event) => {
 		const file = event.target.files[0];
 		if (file) {
-			setSelectedFile(file);
-			handleUpload();
+			setSelectedFile(file);			
 		}
 	};
 
 	const handleUpload = async () => {
 		try {
-			const formData = new FormData();
-			formData.append('image', selectedFile);
-
-			const response = await axiosInterceptorInstance.post(`${ENDPOINTS.uploadProfileImage}`, formData, {
-				headers: {
-					'Content-Type': 'multipart/form-data',
-				},
-			});
-
-			const imageId = response.data.imageId; // Ajusta esto según la estructura de tu respuesta
-
-			// Aquí puedes realizar acciones adicionales, como actualizar la URL de la imagen en el estado.
-			// setImageUrl(imageId);
-
-			// También puedes incluir la lógica para guardar la información en MySQL.
-			// Por ejemplo, podrías llamar a otra función que realice la inserción en la base de datos.
-
+		  const formData = new FormData();
+		  formData.append('image', selectedFile);
+	  
+		  
+		  const userId = userData.id; 
+		  formData.append('user_id', userId);
+	  
+		  const response = await axiosInterceptorInstance.post(`${ENDPOINTS.uploadProfileImage}`, formData, {
+			headers: {
+			  'Content-Type': 'multipart/form-data',
+			},
+		  });
+	  
+		  const imageId = response.data.imageId;		
+		setImageUrl(imageId);
 		} catch (error) {
-			console.error('Error al subir la imagen', error);
+		  console.error('Error al subir la imagen', error);
 		}
-	};
+	  };
 
 	useEffect(() => {
 		axiosInterceptorInstance.get('/user').then((res) => {
@@ -100,7 +103,7 @@ function Profile() {
 		<Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor: 'white', }}>
 			{userData && (
 				<>
-					<TextAvatar name={userData.name} />
+					<TextAvatar name={userData.name} imageUrl= 'http://localhost:8000/api/profile-image/1'/>
 					<Typography sx={{ color: 'black', fontWeight: 600 }}>
 						Nombre:
 					</Typography>

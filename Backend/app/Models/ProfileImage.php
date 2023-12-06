@@ -8,5 +8,5 @@ use Illuminate\Database\Eloquent\Model;
 class ProfileImage extends Model
 {
     use HasFactory;
-    protected $fillable = ['image_data'];
+    protected $fillable = ['image_data', 'user_id'];
 }
