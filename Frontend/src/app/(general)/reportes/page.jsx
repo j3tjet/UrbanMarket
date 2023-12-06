@@ -10,7 +10,12 @@ import { ENDPOINTS } from "@/app/constants/endpoints"
 import axiosInterceptorInstance from "@/app/axios/interceptor"
 import { CHART_NAMES } from "@/app/constants/chartNames"
 import MostSelledProduct from './mostSelledProduct';
+import Cards from "./cards"
 import GenericChart from "@/app/components/GenericChart"
+import ShoppingBasketIcon from '@mui/icons-material/ShoppingBasket';
+import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
+import ArticleIcon from '@mui/icons-material/Article';
+import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 
 const Reports = () => {
 
@@ -214,16 +219,16 @@ const Reports = () => {
 
             <Grid container sx={{ marginTop: "25px" }}>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Box sx={{ border: 1, minHeight: "100%" }}>Item 1</Box>
+                    <Cards title="Ventas" amount={400} color="#f44336" icono={<ShoppingBasketIcon fontSize='large'/>}/>
                 </Grid>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Box sx={{ border: 1, minHeight: "100%" }}>Item 2</Box>
+                    <Cards title="Ingresos" amount={400} color="#4caf50" icono={<AttachMoneyIcon fontSize='large'/>}/>
                 </Grid>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Box sx={{ border: 1, minHeight: "100%" }}>Item 3</Box>
+                    <Cards title="Gastos" amount={400} color="#2196f3" icono={<ArticleIcon fontSize='large'/>}/>
                 </Grid>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Box sx={{ border: 1, minHeight: "100%" }}>Item 4</Box>
+                    <Cards title="Usuarios" amount={400} color="#ffd301" icono={< AccountCircleIcon fontSize='large'/>}/>
                 </Grid>
             </Grid>
 
