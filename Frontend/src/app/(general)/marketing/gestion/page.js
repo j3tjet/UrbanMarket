@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from ;
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -25,7 +25,11 @@ import TablePagination from '@mui/material/TablePagination';
 import DeleteIcon from '@mui/icons-material/Delete';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import SearchIcon from '@mui/icons-material/Search';
+
 import DatosCupon from '@/app/components/modalPromociones/page';
+
+import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
+
   
   const TableFilter = () => {
   const [data, setData] = useState([]);
@@ -54,8 +58,21 @@ import DatosCupon from '@/app/components/modalPromociones/page';
   
   const handleEditPromotion = (id) => {
     router.push(`/marketing/editPromotion?id=${id}`);
+
   };
   
+
+    };
+
+  const sendNotification = async (id) => { 
+    try {
+     await axiosInterceptorInstance.get(`${ENDPOINTS.email}/${id}`);
+    } catch (error) {
+      console.log('Error fetching data:', error);
+    }
+  }
+
+
   const fetchData = async () => {
     try {
       
@@ -151,7 +168,7 @@ import DatosCupon from '@/app/components/modalPromociones/page';
               <SearchIcon/>
              </IconButton>
                   
-              <Button  style={{ backgroundColor: 'blue', color: 'white'}} onClick={() => router.push('/general/marketing/crearPromocion')}> 
+              <Button  style={{ backgroundColor: 'blue', color: 'white'}} onClick={() => router.push('/marketing/crearPromocion')}> 
                           Añadir
               </Button>
         
@@ -206,7 +223,13 @@ import DatosCupon from '@/app/components/modalPromociones/page';
                     
                   <DeleteIcon/>
                         
-                   </Button>
+                  </Button>
+                  
+                  <Button style={{ backgroundColor: 'green', color: 'white'}}  onClick={() => sendNotification(row.id)}> 
+                    
+                    <NotificationsActiveIcon/>
+                          
+                     </Button>
                   
                </Stack>
              
