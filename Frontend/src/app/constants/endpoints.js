@@ -19,7 +19,7 @@ export const ENDPOINTS = {
     FAQS: '/faqs',
     ordersYear:'reporting/ordersYears',
     economicReport:'reporting/economicReport',
-    points:'/points'
+    points:'/points',
     discount: '/discount',
 
     registerProduct: '/create-product',
@@ -27,6 +27,7 @@ export const ENDPOINTS = {
     getCategories: '/categories',
     getProduct: '/product/',
     getProducts: '/products',
+    products:'/getProducts',
     emailVerification: '/verify-email',
     emailResend: '/resend-email',
     discounts:'/discounts',
