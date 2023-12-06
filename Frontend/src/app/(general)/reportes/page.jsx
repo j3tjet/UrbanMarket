@@ -90,7 +90,14 @@ const Reports = () => {
 
     const getMostSelledsData = async () => {
         let ruta = ENDPOINTS.dashboardMostSelleds;
-        const mostSelled = await getData(ruta);
+        startDate = year + "-01-01";
+        endDate = year + "-12-31";
+        ruta += startDate + "/" + endDate;
+        const mostSelled = await axiosInterceptorInstance.get(ruta)
+            .then(response => {
+                return response.data
+            });
+        console.log(mostSelled);
         setMostSelledData(mostSelled);
     };
 
@@ -185,13 +192,13 @@ const Reports = () => {
                     <GenericChart
                         xaxisData={MONTHS}
                         yaxisData={data}
-                        chartName={CHART_NAMES.revenueChart} 
+                        chartName={CHART_NAMES.revenueChart}
                         month={month}
                         year={year}
                     />
                 </Grid>
                 <Grid item xs="5" sx={{ minHeight: "425px", padding: "1rem" }}>
-                    <MostSelledProduct data={[]}/>
+                    <MostSelledProduct data={mostSelledData} />
                 </Grid>
             </Grid>
         </Container>

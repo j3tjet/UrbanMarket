@@ -9,6 +9,7 @@ import Typography from "@mui/material/Typography";
 import { Fragment } from "react";
 
 const AlignItemsList = ({ data }) => {
+
   return (
     <>
       <Typography variant="h6" component="h2" sx={{ my: 2 }}>
@@ -23,7 +24,7 @@ const AlignItemsList = ({ data }) => {
           maxHeight: 425,
         }}
       >
-        {data?.map((data) => {
+        {data.map((data) => {
           return (
             <>
               <ListItem
