@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect } from ;
+import { useState, useEffect } from 'react';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -31,7 +31,7 @@ import DatosCupon from '@/app/components/modalPromociones/page';
 import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
 
   
-  const TableFilter = () => {
+function TableFilter () {
   const [data, setData] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
@@ -62,7 +62,7 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
   };
   
 
-    };
+
 
   const sendNotification = async (id) => { 
     try {
@@ -263,6 +263,6 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
   
     </>
   );
-};
+}
 
 export default TableFilter;
