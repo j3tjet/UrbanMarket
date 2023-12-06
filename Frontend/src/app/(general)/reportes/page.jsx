@@ -62,7 +62,7 @@ const Reports = () => {
     const getOnlyTotal = (arrayTotalPerMonth) => {
         let total = 0;
         const onlyTotal = arrayTotalPerMonth.map((totalPerMonth) => {
-            total += totalPerMonth.total;
+            total += parseFloat(totalPerMonth.total);
             return totalPerMonth.total;
         });
         setTotalIncome(total);
@@ -76,7 +76,7 @@ const Reports = () => {
         let expensesArray = Array(arraySize).fill(0);
         let total = 0;
         expenses.map(expense => {
-            total += expense.total_amount;
+            total += parseFloat(expense.total_amount);
             let index = expense.month ? expense.month - 1 : expense.day - 1;
             expensesArray[index] = expense.total_amount;
         });
@@ -92,7 +92,7 @@ const Reports = () => {
         let usersArray = Array(arraySize).fill(0);
         let total = 0;
         users.map(user => {
-            total += user.total_users;
+            total += parseInt(user.total_users);
             let index = user.month ? user.month - 1 : user.day - 1;
             usersArray[index] = user.total_users;
         });
@@ -107,7 +107,7 @@ const Reports = () => {
         let ordersArray = Array(arraySize).fill(0);
         let total = 0;
         orders.map(order => {
-            total += order.total_orders;
+            total += parseInt(order.total_orders);
             let index = order.month ? order.month - 1 : order.day - 1;
             ordersArray[index] = order.total_orders;
         });
@@ -124,7 +124,6 @@ const Reports = () => {
             .then(response => {
                 return response.data
             });
-        console.log(mostSelled);
         setMostSelledData(mostSelled);
     };
 
@@ -164,17 +163,17 @@ const Reports = () => {
     };
 
     const setGraphicData = (source) => {
-        if (source === "users") {
-            setData(usersData);
-        }
-        if (source === "orders") {
+        if (source === 0) {
             setData(ordersData);
         }
-        if (source === "income") {
+        if (source === 1) {
             setData(incomeData);
         }
-        if (source === "expenses") {
+        if (source === 2) {
             setData(expensesData);
+        }
+        if (source === 3) {
+            setData(usersData);
         }
     };
 
@@ -219,23 +218,23 @@ const Reports = () => {
 
             <Grid container sx={{ marginTop: "25px" }}>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Cards title="Ventas" amount={400} color="#f44336" icono={<ShoppingBasketIcon fontSize='large'/>}/>
+                    <Cards fun={setGraphicData} title="Ventas" amount={totalOrders} color="#f44336" icono={<ShoppingBasketIcon fontSize='large' />} />
                 </Grid>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Cards title="Ingresos" amount={400} color="#4caf50" icono={<AttachMoneyIcon fontSize='large'/>}/>
+                    <Cards fun={setGraphicData} title="Ingresos" amount={totalIncome} color="#4caf50" icono={<AttachMoneyIcon fontSize='large' />} />
                 </Grid>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Cards title="Gastos" amount={400} color="#2196f3" icono={<ArticleIcon fontSize='large'/>}/>
+                    <Cards fun={setGraphicData} title="Gastos" amount={totalExpenses} color="#2196f3" icono={<ArticleIcon fontSize='large' />} />
                 </Grid>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Cards title="Usuarios" amount={400} color="#ffd301" icono={< AccountCircleIcon fontSize='large'/>}/>
+                    <Cards fun={setGraphicData} title="Usuarios" amount={totalUsers} color="#ffd301" icono={< AccountCircleIcon fontSize='large' />} />
                 </Grid>
             </Grid>
 
             <Grid container sx={{ marginTop: "10px" }}>
                 <Grid item xs={7} sx={{ minHeight: "425px", padding: "1rem" }}>
                     <GenericChart
-                        xaxisData={month === "" ? MONTHS : Array.apply(null, Array(daysOfMonth)).map(function (x, i) { return i + 1; })}
+                        xaxisData={daysOfMonth === 0 ? MONTHS : Array.apply(null, Array(daysOfMonth)).map(function (x, i) { return i + 1; })}
                         yaxisData={data}
                         chartName={CHART_NAMES.revenueChart}
                         month={month}
