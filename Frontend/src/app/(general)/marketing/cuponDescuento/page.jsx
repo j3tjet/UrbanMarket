@@ -28,7 +28,7 @@ export default function BasicModal() {
  const handleCopy = (text) => {
   navigator.clipboard.writeText(text);
  }; 
- const [codigo, setCodigo] = useState('DESARROLLADOR123');
+ const [codigo, setCodigo] = useState('');
 
  const [datosCupon, setDatosCupon] = useState({});
 
@@ -50,6 +50,7 @@ export default function BasicModal() {
   .then(response => {
    if (response.data[0].cupon === 1) { 
      setDatosCupon(response.data[0]);
+     setCodigo(response.data[0].code);
    }
   })
   .catch(error => {
