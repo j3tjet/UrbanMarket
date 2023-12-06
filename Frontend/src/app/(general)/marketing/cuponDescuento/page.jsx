@@ -1,11 +1,13 @@
 'use client'
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Modal from '@mui/material/Modal';
 import CloseIcon from '@mui/icons-material/Close';
 import { IconButton } from '@mui/material';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import axiosInterceptorInstance from '@/app/axios/interceptor';
+import { ENDPOINTS } from '@/app/constants/endpoints';
 
 const style = {
  position: 'absolute',
@@ -28,6 +30,29 @@ export default function BasicModal() {
  }; 
  const [codigo, setCodigo] = useState('DESARROLLADOR123');
 
+ const [datosCupon, setDatosCupon] = useState({});
+
+ useEffect(()=> {
+  getRandomId();
+ },[]);
+
+ const getRandomId = async () => {
+  const response = await axiosInterceptorInstance.get(`${ENDPOINTS.discounts}`);
+  const ids = Object.keys(response.data).map(key => response.data[key].id);
+  const randomId = ids[Math.floor(Math.random() * ids.length)];
+  getAllDiscount(randomId);
+ };
+
+ const getAllDiscount = async (id) => {
+  await axiosInterceptorInstance.get(`${ENDPOINTS.discount}/${id}`)
+  .then(response => {
+    setDatosCupon(response.data[0])
+  })
+  .catch(error => {
+    console.error('Error al obtener los datos de la promocion:',error);
+  })
+ };
+
  return (
   <Box style={{position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)'}}>
     <Modal
@@ -47,7 +72,7 @@ export default function BasicModal() {
           Cupón
         </Typography>
         <Typography sx={{ mt: 2, textAlign: 'center' }}>
-          Dia del programador
+        {datosCupon && datosCupon.name}
         </Typography>
         <Typography sx={{ mt: 2, textAlign: 'center' }}>
           Código: {codigo}
@@ -56,10 +81,10 @@ export default function BasicModal() {
           </IconButton>
         </Typography>
         <Typography id="modal-modal-description" sx={{ mt: 2, textAlign: 'center' }}>
-        • 23/12/2023 - 31/12/2023
+        • {datosCupon && datosCupon.date_start} - {datosCupon && datosCupon.date_end}
         </Typography>
         <Typography sx={{ mt: 2, textAlign: 'center' }}>
-        • Valido solo para productos seleccionados: Apple MacBook Air M2, Dell XPS 13, Lenovo Chromebook Duet 3.
+        • Valido solo para productos seleccionados.
         </Typography>
       </Box>
     </Modal>
