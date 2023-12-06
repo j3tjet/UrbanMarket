@@ -10,12 +10,13 @@ import {
   Box,
   Grid
 } from "@mui/material";
+import { useCart } from '../../../contexts/CartContext';
 
 const pagoQR = () => {
   const idOrder = 1;
   const apiURL = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
-
-
+  const { cartItems, removeFromCart, clearCart } = useCart();
+  const { shippingItems, addToShipping } = useShipping();
 
   return (
     <Box name="qr" style={{ marginTop: "10vh", marginLeft: "26vh" }}>
@@ -51,10 +52,7 @@ const pagoQR = () => {
         <Grid item sm={6} align="center" >
           <Box mt={4}>
             <Button
-              style={{
-
-                backgroundColor: "#16193b"
-              }}
+              style={{ backgroundColor: "#16193b" }}
               variant="contained"
             >
               Verificar Pago QR

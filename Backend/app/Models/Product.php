@@ -26,4 +26,9 @@ class Product extends Model
     public function selectionDetails(){
         return $this->hasMany(SelectionDetail::class);
     }
+
+    public function discount()
+    {
+        return $this->belongsToMay(Discount::class, promotions);
+    }
 }
