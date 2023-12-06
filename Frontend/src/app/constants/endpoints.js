@@ -1,7 +1,7 @@
 export const ENDPOINTS = {
     hello: '/hello',
     user: '/user',
-    profile: '/profile', 
+    profile: '/profile',
     logout: '/logout',
     profile: '/profile',
     reports: '/reportes',
@@ -20,6 +20,8 @@ export const ENDPOINTS = {
     email: '/correoElectronico',
     ordersYear:'reporting/ordersYears',
     economicReport:'reporting/economicReport',
+
+    registerInventary:'/agregar-stock',
     points:'/points',
     discount: '/discount',
 
@@ -28,12 +30,18 @@ export const ENDPOINTS = {
     getCategories: '/categories',
     getProduct: '/product/',
     getProducts: '/products',
+    products:'/getProducts',
     emailVerification: '/verify-email',
     emailResend: '/resend-email',
-    discounts:'/discounts',
     saveSale:'compra/guardar',
     validar:'compra/validar',
     payment:'compra/payment',
+    discounts: '/discounts',
+    dashboardOrders: '/reporting/orders/',
+    dashboardExpenses: '/reporting/expensives/',
+    dashboardUsers: '/reporting/users/',
+    dashboardMostSelleds: '/reporting/mostSelleds/',
+    dashboardIncomes: '/reporting/incomes/',
 
     //añadir todos los endpoints que se necesiten
 }
