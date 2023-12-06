@@ -6,7 +6,22 @@ import CardMedia from "@mui/material/CardMedia";
 import Typography from "@mui/material/Typography";
 import { CardActions, Button } from "@mui/material";
 
-export default function ActionAreaCard({ control, title, amount, color, icono, fun }) {
+export default function ActionAreaCard({
+  control,
+  title,
+  amount,
+  color,
+  icono,
+  fun,
+}) {
+  function formatNumberInBob(number) {
+    return new Intl.NumberFormat("es-BO", {
+      style: "currency",
+      currency: "BOB",
+      minimumFractionDigits: 2,
+    }).format(number);
+  }
+
   return (
     <Card sx={{ maxWidth: "100%", height: "100%", backgroundColor: color }}>
       <CardContent sx={{ color: "white" }}>
@@ -19,16 +34,16 @@ export default function ActionAreaCard({ control, title, amount, color, icono, f
           }}
         >
           <div>
-            <Typography gutterBottom variant="h5" component="div">
+            <Typography gutterBottom variant="h6" component="div">
               {title}
             </Typography>
             <Typography
               gutterBottom
-              variant="h4"
+              variant="h5"
               component="div"
               fontWeight={"bold"}
             >
-              {control === 1 || control === 2 ? "Bs. " + amount : amount}
+              {control === 1 ? formatNumberInBob(amount) : amount}
             </Typography>
           </div>
           <div
@@ -55,7 +70,11 @@ export default function ActionAreaCard({ control, title, amount, color, icono, f
         </div>
       </CardContent>
       <CardActions>
-        <Button size="small" sx={{ color: "white", fontWeight: "bold" }} onClick={fun}>
+        <Button
+          size="small"
+          sx={{ color: "white", fontWeight: "bold" }}
+          onClick={fun}
+        >
           Ver gráfica
         </Button>
       </CardActions>

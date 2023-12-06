@@ -226,16 +226,16 @@ const Reports = () => {
 
             <Grid container sx={{ marginTop: "25px" }}>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Cards fun={setOrderGraphic} title="Ventas" amount={totalOrders} color="#f44336" icono={<ShoppingBasketIcon fontSize='large' />} />
+                    <Cards fun={setOrderGraphic} title="Nuevas Ventas" amount={totalOrders} color="#f44336" icono={<ShoppingBasketIcon fontSize='large' />} />
                 </Grid>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Cards control={1} fun={setIncomeGraphic} title="Ingresos" amount={totalIncome} color="#4caf50" icono={<AttachMoneyIcon fontSize='large' />} />
+                    <Cards control={1} fun={setIncomeGraphic} title="Total Ingresos" amount={totalIncome} color="#4caf50" icono={<AttachMoneyIcon fontSize='large' />} />
                 </Grid>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Cards control={1} fun={setExpenseGraphic} title="Gastos" amount={totalExpenses} color="#2196f3" icono={<ArticleIcon fontSize='large' />} />
+                    <Cards control={1} fun={setExpenseGraphic} title="Total Gastos" amount={totalExpenses} color="#2196f3" icono={<ArticleIcon fontSize='large' />} />
                 </Grid>
                 <Grid item xs={3} sx={{ minHeight: "225px", padding: "1rem" }}>
-                    <Cards fun={setUsersGraphic} title="Usuarios" amount={totalUsers} color="#ffd301" icono={< AccountCircleIcon fontSize='large' />} />
+                    <Cards fun={setUsersGraphic} title="Nuevos Usuarios" amount={totalUsers} color="#ffd301" icono={< AccountCircleIcon fontSize='large' />} />
                 </Grid>
             </Grid>
 
