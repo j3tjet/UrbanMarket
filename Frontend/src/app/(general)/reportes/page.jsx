@@ -38,11 +38,25 @@ const Reports = () => {
     let daysOfMonth = 0;
 
     useEffect(() => {
-        getAllData();
-        setData(ordersData);
+        getAllData().then(response => {
+            setData(response);
+        });
     }, []);
 
     useEffect(() => {
+        setGraphic();
+    }, [expensesData]);
+
+    const getAllData = async () => {
+        await getEconomicData();
+        await getExpensesData();
+        await getMostSelledsData();
+        let orders = await getOrdersData();
+        await getUsersData();
+        return orders;
+    }
+
+    const setGraphic = () => {
         if (chart === "Ventas") {
             setOrderGraphic();
         }
@@ -55,15 +69,7 @@ const Reports = () => {
         if (chart === "Usuarios") {
             setUsersGraphic();
         }
-    }, [expensesData]);
-
-    const getAllData = () => {
-        getEconomicData();
-        getExpensesData();
-        getMostSelledsData();
-        getOrdersData();
-        getUsersData();
-    }
+    };
 
     const getEconomicData = async () => {
         let ruta = ENDPOINTS.dashboardIncomes;
@@ -126,6 +132,7 @@ const Reports = () => {
         });
         setTotalOrders(total);
         setOrdersData(ordersArray);
+        return ordersArray;
     };
 
     const getMostSelledsData = async () => {
