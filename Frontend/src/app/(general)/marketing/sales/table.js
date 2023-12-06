@@ -25,6 +25,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import { visuallyHidden } from '@mui/utils';
 import axiosInterceptorInstance from '@/app/axios/interceptor';
+import { ENDPOINTS } from '@/app/constants/endpoints';
 
 
 function descendingComparator(a, b, orderBy) {
@@ -119,17 +120,20 @@ export default function EnhancedTable(props) {
   const [filteredDataProduct, setFilteredDataProduct] = useState([]);
 
 const getAllPromotion = async () => {
-  const response = await axiosInterceptorInstance.get(`http://127.0.0.1:8000/api/promotions/product`);
-  if (response.status === 200) {
-    setFilteredData(response.data); 
-  }
+  const response = await axiosInterceptorInstance.get(`${ENDPOINTS.promotionAndProduct}`)
+    if(response.status === 200){
+      setFilteredData(response.data); 
+    }
 };
-let idD = 5
+
+
 const getAllProduct = async () => {
-  const response = await axiosInterceptorInstance.get(`http://127.0.0.1:8000/api/promotions/products/`+idD);
-  if (response.status === 200) {
-    setFilteredDataProduct(response.data); 
-  }
+  const urlParams = new URLSearchParams(window.location.search);
+  const idDiscount = urlParams.get('id');
+  const response = await axiosInterceptorInstance.get(`${ENDPOINTS.promotionAndProducts}/${idDiscount}`)
+    if(response.status === 200){
+      setFilteredDataProduct(response.data);
+    }
 };
 
 useEffect(() => {
@@ -169,12 +173,10 @@ const handleClick = (event, id) => {
     product_id: id,
   };
   const insertProduct = async () => {
-    try {
-      const response = await axiosInterceptorInstance.post(`http://127.0.0.1:8000/api/promotions/product`,dataPromotion);
-      console.log('Añadido:', response);
-    } catch (error) {
-      console.error('Error', error);
-    }
+    const response = await axiosInterceptorInstance.get(`${ENDPOINTS.promotionAndProduct}`,dataPromotion)
+      if(response.status === 200){
+        setFilteredData(response.data); 
+      }
   };
   if (selectedIndex === -1) {
     insertProduct();

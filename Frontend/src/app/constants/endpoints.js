@@ -31,6 +31,8 @@ export const ENDPOINTS = {
     emailVerification: '/verify-email',
     emailResend: '/resend-email',
     discounts:'/discounts',
+    promotionAndProduct:'promotions/product',
+    promotionAndProducts:'promotions/products',
 
     //añadir todos los endpoints que se necesiten
 }

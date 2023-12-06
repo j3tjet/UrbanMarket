@@ -26,6 +26,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import SearchIcon from '@mui/icons-material/Search';
 import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
+
   
   const TableFilter = () => {
   const [data, setData] = useState([]);
@@ -34,6 +35,7 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
   const [searchName, setSearchName] = useState('');
   const router = useRouter();
   const [mostrar,setMostrar] = useState(false);
+  const [isSaleOpen, setIsSaleOpen] = useState(false);
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(5);
   
@@ -50,6 +52,9 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
   const abrirCerrarModal = (id) => {
     setIde(id);
     setMostrar(!mostrar);
+  }
+  const abrirCerrarModalProducto = (id) => {
+    router.push(`/marketing/sales?id=${id}`);
   }
   const handleEditPromotion = (id) => {
     router.push(`/marketing/editPromotion?id=${id}`);
@@ -197,9 +202,9 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
               <TableCell align="center">{row.description }</TableCell>
               <TableCell align="center">{row.cupon===1?("cupón"):("descuento")}</TableCell>
               <TableCell align="center">
-                    <IconButton   onClick={() => abrirCerrarModal(row.id)}>
-                    <AddCircleOutlineIcon/>
-                    </IconButton>
+                <IconButton onClick={() => abrirCerrarModalProducto(row.id)}>
+                  <AddCircleOutlineIcon/>
+                </IconButton>
                </TableCell>
               
               <TableCell aling="center">
@@ -245,7 +250,6 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
           onRowsPerPageChange={handleChangeRowsPerPage}
         />
      
-       
     </Container>
    
   
