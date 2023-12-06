@@ -14,6 +14,47 @@ import { useCart } from '../contexts/CartContext';
 import { UserProvider } from '../contexts/UserContext';
 import ProductoConEstado from './ProductWithStatus';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+import Alert from '@mui/material/Alert';
+
+
+let globalTotalDiscount = 0;
+let globalgetTotalBuy = 0;
+let globalTotalmount = 0;
+
+
+
+
+
+
+const couponCode = [['123abc',5],['456def',20],['789ghi',10],['101jkl',25],['135mno',15],['159pqr',30],['259pqr',30]];
+const UsedCouponCode = [];
+var value = 0;  
+var res;
+var captura;
+
+
+
+
+const applyCoupon = (discountValue) => {
+    const updatedTotal = totalmount() - discountValue;
+    return updatedTotal;
+};
+
+const totalmount = (cartItems) => {
+    montoTotal = 0;
+    cartItems.forEach(item => { montoTotal += item.price * item.quantity; });
+    const roundedTotal = Number(montoTotal.toFixed(2));
+    return roundedTotal;
+};
+
+/*const Alert = React.forwardRef(function Alert(props, ref) {
+    return <MuiAlert elevation={6} ref={ref} variant="filled" {...props} />;
+});*/
+
+
+
+const ShoppingCart = ({ onQuantityChange }) => {
+
 import TextField from '@mui/material/TextField';
 
 let globalTotalDiscount = 0;
@@ -36,11 +77,17 @@ const ShoppingCart = ({ onQuantityChange }) => {
 
     const handleApplyCoupon = () => {
         const result = checkCoupon(couponInput);
+        setSnackbarMessage(result);
+        setSnackbarOpen(true);
+    };
     };  
     const obtenerValorTextField = () => {
         console.log(couponInput);
         // Puedes usar el valor de couponInput como desees aquí
       };
+
+
+    
 
     const handleRemoveProduct = (productId) => {
         removeFromCart(productId);
@@ -81,6 +128,15 @@ const ShoppingCart = ({ onQuantityChange }) => {
         const roundedTotal = Number(totalPrice.toFixed(2));        
         return roundedTotal;
     };
+
+    const applyCouponDiscuount =(mountvalue) =>{
+
+        globalTotalDiscount += mountvalue;
+        globalgetTotalBuy -= globalgetTotalBuy ;
+        globalTotalmount = mountvalue ;          
+        
+    }
+
     globaltotalmount = totalmount();
     
     const totalDiscount = () => {
@@ -118,6 +174,18 @@ const ShoppingCart = ({ onQuantityChange }) => {
     }
     const checkCoupon = (coupon) => {
         for (let i = 0; i < couponCode.length; i++) {
+          const currentCode = couponCode[i][0]; 
+              if (currentCode === coupon) {
+                  value = couponCode[i][1];
+                  UsedCouponCode.push(coupon);
+                  res = 'Código de cupón válido "' + coupon + '" se aplico un descuento de ' +value + ' $';
+                  couponCode.splice(i, 1);
+                  applyCouponDiscuount(value);
+                 
+              return res;
+              }   
+          }
+      
             const currentCode = couponCode[i][0]; 
             if (currentCode === coupon) {
                 value = couponCode[i][1];
@@ -127,6 +195,12 @@ const ShoppingCart = ({ onQuantityChange }) => {
             }   
         }  
         for (let i = 0; i < UsedCouponCode.length; i++) {
+              const currentCode = UsedCouponCode[i];
+              if (currentCode === coupon) {
+                  value = 0;
+                  res = 'Código de cupón NO válido "' + coupon + '" ya se usó';
+                  return res; 
+              }
             const currentCode = UsedCouponCode[i];
             if (currentCode === coupon) {
                 value = 0;
@@ -134,6 +208,16 @@ const ShoppingCart = ({ onQuantityChange }) => {
                 return res; 
             }
         }
+          res = 'Código de cupón NO válido "' + coupon + '" no existe';
+          value = 0;
+          return res;
+      };
+    const setTotalBuy = (value) =>{
+
+        getTotalBuy()-value;
+    }
+    
+     
         res = 'Código de cupón NO válido "' + coupon + '" no existe';
         value = 0;
         return res;
@@ -280,6 +364,83 @@ const ShoppingCart = ({ onQuantityChange }) => {
                         Total de la compra: {'$'}{globalTotalBuy}
                     </Typography>
                     <Box sx={{ marginTop: 1 }}>
+                    
+                    <Button
+                variant="contained" onClick={handleCupon}
+                fullWidth
+                sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+            >
+                info Codigo del cupon
+                
+            </Button>
+            {/* Diálogo */}  
+
+            <Dialog open={openDialog} onClose={handleCloseDialog}>
+            <DialogTitle>{'Ingresa el código de tu cupón, este está compuesto por tres números y tres letras'}</DialogTitle>
+            <DialogActions>
+                <Button onClick={handleCloseDialog} color="primary">
+                    Cerrar
+                </Button>
+            </DialogActions>
+        </Dialog>
+
+        <Box sx={{ marginTop: 0 , marginBottom: 1}}>
+            {/* Campo de texto para el código del cupón */}
+            <TextField
+    value={couponInput}
+    onChange={handleCouponInputChange}
+    label="Código del cupón"
+/>
+        </Box>
+
+        <Button
+            variant="contained" onClick={handleApplyCoupon}
+            fullWidth
+            sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+        >
+            Aplicar Cupón
+        </Button>
+
+                    {/* Snackbar para mostrar el mensaje del cupón */}
+                    <Snackbar
+    open={snackbarOpen}
+    autoHideDuration={6000}
+    onClose={handleSnackbarClose}
+    anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+    sx={{
+        position: 'fixed',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        bottom: '10px',
+        zIndex: 200000,
+    }}
+>
+    <Alert onClose={handleSnackbarClose} severity="info">
+        {res}
+    </Alert>
+</Snackbar>
+
+
+
+
+
+                
+{/* Diálogo */}                    
+                    <Button 
+                        variant="contained" onClick={handleInvoice} 
+                        fullWidth
+                        sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                        >
+                        Ver Factura
+                    </Button>
+                    <Button
+                        variant="contained" onClick={handleQR}
+                        color="primary"
+                        fullWidth
+                        sx={{ marginBottom: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                    >
+                        Finalizar Compra
+                    </Button>
                         <Button
                             variant="contained" onClick={handleCupon}
                             fullWidth
