@@ -1,7 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { QRCode } from 'react-qr-code';
-import { useState } from 'react';
 import { Box, Grid, Typography, Button } from "@mui/material";
 import { useCart } from '../contexts/CartContext';
 import { ENDPOINTS } from "../constants/endpoints";
@@ -9,7 +8,6 @@ import axiosInterceptorInstance from "../axios/interceptor";
 import { Snackbar, Alert } from '@mui/material';
 import emailjs from '@emailjs/browser';// Librería para enviar correos electrónicos
 import { getInvoiceData } from './Invoice';
-import { useState,useEffect } from 'react';
 
 const PagoQR = () => {
   const [idOrder, setIdOrder] = useState(0);
@@ -122,7 +120,7 @@ const PagoQR = () => {
   }
   
   
-  function transferToShipping() {
+  function transferToShippingMail() {
     // Verificar los datos de compra del usuario
     const isVerified = verifyPurchaseData();
   
