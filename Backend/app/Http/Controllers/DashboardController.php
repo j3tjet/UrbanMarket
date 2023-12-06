@@ -39,12 +39,36 @@ class DashboardController extends Controller
     }
 
 
-    public function incomes($dateStart, $dateEnd)
+    public function incomesYear($year)
     {
-        $incomes = Order::whereBetween('created_at', [$dateStart, $dateEnd])->where('payment_status', 1)->with(['selectionDetails'])->orderBy('created_at', 'desc')->get();
+        $incomes = Order::select(
+            DB::raw('YEAR(created_at) as year'),
+            DB::raw('MONTH(created_at) as month'),
+            DB::raw('SUM(total) as total')
+        )->whereYear('created_at', $year)
+            ->where('payment_status', 1)
+            ->groupBy(DB::raw('YEAR(created_at)'), DB::raw('MONTH(created_at)'))
+            ->orderBy('year')
+            ->orderBy('month')
+            ->get();
         return $incomes;
     }
 
+    public function incomes($dateStart, $dateEnd)
+{
+    $incomes = Order::select(
+            DB::raw('DATE(created_at) as order_date'),
+            DB::raw('SUM(total) as total'),
+            DB::raw('DAY(created_at) as day')
+        )
+        ->whereBetween('created_at', [$dateStart, $dateEnd])
+        ->where('payment_status', 1)
+        ->groupBy('order_date', 'day')
+        ->orderBy('order_date', 'asc')
+        ->get();
+
+    return $incomes;
+}
 
 
     public function expensivesYear($year)

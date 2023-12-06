@@ -62,6 +62,7 @@ Route::prefix('/reporting')->group(function () {
     Route::get('/economicReport', [ReportingController::class, 'getEconomicReport']);
     Route::get('/ordersYears', [ReportingController::class, 'getOrdersYears']);
     Route::get('/mostSelleds/{startDate}/{endDate}', [DashboardController::class, 'mostSelleds']);
+    Route::get('/incomes/{year}', [DashboardController::class, 'incomesYear']);
     Route::get('/incomes/{startDate}/{endDate}', [DashboardController::class, 'incomes']);
     Route::get('/expensives/{year}', [DashboardController::class, 'expensivesYear']);
     Route::get('/expensives/{startDate}/{endDate}', [DashboardController::class, 'expensives']);
