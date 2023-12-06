@@ -20,7 +20,7 @@ const AlignItemsList = ({ data }) => {
           width: "100%",
           bgcolor: "background.paper",
           overflowY: "scroll",
-          maxHeight: "100%",
+          maxHeight: "400px",
         }}
       >
         {data.map((data) => {
