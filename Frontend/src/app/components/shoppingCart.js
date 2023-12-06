@@ -30,24 +30,9 @@ const ShoppingCart = ({ onQuantityChange }) => {
     };
 
     const handleQR = async () => {
-        await sendData();
        window.location.href = '/qr';
     };
     
-    const sendData = async () => {
-        try {
-          const response = await axiosInterceptorInstance.post(ENDPOINTS.saveSale,
-            {
-              total: totalPrice,
-              user_id: id,
-              product_amount: productAmount,
-              details: details,
-            });
-            setOrder(response.data.id);
-        } catch (error) {
-          console.error('Error al guardar:', error);
-        }
-      };
     const handleCupon = () => {
     }
 
