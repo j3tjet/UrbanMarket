@@ -125,7 +125,10 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::post('/forget-password', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('forget.password.post');
 Route::post('/restore', [ForgotPasswordController::class, 'submitResetPasswordForm']);
 
-Route::controller(EmailController::class)->group(function () {
+Route::middleware('auth:sanctum')->group(function(){
+    Route::put('updateProfile', [App\Http\Controllers\UserController::class,'updateProfile']);
+});
 
+Route::controller(EmailController::class)->group(function () {
     Route::get('/correoElectronico/{id}', 'index');
 });
