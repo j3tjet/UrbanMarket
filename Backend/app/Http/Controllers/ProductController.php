@@ -125,10 +125,17 @@ class ProductController extends Controller
         $evento->afiche = $this->getImageURL($evento->id);
         return $evento;
     }
-    public function getProducts($rowsPerPage)
+    public function getProducts($rowsPerPage,$productsType)
     {
-        $products = Product::with(['promotions.discount'])
-        ->paginate($perPage = $rowsPerPage, $columns = ['*'], $pageName = 'products');
+        $query = Product::with(['promotions.discount']);
+
+        if ($productsType === 'IN_OFFER') {
+            $query->has('promotions');
+        } elseif ($productsType === 'NO_OFFER') {
+            $query->doesntHave('promotions');
+        }
+        $products = $query->paginate($perPage = $rowsPerPage, $columns = ['*'], $pageName = 'products');
+
         return response()->json($products);
     }
 }

@@ -101,9 +101,10 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::post('/create-product', [ProductController::class, 'store']);
 Route::post('/create-category', [CategoryController::class, 'store']);
 Route::get('/categories', [CategoryController::class, 'index']);
-Route::get('/product/{id}', [ProductController::class, 'show']);
-Route::get('/products', [ProductController::class, 'index']);
-Route::get('/products/{rowsPerPage}', [ProductController::class, 'getProducts']);
+Route::get ('/product/{id}', [ProductController::class, 'show']);
+Route::get ('/products', [ProductController::class, 'index']);
+Route::get('/getProducts/{rowsPerPage}/{productsType}', [ProductController::class, 'getProducts']);
+
 
 
 Route::post('/create-product', [ProductController::class, 'store']);
