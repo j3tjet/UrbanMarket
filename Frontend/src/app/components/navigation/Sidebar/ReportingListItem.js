@@ -6,8 +6,14 @@ import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 import SellIcon from '@mui/icons-material/Sell';
 import { useRouter } from 'next/navigation'
 import CardGiftcardIcon from '@mui/icons-material/CardGiftcard';
+import DashboardIcon from '@mui/icons-material/Dashboard';
 
 const reportingOptions = [
+    {
+        optionName: "Dashboard",
+        icon: DashboardIcon,
+        route: '/reportes'
+    },
     {
         optionName: "Usuarios",
         icon: ManageAccountsIcon,
