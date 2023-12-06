@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Typography, Box, Button } from '@mui/material';
 import TextAvatar from '../../components/TextAvatar';
 import { useRouter } from 'next/navigation';
@@ -16,6 +16,40 @@ function Profile() {
 	const [editModeCorreo, setEditModeCorreo] = useState(false);
 	const [editModeNombre, setEditModeNombre] = useState(false);
 	const userIdToDelete = userData?.id;
+	const [selectedFile, setSelectedFile] = useState(null);
+	const inputFileRef = useRef(null);
+
+	const handleImageUpload = (event) => {
+		const file = event.target.files[0];
+		if (file) {
+			setSelectedFile(file);
+			handleUpload();
+		}
+	};
+
+	const handleUpload = async () => {
+		try {
+			const formData = new FormData();
+			formData.append('image', selectedFile);
+
+			const response = await axiosInterceptorInstance.post(`${ENDPOINTS.uploadProfileImage}`, formData, {
+				headers: {
+					'Content-Type': 'multipart/form-data',
+				},
+			});
+
+			const imageId = response.data.imageId; // Ajusta esto según la estructura de tu respuesta
+
+			// Aquí puedes realizar acciones adicionales, como actualizar la URL de la imagen en el estado.
+			// setImageUrl(imageId);
+
+			// También puedes incluir la lógica para guardar la información en MySQL.
+			// Por ejemplo, podrías llamar a otra función que realice la inserción en la base de datos.
+
+		} catch (error) {
+			console.error('Error al subir la imagen', error);
+		}
+	};
 
 	useEffect(() => {
 		axiosInterceptorInstance.get('/user').then((res) => {
@@ -27,8 +61,8 @@ function Profile() {
 
 	const redirectToVerifyEmail = () => {
 		router.push('/verifyEmail');
-    }
-  
+	}
+
 	const handleCloseDialog = () => {
 		setOpenDialog(false);
 		setText('');
@@ -90,6 +124,10 @@ function Profile() {
 					<AlertDialogDelete handleClose={handleCloseDialog} handleConfirm={handleConfirm} openDialog={openDialog} text={text} />
 					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
 						Eliminar cuenta
+					</Button>
+					<input type="file" accept="image/*" style={{ display: 'none' }} onChange={handleImageUpload} ref={inputFileRef} />
+					<Button variant="contained" onClick={() => inputFileRef.current.click()} sx={{ backgroundColor: '#42A5F5', '&:hover': { backgroundColor: '#1E88E5' }, marginTop: "2rem" }}>
+						Subir imagen
 					</Button>
 				</>
 			)

@@ -1,0 +1,87 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\ProfileImage;
+
+class ProfileImageController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+        $image = $request->file('image');
+        $imageData = file_get_contents($image->path());
+        $newImage = ProfileImage::create(['image_data' => $imageData]);
+        $imageId = $newImage->id;
+    
+        return response()->json(['imageId' => $imageId]);
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        try {
+            $image = ProfileImage::find($id);
+    
+            if (!$image) {
+                abort(404);
+            }
+    
+            return response()->make($image->image_data, 200, [
+                'Content-Type' => 'image/png',
+                'Content-Disposition' => 'inline; filename="' . $image->filename . '"',
+            ]);
+        } catch (\Exception $e) {
+            \Log::error('Error al mostrar la imagen: ' . $e->getMessage());
+    
+            return response()->json(['error' => 'Error al mostrar la imagen'], 500);
+        }
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        //
+    }
+}

@@ -10,6 +10,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DiscountController;
 use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\VerificationController;
+use App\Http\Controllers\ProfileImageController;
 
 /*
 |--------------------------------------------------------------------------
@@ -80,4 +81,8 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::get('/resend-email', [VerificationController::class, 'resend'])->name('verification.resend');
 });
 
+Route::controller(DiscountController::class) -> group(function(){
+    Route::post('/upload-profile-image','store');
+    Route::get('/profile-image/{id}','show');
+});
 
