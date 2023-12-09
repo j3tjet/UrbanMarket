@@ -7,6 +7,8 @@ import MenuItem from '@mui/material/MenuItem';
 import { PRODUCT_SELECT_OPTIONS } from '@/app/constants/productSelectOptions';
 import ProductCard from '../../components/ProductCard';
 import { CartProvider } from "@/app/contexts/CartContext";
+import axiosInterceptorInstance from "@/app/axios/interceptor";
+import { ENDPOINTS } from "@/app/constants/endpoints";
 
 function ProductsCatalog() {
   const [products, setProducts] = useState([]);
