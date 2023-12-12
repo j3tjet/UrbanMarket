@@ -9,6 +9,7 @@ function ProductEdition() {
 
  const [product, setProduct] = useState({
   name: '',
+  code: '',
   description:'',
   price:'0',
   stock:'0',
