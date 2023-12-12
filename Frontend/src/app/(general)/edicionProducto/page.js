@@ -1,7 +1,7 @@
 "use client"
 import { Container, Typography, Paper, TextField, Button, Grid, Box, Select, MenuItem, InputLabel, Input, FormHelperText } from '@mui/material';
 import { useState,useEffect } from 'react';
-//import {registroProducto,productSchema} from '../constants/schemas/validacionProducto';
+//import {edicionProducto,productSchema} from '../constants/schemas/validacionProducto';
 //import { ENDPOINTS } from '../constants/endpoints';
 //import axiosInterceptorInstance from '../axios/interceptor';
 
