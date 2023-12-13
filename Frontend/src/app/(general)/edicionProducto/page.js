@@ -1,28 +1,29 @@
 "use client"
 import { Container, Typography, Paper, TextField, Button, Grid, Box, Select, MenuItem, InputLabel, Input, FormHelperText } from '@mui/material';
 import { useState,useEffect } from 'react';
-//import {edicionProducto,productSchema} from '../constants/schemas/validacionProducto';
-//import { ENDPOINTS } from '../constants/endpoints';
-//import axiosInterceptorInstance from '../axios/interceptor';
+import {edicionProducto} from '../../constants/schemas/validacionProducto';
+import { ENDPOINTS } from '../../constants/endpoints';
+import axiosInterceptorInstance from '../../axios/interceptor';
 
-function ProductEdition() {
-
+function ProductEdition(props) {
+const [Categories, setCategories] =useState([]);
  const [product, setProduct] = useState({
-  name: '',
-  code: '',
-  description:'',
-  price:'0',
-  stock:'0',
-  brand:'',
-  provider:'',
+  name: 'Helado',
+  code: '1234',
+  description:'Helados de leche',
+  price:'13',
+  stock:'5',
+  brand:'Delizia',
+  provider:'Industria Delizia',
   image:'',
-  category_id:0,
+  category_id:1,
   updated_at:"2023-10-30",
   created_at:"2023-10-30",
  });
 
  const errorValues = {
   name: false,
+  code: '',
   description:false,
   price:false,
   stock:false,
@@ -35,35 +36,47 @@ function ProductEdition() {
  }
 
  const [error, setError] = useState(errorValues);
+ 
+ useEffect(() => {
+  setProduct(props)
+  const getCategories = async () => {
+    try {
+        const response = await axiosInterceptorInstance.get(
+          ENDPOINTS.getCategories
+        );
+        setCategories(response.data);
+        console.log(response.data);
+    } catch (error) {
+      console.error("Error al obtener las categorias:", error);
+    }
+  };
+  getCategories()
+}, []);
+
 
  const handleChange = (e) => {
   const { name, value, files } = e.target;
 
  // Si es un campo de archivo, actualiza la imagenProducto
   if (name === 'image') {
-   const file = e.target.files[0];
-   const reader = new FileReader();
-
-   reader.onload = function () {
-    const base64String = reader.result.split(",")[1];
-
-    setProduct((prevProducto) => ({
-    ...prevProducto,
-     [name]: base64String,
+    setProduct((prevCategory) => ({
+      ...prevCategory,
+      image: files[0],
     }));
-   };
-
-   reader.readAsDataURL(file);
   } else {
-
-   //validateField(e.target.image,e.target.value);
-   setProduct((prevProducto) => ({ ...prevProducto, [name]: value }));
+    validateField('name',product.name);
+    validateField('price',product.price);
+    validateField('stock',product.stock);
+    validateField('description',product.description);
+    validateField('brand',product.brand);
+    //validateField(e.target.image,e.target.value);
+    setProduct((prevProducto) => ({ ...prevProducto, [name]: value }));
   }
  };
 
  const validateField = async (fieldName, value) => {
   try {
-   await registroProducto.validateAt(fieldName, { [fieldName]: value });
+   await edicionProducto.validateAt(fieldName, { [fieldName]: value });
    setError((prevError) => ({ ...prevError, [fieldName]: false, [fieldName + 'Message']: '' }));
   } catch (err) {
    setError((prevError) => ({ ...prevError, [fieldName]: true, [fieldName + 'Message']: err.message }));
@@ -86,24 +99,32 @@ function ProductEdition() {
   // Aquí puedes realizar la lógica para enviar los datos del producto al servidor
   console.log('Datos del nuevo producto:', product);
   // También puedes agregar aquí la lógica para redirigir a la página de detalles del producto, etc.
-  validateField('name',product.name);
-  validateField('price',product.price);
-  validateField('stock',product.stock);
-  validateField('description',product.description);
-  validateField('description',product.brand);
 
-  if (!(!error.name || !error.description || !error.price || !error.stock || !error.brand || !error.category_id /*!error.image */) ){
-    axiosInterceptorInstance.post(ENDPOINTS.registerProduct, 
-      {name: product.name,
-      description: product.description,
-      price: product.price,
-      stock:product.stock,
-      brand:product.brand,
-      provider:product.provider,
-      image:"imagen",
-      category_id:product.category_id,
-      updated_at:"2023-10-30",
-      created_at:"2023-10-30"}
+  console.log('validacion nombre: ', error.name );
+  console.log('validacion descripcion: ', error.description );
+  console.log('validacion precio: ', error.price );
+  console.log('validacion stock', error.stock);
+  console.log('validacion marca' , error.brand);
+  console.log('validacion categoria' , error.category_id);
+
+  console.log("validacion final: " , ((!error.name || !error.description || !error.price || !error.stock || !error.brand) && handleSave() /*!error.image */));
+
+  if ((!error.name || !error.description || !error.price || !error.stock || !error.brand) && handleSave() /*!error.image */){
+    console.log("estoy entrando")
+    const formData = new FormData();
+    console.log ("formData");
+    formData.append('name', product.name);
+    formData.append('code', product.code);
+    formData.append('description', product.description);
+    formData.append('price', product.price);
+    formData.append('stock', product.stock);
+    formData.append('brand', product.brand);
+    formData.append('provider', product.provider);
+    formData.append('image', product.image);
+    formData.append('category_id', 1);
+    console.log (formData.get('name'));
+    axiosInterceptorInstance.post(ENDPOINTS.editProduct,
+      formData
       )
     .then(() => {
       alert("Producto editado exitosamente")
@@ -189,12 +210,15 @@ return (
                 fullWidth
                 value={product.category_id}
                 onChange={handleChange}
+                error={error.category_id}
+                helperText = {error.category_idMessage}
                 label="Categoría"
                 sx={{ marginBottom: 0 }}
               >
-                <MenuItem value="1">Electrónica</MenuItem>
-                <MenuItem value="2">Ropa</MenuItem>
-                <MenuItem value="3">Hogar</MenuItem>
+                {
+                  Categories.map((category)=>
+                  <MenuItem value={category.id}>{category.name}</MenuItem>)
+                }
               </Select> 
 
               </Grid>
