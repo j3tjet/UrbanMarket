@@ -21,7 +21,7 @@ const ShoppingCart = ({ onQuantityChange }) => {
     };
 
     const handleBackToHome = () => {
-        window.location.href = '/reportes/usuariosRegistrados';
+        window.location.href = '/catalogoProductos';
     };
 
     const handleInvoice = () => {
