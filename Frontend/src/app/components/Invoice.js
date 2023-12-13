@@ -1,4 +1,5 @@
 'use client'
+import { useEffect } from 'react';
 import { useMemo } from 'react';
 import { useCart } from '../contexts/CartContext';
 import { useUser } from '../contexts/UserContext';
@@ -6,7 +7,20 @@ import { Paper, Table, TableBody, TableCell, TableContainer, Button, TableHead, 
 
 const Invoice = () => {
   const { cartItems } = useCart();
-  const { userInfo } = useUser();
+  const { userInfo, updateUserInfo } = useUser();
+
+  useEffect(() => {
+    const userString = localStorage.getItem('user');
+    if (userString) {
+      const userObject = JSON.parse(userString);
+      const userData = userObject.user;
+      updateUserInfo({
+        name: userData.name,
+        email: userData.email,
+        address: userData.address,
+      });
+    }
+  }, [updateUserInfo]);
 
   const totalAmount = useMemo(() => {
     return cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
@@ -65,7 +79,9 @@ const Invoice = () => {
       <div style={styles.section}>
         <div style={styles.bold}>Información de facturación:</div>
         <div>{userInfo.name}</div>
+        <div>{userInfo.email}</div>
         <div>{userInfo.address}</div>
+        
       </div>
       <TableContainer component={Paper} style={styles.table}>
         <Table>

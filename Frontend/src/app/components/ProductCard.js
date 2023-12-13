@@ -19,7 +19,7 @@ function transformProduct(item) {
         provider: item.provider,
         image: item.image,
         categoryId: item.category_id,
-        quantity: 10,
+        quantity: item.stock,
         discout: discount
     };
 }
