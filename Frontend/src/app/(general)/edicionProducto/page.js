@@ -6,21 +6,9 @@ import { ENDPOINTS } from '../../constants/endpoints';
 import axiosInterceptorInstance from '../../axios/interceptor';
 
 function ProductEdition(props) {
+  const id = 1;
 const [Categories, setCategories] =useState([]);
- const [product, setProduct] = useState({
-  name: 'Helado',
-  code: '1234',
-  description:'Helados de leche',
-  price:'13',
-  stock:'5',
-  brand:'Delizia',
-  provider:'Industria Delizia',
-  image:'',
-  category_id:1,
-  updated_at:"2023-10-30",
-  created_at:"2023-10-30",
- });
-
+ const [product, setProduct] = useState({ });
  const errorValues = {
   name: false,
   code: '',
@@ -38,7 +26,14 @@ const [Categories, setCategories] =useState([]);
  const [error, setError] = useState(errorValues);
  
  useEffect(() => {
-  setProduct(props)
+  const getData = async () => {
+    try {
+      const response = await axiosInterceptorInstance.get(`${ENDPOINTS.getProductP}${id}`);
+      setProduct(response.data);
+    } catch (error) {
+      console.error('Error al obtener datos:', error);
+    }
+  };
   const getCategories = async () => {
     try {
         const response = await axiosInterceptorInstance.get(
@@ -51,6 +46,7 @@ const [Categories, setCategories] =useState([]);
     }
   };
   getCategories()
+  getData()
 }, []);
 
 
