@@ -30,7 +30,7 @@ function ProductsCatalog() {
 
 return (
   <CartProvider>
-  <Grid container spacing={3} sx={{ width: '70%', margin: 'auto', marginTop: 12 }}>
+  <Grid container spacing={3} sx={{ width: '70%', margin: 'auto', marginTop: 12}}>
     <Grid item xs={12}>
       <TextField 
         label="Productos" 

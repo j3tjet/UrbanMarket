@@ -54,7 +54,7 @@ const ProductCard = ({ product }) => {
   };
 
   return (
-    <Card sx={{ position: 'relative' }}>
+    <Card sx={{ width:"30%", position: 'relative', marginX:1, marginY:1}}>
       <CardMedia
         component="img"
         height="200"
