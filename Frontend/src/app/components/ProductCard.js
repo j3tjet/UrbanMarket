@@ -3,10 +3,10 @@ import { Card, CardMedia, CardContent, Typography, Button, Box, Stack } from '@m
 import { useCart } from '../contexts/CartContext';
 
 function transformProduct(item) {
-    let discount = 0;
-    if (item.promotions && item.promotions.length > 0) {
-        discount = parseFloat(item.promotions[0].discount.value);
-    }
+    //let discount = 0;
+    //if (item.promotions && item.promotions.length > 0) {
+    //    discount = parseFloat(item.promotions[0].discount.value);
+    //}
 
     return {
         id: item.id,
@@ -20,7 +20,7 @@ function transformProduct(item) {
         image: item.image,
         categoryId: item.category_id,
         quantity: item.stock,
-        discout: discount
+        discout: item.promotions,
     };
 }
 
