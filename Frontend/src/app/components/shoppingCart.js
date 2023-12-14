@@ -49,13 +49,14 @@ const ShoppingCart = ({ onQuantityChange }) => {
         return roundedTotal;
     };
     const totalDiscount = () => {
-        let totalPrice = 0;
+        // let totalPrice = 0;
     
-        cartItems.forEach(item => {
-            totalPrice += (item.price * (item.discout/100))*item.quantity;
-        });
-        const roundedTotal = Number(totalPrice.toFixed(2));        
-        return roundedTotal;
+        // cartItems.forEach(item => {
+        //     totalPrice += (item.price * (item.discout/100))*item.quantity;
+        // });
+        // const roundedTotal = Number(totalPrice.toFixed(2));        
+        // return roundedTotal;
+        return 0;
     };
     const getTotalBuy = () => {    
         const roundedTotal = Number((totalmount()-totalDiscount()).toFixed(2));        
@@ -127,7 +128,7 @@ const ShoppingCart = ({ onQuantityChange }) => {
                                     <Grid item xs={4} container justifyContent="center">
                                         <Box>
                                             <Typography>{'$ '}{item.price}</Typography>
-                                            <Typography>{'Descuento:% '}{item.discout}</Typography>  
+                                            {/* <Typography>{'Descuento:% '}{item.discout}</Typography>   */}
 
                                         </Box>        
                                         
