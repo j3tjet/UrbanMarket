@@ -43,6 +43,10 @@ Route::get ('/hello', [HelloController::class, 'hello']);
  
 Route::post('/agregar-stock',[InventoryController::class, "store"]);
 
+Route::controller(OrdersController::class) -> group(function(){
+    Route::get('/points/{id}','getPoints');
+});
+
 
 Route::controller(DiscountController::class)->group(function () {
     Route::get('/discounts', 'index');
