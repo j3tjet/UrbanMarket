@@ -10,6 +10,9 @@ const CartContext = createContext({
     clearShippingItems: () => {},
     clearCart: () => {},
     itemCount: 0,
+    couponCode: '',
+    setCouponCode: () => {},
+    applyCoupon: () => {},
 });
 
 export const useCart = () => useContext(CartContext);
@@ -17,6 +20,8 @@ export const useCart = () => useContext(CartContext);
 export const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState([]);
     const [shippingItems, setShippingItems] = useState([]);
+    const [couponCode, setCouponCode] = useState('');
+    
     useEffect(() => {
         const localData = localStorage.getItem('cartItems');
         const localShippingData = localStorage.getItem('shippingItems');
@@ -31,6 +36,32 @@ export const CartProvider = ({ children }) => {
     const itemCount = useMemo(() => {
         return cartItems.reduce((total, item) => total + item.quantity, 0);
     }, [cartItems]);
+
+    const applyCoupon = () => {
+        let isCouponApplied = false;
+    
+        setCartItems((prevItems) => {
+            return prevItems.map(item => {
+                const discount = item.discout.find(d => d.discount.code === couponCode);
+                if (discount) {
+                    isCouponApplied = true;
+                    const discountAmount = parseFloat(discount.discount.value);
+                    const newPrice = Math.max(item.price - discountAmount, 0);
+                    return { ...item, price: newPrice };
+                }
+                return item;
+            });
+        });
+    
+        if (isCouponApplied) {
+            alert('Cupón aplicado con éxito.');
+        } else {
+            alert('Cupón no válido.');
+        }
+    
+        setCouponCode('');
+    };
+    
 
     const addToCart = (product) => {
         setCartItems((prevItems) => {
@@ -75,7 +106,6 @@ export const CartProvider = ({ children }) => {
     const clearCart = () => {
         setCartItems([]);
         localStorage.removeItem('cartItems');
-        alert("BORRADO");
     };
 
     const transferToShipping = () => {
@@ -104,7 +134,10 @@ export const CartProvider = ({ children }) => {
             transferToShipping,
             clearShippingItems,
             clearCart, 
-            itemCount
+            itemCount,
+            couponCode,
+            setCouponCode,
+            applyCoupon
         }}>
             {children}
         </CartContext.Provider>

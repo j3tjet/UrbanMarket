@@ -1,4 +1,6 @@
 import PropTypes from 'prop-types';
+import { TextField } from '@mui/material';
+import { useEffect, useState } from 'react';
 import { Paper, Card, Box, Grid, Typography, Container, Button, IconButton } from '@mui/material';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import DeleteSweepIcon from '@mui/icons-material/DeleteSweep';
@@ -8,9 +10,22 @@ import { useCart } from '../contexts/CartContext';
 import { UserProvider } from '../contexts/UserContext';
 import ProductoConEstado from './ProductWithStatus';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+import { Snackbar } from '@mui/material';
 
 const ShoppingCart = ({ onQuantityChange }) => {
-    const { shippingItems, cartItems, removeFromCart, clearCart, clearShippingItems } = useCart();
+    const { shippingItems, cartItems, removeFromCart, clearCart, clearShippingItems, couponCode, setCouponCode, applyCoupon} = useCart();
+    
+const [openSnackbar, setOpenSnackbar] = useState(false);
+const [snackbarMessage, setSnackbarMessage] = useState('');
+
+    const handleCouponChange = (event) => {
+        setCouponCode(event.target.value);
+    };
+
+    // const handleApplyCoupon = () => {
+    //     applyCoupon();
+    //     alert(couponMessage)
+    // };
 
     const handleRemoveProduct = (productId) => {
         removeFromCart(productId);
@@ -31,9 +46,6 @@ const ShoppingCart = ({ onQuantityChange }) => {
     const handleQR = () => {
         window.location.href = '/qr';
     };
-
-    const handleCupon = () => {
-    }
 
     const handleEnvios = () => {
         clearShippingItems();
@@ -198,6 +210,22 @@ const ShoppingCart = ({ onQuantityChange }) => {
                         Total de la compra: {'$'}{getTotalBuy()}
                     </Typography>
                     <Box sx={{ marginTop: 4 }}>
+                    <TextField
+                        label="Código del Cupón"
+                        variant="outlined"
+                        value={couponCode}
+                        onChange={handleCouponChange}
+                        fullWidth
+                        sx={{ mb: 2 }}
+                    />
+                    <Button
+                        variant="contained"
+                        onClick={applyCoupon}
+                        fullWidth
+                        sx={{ mb: 2, backgroundColor: '#16193b', color: 'white', ':hover': { backgroundColor: '#32569b' } }}
+                    >
+                        Aplicar Cupón
+                    </Button>
                     <Button 
                         variant="contained" onClick={handleInvoice} 
                         fullWidth
