@@ -15,6 +15,7 @@ import {
 import axiosInterceptorInstance from '@/app/axios/interceptor';
 import { ENDPOINTS } from '@/app/constants/endpoints';
 import { useRouter } from 'next/navigation';
+import * as yup from 'yup';
 
 function MiComponente() {
   const [discountData, setDiscountData] = React.useState(null);
@@ -43,19 +44,47 @@ function MiComponente() {
   
   const [selectedType, setSelectedType] = useState('');
 
-const handleTypeChange = (event) => {
-  const value = event.target.value;
-  setSelectedType(value);
-  setDiscountData((prevDiscountData) => ({
-    ...prevDiscountData,
-    type_discount: value === '%' ? 0 : 1,
-  }));
-};
+  const handleTypeChange = (event) => {
+    const value = event.target.value;
+    setSelectedType(value);
+    setDiscountData((prevDiscountData) => ({
+      ...prevDiscountData,
+      type_discount: value === '%' ? 0 : 1,
+    }));
+  };
 
+  const validationSchema = yup.object().shape({
+    name: yup.string().max(50, 'El nombre no debe exceder los 50 caracteres').required('El nombre es obligatorio'),
+    description: yup.string().max(200, 'La descripción no debe exceder los 200 caracteres').required('La descripción es obligatoria'),
+    value: yup.number().min(1, 'El valor debe ser mayor a 1').required('El valor es obligatorio'),
+    use_max: yup.number().min(2, 'El límite de usos debe ser mayor a 2').required('El límite de usos es obligatorio'),
+    date_start: yup.date().min(new Date(), 'La fecha de inicio no puede ser anterior a la fecha actual').required('La fecha de inicio es obligatoria'),
+    date_end: yup.date().min(yup.ref('date_start'), 'La fecha de fin no puede ser anterior a la fecha de inicio').required('La fecha de fin es obligatoria'),
+    cupon: yup.string().max(10, 'El código no debe exceder los 10 caracteres').required('El código es obligatorio'),
+  });
+  const [errors, setErrors] = useState({});
+
+  const validateForm = async () => {
+    try {
+      await validationSchema.validate(discountData, { abortEarly: false });
+      setErrors({});
+      if (discountData.name.length <= 50 || discountData.description.length <= 200) {
+        const id = discountData?.id;
+        updatePromotion(id);
+        handleSubmit();
+      }
+    } catch (error) {
+      const validationErrors = {};
+      error.inner.forEach((err) => {
+        validationErrors[err.path] = err.message;
+      });
+      setErrors(validationErrors);
+    }
+  };
+  
   const handleSubmit = (event) => {
     event.preventDefault();
-    const id = discountData?.id;
-    updatePromotion(id);
+    validateForm();
   };
 
   const handleFieldChange = (fieldName, value) => {
@@ -94,11 +123,16 @@ const handleTypeChange = (event) => {
               <Typography variant="subtitle1">Nombre:</Typography>
             </Grid>
             <Grid item xs={6}>
-              <TextField 
+            <TextField
               value={discountData?.name || ''}
               onChange={(event) => handleFieldChange('name', event.target.value)}
               required
-              fullWidth size="small" placeholder="Ingrese nombre"/>
+              fullWidth
+              size="small"
+              placeholder="Ingrese nombre"
+              error={!!errors.name}
+              helperText={errors.name}
+            />
             </Grid>
           </Grid>
 
@@ -115,6 +149,8 @@ const handleTypeChange = (event) => {
                     size="small"
                     placeholder="Ingrese cantidad"
                     type="number"
+                    error={!!errors.value}
+                    helperText={errors.value}
                 />
             </Grid>
             <Grid item xs={1.5}>
@@ -147,6 +183,11 @@ const handleTypeChange = (event) => {
                 InputLabelProps={{
                   shrink: true,
                 }}
+                inputProps={{
+                  min: new Date().toISOString().split('T')[0],
+                }}
+                error={!!errors.date_start}
+                helperText={errors.date_start}
               />
             </Grid>
             <Grid item xs={2}>
@@ -163,6 +204,11 @@ const handleTypeChange = (event) => {
                 InputLabelProps={{
                   shrink: true,
                 }}
+                inputProps={{
+                  min: discountData?.date_start || new Date().toISOString().split('T')[0],
+                }}
+                error={!!errors.date_end}
+                helperText={errors.date_end}
               />
             </Grid>
           </Grid>
@@ -174,16 +220,18 @@ const handleTypeChange = (event) => {
               <Typography variant="subtitle1">Descripción:</Typography>
             </Grid>
             <Grid item xs={6}>
-              <TextField
-                value={discountData?.description || ''}
-                onChange={(event) => handleFieldChange('description', event.target.value)}
-                required
-                fullWidth
-                size="small"
-                placeholder="Ingrese descripción"
-                multiline
-                rows={5}
-              />
+            <TextField
+              value={discountData?.description || ''}
+              onChange={(event) => handleFieldChange('description', event.target.value)}
+              required
+              fullWidth
+              size="small"
+              placeholder="Ingrese descripción"
+              multiline
+              rows={5}
+              error={!!errors.description}
+              helperText={errors.description}
+            />
             </Grid>
           </Grid>
 
@@ -200,6 +248,8 @@ const handleTypeChange = (event) => {
                 size="small"
                 placeholder="Ingrese límite"
                 type="number"
+                error={!!errors.use_max}
+                helperText={errors.use_max}
               />
             </Grid>
           </Grid>
@@ -251,6 +301,8 @@ const handleTypeChange = (event) => {
                   fullWidth
                   size="small"
                   placeholder="Ingrese código de cupón"
+                  error={!!errors.cupon}
+                  helperText={errors.cupon}
                 />
               </Grid>
             </Grid>
