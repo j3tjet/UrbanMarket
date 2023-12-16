@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, useMemo} from 'react';
+import { Snackbar } from '@mui/material';
 
 const CartContext = createContext({
     cartItems: [],
@@ -21,6 +22,10 @@ export const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState([]);
     const [shippingItems, setShippingItems] = useState([]);
     const [couponCode, setCouponCode] = useState('');
+    const [snackbar, setSnackbar] = useState({
+        open: false,
+        message: '',
+    });
     
     useEffect(() => {
         const localData = localStorage.getItem('cartItems');
@@ -54,14 +59,20 @@ export const CartProvider = ({ children }) => {
         });
     
         if (isCouponApplied) {
-            alert('Cupón aplicado con éxito.');
+            setSnackbar({ open: true, message: 'Cupón aplicado con éxito.' });
         } else {
-            alert('Cupón no válido.');
+            setSnackbar({ open: true, message: 'Cupón no válido.' });
         }
     
         setCouponCode('');
     };
     
+    const handleCloseSnackbar = (event, reason) => {
+        if (reason === 'clickaway') {
+            return;
+        }
+        setSnackbar({ ...snackbar, open: false });
+    };
 
     const addToCart = (product) => {
         setCartItems((prevItems) => {
@@ -140,6 +151,12 @@ export const CartProvider = ({ children }) => {
             applyCoupon
         }}>
             {children}
+            <Snackbar
+            open={snackbar.open}
+            autoHideDuration={6000}
+            onClose={handleCloseSnackbar}
+            message={snackbar.message}
+        />
         </CartContext.Provider>
     );
 };

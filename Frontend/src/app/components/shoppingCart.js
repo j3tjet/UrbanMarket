@@ -22,11 +22,6 @@ const [snackbarMessage, setSnackbarMessage] = useState('');
         setCouponCode(event.target.value);
     };
 
-    // const handleApplyCoupon = () => {
-    //     applyCoupon();
-    //     alert(couponMessage)
-    // };
-
     const handleRemoveProduct = (productId) => {
         removeFromCart(productId);
     };
@@ -61,13 +56,6 @@ const [snackbarMessage, setSnackbarMessage] = useState('');
         return roundedTotal;
     };
     const totalDiscount = () => {
-        // let totalPrice = 0;
-    
-        // cartItems.forEach(item => {
-        //     totalPrice += (item.price * (item.discout/100))*item.quantity;
-        // });
-        // const roundedTotal = Number(totalPrice.toFixed(2));        
-        // return roundedTotal;
         return 0;
     };
     const getTotalBuy = () => {    
