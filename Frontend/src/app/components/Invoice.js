@@ -22,14 +22,34 @@ const Invoice = () => {
     }
   }, [updateUserInfo]);
 
+  const calculateDiscountForItem = (item) => {
+    const currentDate = new Date();
+  
+    return item.discout.reduce((totalDiscount, discountDetail) => {
+      const { discount } = discountDetail;
+      if (new Date(discount.date_start) <= currentDate && currentDate <= new Date(discount.date_end)) {
+        switch(discount.type_discount) {
+          case 1:
+            return totalDiscount + parseFloat(discount.value);
+          default:
+            return totalDiscount;
+        }
+      }
+      return totalDiscount;
+    }, 0);
+  };
+
   const totalAmount = useMemo(() => {
     return cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
   }, [cartItems]);
 
   const totalDiscount = useMemo(() => {
-    return cartItems.reduce((total, item) => total + (item.price * item.quantity * item.discout / 100), 0);
+    return cartItems.reduce((total, item) => {
+      const discountAmount = calculateDiscountForItem(item);
+      return total + discountAmount;
+    }, 0);
   }, [cartItems]);
-
+  
   const handleCart = () => {
     window.location.href = '/cart';
   };
@@ -100,8 +120,10 @@ const Invoice = () => {
                 <TableCell style={styles.tableCell}>{item.quantity}</TableCell>
                 <TableCell style={styles.tableCell}>{item.name}</TableCell>
                 <TableCell style={styles.tableCell}>{`${item.price.toFixed(2)} $`}</TableCell>
-                <TableCell style={styles.tableCell}>{`${item.discout.toFixed(0)}%`}</TableCell>
-                <TableCell style={styles.tableCell}>{`${(item.price * item.quantity * (1 - item.discout / 100)).toFixed(2)} $`}</TableCell>
+                <TableCell style={styles.tableCell}> {`${calculateDiscountForItem(item).toFixed(2)} $`} </TableCell>
+                <TableCell style={styles.tableCell}>
+                  {`${(item.price * item.quantity - calculateDiscountForItem(item)).toFixed(2)} $`}
+                </TableCell>
               </TableRow>
             ))}
             <TableRow style={styles.totalsRow}>
