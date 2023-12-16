@@ -57,7 +57,7 @@ function MiComponente() {
     use_max: yup.number().min(2, 'El límite de usos debe ser mayor a 2').required('El límite de usos es obligatorio'),
     date_start: yup.date().min(new Date(), 'La fecha de inicio no puede ser anterior a la fecha actual').required('La fecha de inicio es obligatoria'),
     date_end: yup.date().min(yup.ref('date_start'), 'La fecha de fin no puede ser anterior a la fecha de inicio').required('La fecha de fin es obligatoria'),
-    cupon: yup.string().max(10, 'El código no debe exceder los 10 caracteres').required('El código es obligatorio'),
+    code: yup.string().max(10, 'El código no debe exceder los 10 caracteres').required('El código es obligatorio'),
   });
   const [errors, setErrors] = useState({});
 
@@ -299,8 +299,8 @@ function MiComponente() {
                   fullWidth
                   size="small"
                   placeholder="Ingrese código de cupón"
-                  error={!!errors.cupon}
-                  helperText={errors.cupon}
+                  error={!!errors.code}
+                  helperText={errors.code}
                 />
               </Grid>
             </Grid>
