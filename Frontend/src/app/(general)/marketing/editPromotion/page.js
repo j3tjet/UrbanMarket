@@ -33,7 +33,6 @@ function MiComponente() {
   },[]);
 
   const [mostrarCodigo, setMostrarCodigo] = useState(false);
-  const [tipoPromocion, setTipoPromocion] = React.useState(null);
 
   
   const handleTipoPromocionChange = (event) => {
@@ -41,8 +40,6 @@ function MiComponente() {
     setTipoPromocion(selectedValue);
     setMostrarCodigo(selectedValue === 'cupon');
   };
-  
-  const [selectedType, setSelectedType] = useState('');
 
   const handleTypeChange = (event) => {
     const value = event.target.value;
@@ -75,9 +72,10 @@ function MiComponente() {
       }
     } catch (error) {
       const validationErrors = {};
-      error.inner.forEach((err) => {
-        validationErrors[err.path] = err.message;
-      });
+      if (error && error.inner) {
+        error.inner.forEach((err) => {
+          validationErrors[err.path] = err.message;
+      });}
       setErrors(validationErrors);
     }
   };
