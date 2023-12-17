@@ -8,7 +8,7 @@ import axiosInterceptorInstance from "../axios/interceptor";
 
 const PagoQR = () => {
   const [idOrder, setIdOrder] = useState(0);
-  const [mail,setMail] = useState(null);
+  const [mail, setMail] = useState(null);
   const apiURL = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
   const { shippingItems, cartItems, transferToShipping } = useCart();
 
@@ -38,7 +38,12 @@ const PagoQR = () => {
       let productAmount = 0;
       const details = cart.map((item) => {
         const subtotal = item.quantity * item.price;
-        const discount = item.discout[0].discount.value;
+        if (Array.isArray(item.discout) && item.discout.length === 0) {
+          const discount = 0
+        } else {
+          const discount = item.discout[0].discount.value;
+        }
+
         totalPrice += subtotal;
         totalPrice -= discount;
         productAmount += item.quantity;
@@ -98,6 +103,7 @@ const PagoQR = () => {
               }
             }}
             variant="contained"
+            onClick={handleConfirmQR}
           >
             Cancelar
           </Button>
