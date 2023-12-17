@@ -4,8 +4,10 @@ import { useState,useEffect } from 'react';
 import {edicionProducto} from '../../constants/schemas/validacionProducto';
 import { ENDPOINTS } from '../../constants/endpoints';
 import axiosInterceptorInstance from '../../axios/interceptor';
-
+import { useRouter } from 'next/navigation';
 function ProductEdition  (props) {
+  const router = useRouter();
+  const [id,setId]=useState(0);
 const [Categories, setCategories] =useState([]);
  const [product, setProduct] = useState({ });
  const errorValues = {
@@ -26,10 +28,11 @@ const [Categories, setCategories] =useState([]);
  
  useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
-    const id = urlParams.get('id');
+    const id1 = urlParams.get('id');
+    setId(id1);
   const getData = async () => {
     try {
-      const response = await axiosInterceptorInstance.get(`${ENDPOINTS.getProductP}${id}`);
+      const response = await axiosInterceptorInstance.get(`${ENDPOINTS.getProductP}${id1}`);
       setProduct(response.data);
     } catch (error) {
       console.error('Error al obtener datos:', error);
@@ -309,7 +312,7 @@ return (
         </Grid>
 
      <Box sx={{ marginTop: 2, width: '100%', display: 'flex', justifyContent: 'space-around' }}>
-     <Button type="submit" variant="contained" sx={{backgroundColor: '#D33838', borderRadius: '15px',height: '50px', width: '200px', '&:hover': {
+     <Button variant="contained" sx={{backgroundColor: '#D33838', borderRadius: '15px',height: '50px', width: '200px', '&:hover': {
         backgroundColor: '#1976D2', // Cambia al color que desees al pasar el mouse
        }, }} >
        Cancelar
