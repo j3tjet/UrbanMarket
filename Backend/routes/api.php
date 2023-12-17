@@ -93,8 +93,8 @@ Route::get('/categories', [CategoryController::class, 'index']);
 Route::get ('/product/{id}', [ProductController::class, 'show']);
 Route::get ('/products', [ProductController::class, 'index']);
 Route::get('/products/{rowsPerPage}', [ProductController::class, 'getProducts']);
-Route::get('/products/{id}', [ProductController::class, 'getproduct']);
-Route::put('/products/{id}',[ProductController::class, 'edit']);
+Route::get('/productos/{id}', [ProductController::class, 'getproduct']);
+Route::put('/productos/{id}',[ProductController::class, 'edit']);
 
 
 Route::middleware('auth:sanctum')->group(function(){

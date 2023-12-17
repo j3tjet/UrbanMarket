@@ -6,7 +6,6 @@ import { ENDPOINTS } from '../../constants/endpoints';
 import axiosInterceptorInstance from '../../axios/interceptor';
 
 function ProductEdition  (props) {
-  const id = 1;
 const [Categories, setCategories] =useState([]);
  const [product, setProduct] = useState({ });
  const errorValues = {
@@ -26,6 +25,8 @@ const [Categories, setCategories] =useState([]);
  const [error, setError] = useState(errorValues);
  
  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const id = urlParams.get('id');
   const getData = async () => {
     try {
       const response = await axiosInterceptorInstance.get(`${ENDPOINTS.getProductP}${id}`);
