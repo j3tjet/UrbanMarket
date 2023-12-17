@@ -25,18 +25,21 @@ const Invoice = () => {
   const calculateDiscountForItem = (item) => {
     const currentDate = new Date();
     return item.discout.reduce((totalDiscount, discountDetail) => {
-      const { discount } = discountDetail;
-      if (new Date(discount.date_start) <= currentDate && currentDate <= new Date(discount.date_end)) {
-        switch(discount.type_discount) {
-          case 1:
-            return totalDiscount + parseFloat(discount.value);
-          default:
-            return totalDiscount;
+        const { discount } = discountDetail;
+        if (discount.discount === 1 && new Date(discount.date_start) <= currentDate && currentDate <= new Date(discount.date_end)) {
+            const discountValue = parseFloat(discount.value);
+            switch(discount.type_discount) {
+                case 1: // Porcentaje
+                    return totalDiscount + (discountValue * item.price / 100);
+                case 0: // Valor fijo
+                    return totalDiscount + discountValue;
+                default:
+                    return totalDiscount;
+            }
         }
-      }
-      return totalDiscount;
+        return totalDiscount;
     }, 0);
-  };
+};
 
   const totalAmount = useMemo(() => {
     return cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
@@ -118,20 +121,20 @@ const Invoice = () => {
               <TableRow key={index}>
                 <TableCell style={styles.tableCell}>{item.quantity}</TableCell>
                 <TableCell style={styles.tableCell}>{item.name}</TableCell>
-                <TableCell style={styles.tableCell}>{`${item.price.toFixed(2)} $`}</TableCell>
-                <TableCell style={styles.tableCell}> {`${calculateDiscountForItem(item).toFixed(2)} $`} </TableCell>
+                <TableCell style={styles.tableCell}>{`${item.price.toFixed(2)} Bs`}</TableCell>
+                <TableCell style={styles.tableCell}> {`${calculateDiscountForItem(item).toFixed(2)} Bs`} </TableCell>
                 <TableCell style={styles.tableCell}>
-                  {`${(item.price * item.quantity - calculateDiscountForItem(item)).toFixed(2)} $`}
+                  {`${(item.price * item.quantity - calculateDiscountForItem(item)).toFixed(2)} Bs`}
                 </TableCell>
               </TableRow>
             ))}
             <TableRow style={styles.totalsRow}>
               <TableCell colSpan={4} style={styles.tableCell}>Total Descuentos</TableCell>
-              <TableCell style={styles.tableCell}>{`${totalDiscount.toFixed(2)} $`}</TableCell>
+              <TableCell style={styles.tableCell}>{`${totalDiscount.toFixed(2)} Bs`}</TableCell>
             </TableRow>
             <TableRow style={styles.totalsRow}>
               <TableCell colSpan={4} style={styles.tableCell}>Total Final</TableCell>
-              <TableCell style={styles.tableCell}>{`${totalPrice.toFixed(2)} $`}</TableCell>
+              <TableCell style={styles.tableCell}>{`${totalPrice.toFixed(2)} Bs`}</TableCell>
             </TableRow>
           </TableBody>
         </Table>

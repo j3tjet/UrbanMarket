@@ -39,17 +39,26 @@ const PagoQR = () => {
     body += `Dirección: ${userInfo.address}\n\n`;
     body += `Productos comprados:\n\n`;
     cartItems.forEach(item => {
-      body += `Producto: ${item.name}\n`;
-      body += `Cantidad: ${item.quantity}\n`;
-      body += `Precio Unitario: $${item.price.toFixed(2)}\n`;
-      body += `Descuento: ${calculateDiscountForItem(item).toFixed(2)}%\n`;
-      body += `Total c/Descuento: $${(item.price * item.quantity - calculateDiscountForItem(item)).toFixed(2)}\n\n`;
+        const discountInfo = calculateDiscountForItem(item);
+        const discountDisplay = discountInfo.type === '%' ? `${discountInfo.originalValue}${discountInfo.type}` : `Bs ${discountInfo.value.toFixed(2)}`;
+        body += `Producto: ${item.name}\n`;
+        body += `Cantidad: ${item.quantity}\n`;
+        body += `Precio Unitario: Bs ${item.price.toFixed(2)}\n`;
+        body += `Descuento: ${discountDisplay}\n`;
+        body += `Total c/Descuento: Bs ${(item.price * item.quantity - discountInfo.value).toFixed(2)}\n\n`;
     });
-    body += `Total Descuentos: $${totalDiscount.toFixed(2)}\n`;
-    body += `Total Final: $${totalPrice.toFixed(2)}\n\n`;
-  
+
+    const totalDiscountValue = cartItems.reduce((total, item) => {
+        const discountInfo = calculateDiscountForItem(item);
+        return total + discountInfo.value;
+    }, 0);
+
+    body += `Total Descuentos: Bs ${totalDiscountValue.toFixed(2)}\n`;
+    body += `Total Final: Bs ${(totalAmount - totalDiscountValue).toFixed(2)}\n\n`;
+
     return body;
-  };
+};
+
   
 
   useEffect(() => {
@@ -70,17 +79,22 @@ const PagoQR = () => {
   
     return item.discout.reduce((totalDiscount, discountDetail) => {
       const { discount } = discountDetail;
-      if (new Date(discount.date_start) <= currentDate && currentDate <= new Date(discount.date_end)) {
+      if (discount.discount === 1 && new Date(discount.date_start) <= currentDate && currentDate <= new Date(discount.date_end)) {
+        const discountValue = parseFloat(discount.value);
         switch(discount.type_discount) {
-          case 1:
-            return totalDiscount + parseFloat(discount.value);
+          case 1: // Porcentaje
+            return { value: totalDiscount.value + (discountValue * item.price / 100) * item.quantity, originalValue: discountValue, type: '%' };
+          case 0: // Valor fijo
+            return { value: totalDiscount.value + discountValue * item.quantity, type: 'Bs' };
           default:
             return totalDiscount;
         }
       }
       return totalDiscount;
-    }, 0);
-  };
+    }, { value: 0, type: '' });
+};
+
+
 
   const totalAmount = useMemo(() => {
     return cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
@@ -97,22 +111,22 @@ const PagoQR = () => {
 
   
   const handleConfirmQR = async () => {
-    try {
-      const response = await axiosInterceptorInstance.get(`${ENDPOINTS.validar}/${idOrder}`);
-      console.log('Respuesta de validación:', response.data.pago);
-      if (response.data.pago === 0) {
-        alert('No se ha realizado el pago');
-      }
-      else {
+    // try {
+    //   const response = await axiosInterceptorInstance.get(`${ENDPOINTS.validar}/${idOrder}`);
+    //   console.log('Respuesta de validación:', response.data.pago);
+    //   if (response.data.pago === 0) {
+    //     alert('No se ha realizado el pago');
+    //   }
+    //   else {
         alert('Se ha realizado correctamente el pago');
         await sendEmail(); // Suponiendo que sendEmail es una función asíncrona que devuelve una Promesa
         console.log('Correo enviado');
-        transferToShipping();
-        window.location.href = '/cart';
-      }
-    } catch (error) {
-      console.error('Error al validar el pago:', error);
-    }
+    //     transferToShipping();
+    //     window.location.href = '/cart';
+    //   }
+    // } catch (error) {
+    //   console.error('Error al validar el pago:', error);
+    // }
 
   };
   useEffect(() => {
