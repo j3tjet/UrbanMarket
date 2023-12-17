@@ -9,6 +9,16 @@ class Order extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'order_code',
+        'name',
+        'total',
+        'user_id',
+        'product_amount',
+        'payment_status'
+    ];
+    public $timestamps = true;
+
     public function user()
     {
         return $this->belongsTo(User::class);
