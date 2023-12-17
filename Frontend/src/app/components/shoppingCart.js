@@ -61,6 +61,13 @@ const ShoppingCart = ({ onQuantityChange }) => {
         return roundedTotal;
     };
 
+    const calculateTotalDiscountForItem = (item) => {
+        if (!item.discout) return 0;
+    
+        return item.discout.reduce((total, discountDetail) => {
+            if (discountDetail.discount.discount !== 1) return total;
+    
+            const discountValue = parseFloat(discountDetail.discount.value);
             return discountDetail.discount.type_discount === 1 
                 ? total + (discountValue * item.price / 100) * item.quantity
                 : total + discountValue * item.quantity;
