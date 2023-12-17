@@ -5,7 +5,7 @@ import {edicionProducto} from '../../constants/schemas/validacionProducto';
 import { ENDPOINTS } from '../../constants/endpoints';
 import axiosInterceptorInstance from '../../axios/interceptor';
 
-function ProductEdition(props) {
+function ProductEdition  (props) {
   const id = 1;
 const [Categories, setCategories] =useState([]);
  const [product, setProduct] = useState({ });
@@ -50,25 +50,36 @@ const [Categories, setCategories] =useState([]);
 }, []);
 
 
- const handleChange = (e) => {
+const handleChange = (e) => {
   const { name, value, files } = e.target;
 
- // Si es un campo de archivo, actualiza la imagenProducto
+  // Si es un campo de archivo, actualiza la imagenProducto
+  console.log('Nombre del campo:', name);
+  console.log('Valor actualizado:', value);
+
   if (name === 'image') {
+    console.log('Cambio en la imagen:', files[0]);
     setProduct((prevCategory) => ({
       ...prevCategory,
       image: files[0],
     }));
   } else {
-    validateField('name',product.name);
-    validateField('price',product.price);
-    validateField('stock',product.stock);
-    validateField('description',product.description);
-    validateField('brand',product.brand);
-    //validateField(e.target.image,e.target.value);
-    setProduct((prevProducto) => ({ ...prevProducto, [name]: value }));
+
+    console.log('Campo diferente de imagen:', name);
+    console.log('Producto actual antes de la actualización:', product);
+    // Utiliza el valor actualizado que estás recibiendo como parámetro en validateField
+    validateField(name, value);
+    console.log('Producto actualizado:', {
+      ...product,
+      [name]: value,
+    });
+
+    setProduct((prevProducto) => ({
+      ...prevProducto,
+      [name]: value,
+    }));
   }
- };
+};
 
  const validateField = async (fieldName, value) => {
   try {
@@ -87,10 +98,11 @@ const [Categories, setCategories] =useState([]);
    alert('Todos los campos requeridos deben estar llenos');
    return;
   }
+  return true;
  }
 
 
- const handleSubmit = (e) => {
+ const handleSubmit = async (e) => {
   e.preventDefault();
   // Aquí puedes realizar la lógica para enviar los datos del producto al servidor
   console.log('Datos del nuevo producto:', product);
@@ -118,15 +130,19 @@ const [Categories, setCategories] =useState([]);
     formData.append('provider', product.provider);
     formData.append('image', product.image);
     formData.append('category_id', 1);
-    console.log (formData.get('name'));
-    axiosInterceptorInstance.post(ENDPOINTS.editProduct,
-      formData
+    console.log (formData);
+    console.log("Datos del formulario antes de la solicitud:", product);
+    await axiosInterceptorInstance.put(`${ENDPOINTS.editProduct}${id}`,
+      product
       )
     .then(() => {
       alert("Producto editado exitosamente")
     })
+    .catch((error) => {
+    console.error('Error al enviar los datos al servidor:', error);
+  
+    })
   }
-
 
 };
 
@@ -149,11 +165,13 @@ return (
                 value={product.name}
                 onChange={(e) =>{
                   handleChange(e);
-                  validateField(e);
+                  validateField('name', e.target.value);
                 }}
                 error = {error.name}
                 helperText = {error.nameMessage}
-                sx={{ marginBottom: 0 }}
+                InputLabelProps={{
+                  shrink: true, 
+                }}
 
 
                 />
@@ -170,7 +188,9 @@ return (
                 }}
                 error = {error.price}
                 helperText = {error.priceMessage}
-                sx={{ marginBottom: 0 }}
+                InputLabelProps={{
+                  shrink: true, 
+                }}
               /> 
               <TextField
                 label="Marca de producto"
@@ -185,7 +205,9 @@ return (
                 }}
                 error = {error.brand}
                 helperText = {error.brandMessage}
-                sx={{ marginBottom: 0 }}
+                InputLabelProps={{
+                  shrink: true, 
+                }}
               />
                <TextField
                 label="Proveedor"
@@ -195,7 +217,9 @@ return (
                 variant="outlined"
                 value={product.provider}
                 onChange={handleChange}
-                sx={{ marginBottom: 0 }}
+                InputLabelProps={{
+                  shrink: true, 
+                }}
               />
 
               <InputLabel id="categoria-label">Categoría</InputLabel>
@@ -210,6 +234,9 @@ return (
                 helperText = {error.category_idMessage}
                 label="Categoría"
                 sx={{ marginBottom: 0 }}
+                InputLabelProps={{
+                  shrink: true,
+                }}
               >
                 {
                   Categories.map((category)=>
@@ -251,7 +278,9 @@ return (
                 }}
                 error = {error.stock}
                 helperText = {error.stockMessage}
-                sx={{ marginBottom: 0 }}
+                InputLabelProps={{
+                  shrink: true, 
+                }}
               />
             </Grid>
 
@@ -271,7 +300,9 @@ return (
             }}
             error = {error.description}
             helperText = {error.descriptionMessage}
-            sx={{ marginTop: 0.5 }}
+            InputLabelProps={{
+              shrink: true, 
+            }}
           />
         </Grid>
         </Grid>
@@ -282,7 +313,7 @@ return (
        }, }} >
        Cancelar
      </Button>
-     <Button type="submit" onClick={handleSave} variant="contained" sx={{backgroundColor: '#6788C3' , borderRadius: '15px',height: '50px', width: '200px', '&:hover': {
+     <Button type="submit" onClick={handleSubmit} variant="contained" sx={{backgroundColor: '#6788C3' , borderRadius: '15px',height: '50px', width: '200px', '&:hover': {
         backgroundColor: '#32569B', // Cambia al color que desees al pasar el mouse
         }, }} >
         Editar

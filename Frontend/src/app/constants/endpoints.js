@@ -27,7 +27,7 @@ export const ENDPOINTS = {
     getCategories: '/categories',
     getProduct: '/product/',
     getProductP: '/products/',
-    editProduct: '/products',
+    editProduct: '/products/',
     emailVerification: '/verify-email',
     emailResend: '/resend-email',
     discounts:'/discounts',
