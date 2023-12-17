@@ -145,7 +145,7 @@ const PagoQR = () => {
         const subtotal = item.quantity * item.price;
         let discount = 0
         if (!(Array.isArray(item.discout) && item.discout.length === 0)) {
-          discount = item.discout[0].discount.value;
+          item.discout[0].discount.type_discount==0? discount = item.discout[0].discount.value:discount =(item.price*item.discout[0].discount.value)/100;
         }
 
         totalPrice += subtotal;
