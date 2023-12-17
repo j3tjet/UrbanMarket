@@ -44,9 +44,8 @@ export const CartProvider = ({ children }) => {
 
     const applyCoupon = () => {
         let isCouponApplied = false;
-    
         setCartItems((prevItems) => {
-            return prevItems.map(item => {
+            const newItems = prevItems.map(item => {
                 const discount = item.discout.find(d => d.discount.code === couponCode);
                 if (discount) {
                     isCouponApplied = true;
@@ -56,16 +55,19 @@ export const CartProvider = ({ children }) => {
                 }
                 return item;
             });
+            if (isCouponApplied) {
+                localStorage.setItem('cartItems', JSON.stringify(newItems));
+            }
+            return newItems;
         });
-    
         if (isCouponApplied) {
             setSnackbar({ open: true, message: 'Cupón aplicado con éxito.' });
         } else {
             setSnackbar({ open: true, message: 'Cupón no válido.' });
         }
-    
         setCouponCode('');
     };
+    
     
     const handleCloseSnackbar = (event, reason) => {
         if (reason === 'clickaway') {
@@ -79,16 +81,25 @@ export const CartProvider = ({ children }) => {
             const existingProduct = prevItems.find(item => item.id === product.id);
             let newItems;
             if (existingProduct) {
-                newItems = prevItems.map(item => 
-                    item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
-                );
+                if (existingProduct.quantity < product.stockAmount) {
+                    newItems = prevItems.map(item => 
+                        item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+                    );
+                    setSnackbar({ open: true, message: `Se ha agregado otra unidad de ${product.name} al carrito.` });
+                } else {
+                    setSnackbar({ open: true, message: 'No se pueden agregar más unidades de este producto, stock limitado.' });
+                    return prevItems;
+                }
             } else {
                 newItems = [...prevItems, { ...product, quantity: 1 }];
+                setSnackbar({ open: true, message: `${product.name} agregado al carrito.` });
             }
             localStorage.setItem('cartItems', JSON.stringify(newItems));
             return newItems;
         });
     };
+    
+    
 
     const decreaseQuantity = (productId) => {
         setCartItems((prevItems) => {
@@ -155,8 +166,20 @@ export const CartProvider = ({ children }) => {
             open={snackbar.open}
             autoHideDuration={6000}
             onClose={handleCloseSnackbar}
-            message={snackbar.message}
-        />
+            ContentProps={{
+                style: {
+                backgroundColor: '#93bfed',
+                color: 'black',
+                fontSize: '16px',
+                },
+            }}
+            message={<span id="message-id">{snackbar.message}</span>}
+            anchorOrigin={{
+                vertical: 'bottom',
+                horizontal: 'right',
+            }}
+            />
+
         </CartContext.Provider>
     );
 };

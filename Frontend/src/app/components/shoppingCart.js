@@ -10,14 +10,9 @@ import { useCart } from '../contexts/CartContext';
 import { UserProvider } from '../contexts/UserContext';
 import ProductoConEstado from './ProductWithStatus';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
-import { Snackbar } from '@mui/material';
 
 const ShoppingCart = ({ onQuantityChange }) => {
     const { shippingItems, cartItems, removeFromCart, clearCart, clearShippingItems, couponCode, setCouponCode, applyCoupon} = useCart();
-    
-const [openSnackbar, setOpenSnackbar] = useState(false);
-const [snackbarMessage, setSnackbarMessage] = useState('');
-
     const handleCouponChange = (event) => {
         setCouponCode(event.target.value);
     };

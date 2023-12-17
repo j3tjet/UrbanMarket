@@ -26,7 +26,6 @@ const ProductCard = ({ product }) => {
   const handleAddToCart = (product) => {
     const transformedProduct = transformProduct(product);
     const productString = JSON.stringify(transformedProduct, null, 2);
-    alert(productString);
     addToCart(transformedProduct);
 };
   const styleLabel = {
