@@ -4,7 +4,6 @@ import { CartProvider } from '../../contexts/CartContext.js';
 import { UserProvider } from "@/app/contexts/UserContext.js";
 
 export default function InvoicePage() {   
-     
     return (
         <CartProvider>
            <UserProvider>
