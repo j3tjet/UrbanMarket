@@ -124,10 +124,9 @@ const PagoQR = () => {
       let productAmount = 0;
       const details = cart.map((item) => {
         const subtotal = item.quantity * item.price;
-        if (Array.isArray(item.discout) && item.discout.length === 0) {
-          const discount = 0
-        } else {
-          const discount = item.discout[0].discount.value;
+        let discount = 0
+        if (!(Array.isArray(item.discout) && item.discout.length === 0)) {
+          discount = item.discout[0].discount.value;
         }
 
         totalPrice += subtotal;
@@ -175,7 +174,7 @@ const PagoQR = () => {
           </Box>
         </Grid>
         <Grid item sm={6} align="center">
-          <QRCode value={`${apiURL}/compra/validar/${idOrder}`} style={{ marginTop: "10vh" }} />
+          <QRCode value={`${apiURL}/compra/payment/${idOrder}`} style={{ marginTop: "10vh" }} />
         </Grid>
       </Grid>
       <Grid container sx={{ width: '100%', marginTop: "10vh" }} alignItems="center" justifyContent="center">
