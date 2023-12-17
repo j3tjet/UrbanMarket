@@ -146,7 +146,7 @@ class ProductController extends Controller
     }
     public function getProducts($rowsPerPage)
     {
-        $products = Product::with(['promotions.discount.'])
+        $products = Product::with(['promotions.discount'])
         ->paginate($perPage = $rowsPerPage, $columns = ['*'], $pageName = 'products');
         return response()->json($products);
     }

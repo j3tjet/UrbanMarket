@@ -26,6 +26,7 @@ export const ENDPOINTS = {
     creatcategory: '/create-category',
     getCategories: '/categories',
     getProduct: '/product/',
+    getProducts: '/products',
     getProductP: '/products/',
     editProduct: '/products/',
     emailVerification: '/verify-email',
