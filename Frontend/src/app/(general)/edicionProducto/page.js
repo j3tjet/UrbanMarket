@@ -314,7 +314,7 @@ return (
      <Box sx={{ marginTop: 2, width: '100%', display: 'flex', justifyContent: 'space-around' }}>
      <Button variant="contained" sx={{backgroundColor: '#D33838', borderRadius: '15px',height: '50px', width: '200px', '&:hover': {
         backgroundColor: '#1976D2', // Cambia al color que desees al pasar el mouse
-       }, }} >
+       }, }} onClick={() => router.push('/productAdmin')}>
        Cancelar
      </Button>
      <Button type="submit" onClick={handleSubmit} variant="contained" sx={{backgroundColor: '#6788C3' , borderRadius: '15px',height: '50px', width: '200px', '&:hover': {
