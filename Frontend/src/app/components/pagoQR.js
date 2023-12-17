@@ -111,22 +111,22 @@ const PagoQR = () => {
 
   
   const handleConfirmQR = async () => {
-    // try {
-    //   const response = await axiosInterceptorInstance.get(`${ENDPOINTS.validar}/${idOrder}`);
-    //   console.log('Respuesta de validación:', response.data.pago);
-    //   if (response.data.pago === 0) {
-    //     alert('No se ha realizado el pago');
-    //   }
-    //   else {
+    try {
+      const response = await axiosInterceptorInstance.get(`${ENDPOINTS.validar}/${idOrder}`);
+      console.log('Respuesta de validación:', response.data.pago);
+      if (response.data.pago === 0) {
+        alert('No se ha realizado el pago');
+      }
+      else {
         alert('Se ha realizado correctamente el pago');
         await sendEmail(); // Suponiendo que sendEmail es una función asíncrona que devuelve una Promesa
         console.log('Correo enviado');
-    //     transferToShipping();
-    //     window.location.href = '/cart';
-    //   }
-    // } catch (error) {
-    //   console.error('Error al validar el pago:', error);
-    // }
+        transferToShipping();
+        window.location.href = '/cart';
+      }
+    } catch (error) {
+      console.error('Error al validar el pago:', error);
+    }
 
   };
 
