@@ -46,12 +46,17 @@ export const CartProvider = ({ children }) => {
         let isCouponApplied = false;
         setCartItems((prevItems) => {
             const newItems = prevItems.map(item => {
-                const discount = item.discout.find(d => d.discount.code === couponCode);
+                const discount = item.discout.find(d => d.discount.code === couponCode && d.discount.cupon === 1);
                 if (discount) {
                     isCouponApplied = true;
-                    const discountAmount = parseFloat(discount.discount.value);
-                    const newPrice = Math.max(item.price - discountAmount, 0);
-                    return { ...item, price: newPrice };
+                    const discountValue = parseFloat(discount.discount.value);
+                    let newPrice = item.price;
+                    if (discount.discount.type_discount === 1) { // Porcentaje
+                        newPrice -= (discountValue / 100) * item.price;
+                    } else if (discount.discount.type_discount === 0) { // Valor fijo
+                        newPrice -= discountValue;
+                    }
+                    return { ...item, price: Math.max(newPrice, 0) };
                 }
                 return item;
             });
@@ -60,6 +65,7 @@ export const CartProvider = ({ children }) => {
             }
             return newItems;
         });
+    
         if (isCouponApplied) {
             setSnackbar({ open: true, message: 'Cupón aplicado con éxito.' });
         } else {
@@ -67,7 +73,7 @@ export const CartProvider = ({ children }) => {
         }
         setCouponCode('');
     };
-    
+        
     
     const handleCloseSnackbar = (event, reason) => {
         if (reason === 'clickaway') {
