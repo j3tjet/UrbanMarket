@@ -83,7 +83,7 @@ const ProductCard = ({ product }) => {
             <Box>
               <Typography variant="body2">Ahora:</Typography>
               <Typography variant="body2" color="text.secondary">
-                {Number(product.price) - Number(product.promotions[0].discount.value)} Bs.
+                {Number((Number(product.price) - Number(product.promotions[0].discount.value)).toFixed(2))} Bs.
               </Typography>
             </Box>
           </Stack>
