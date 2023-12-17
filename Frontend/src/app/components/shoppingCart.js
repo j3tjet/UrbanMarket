@@ -51,11 +51,20 @@ const ShoppingCart = ({ onQuantityChange }) => {
         return roundedTotal;
     };
     const totalDiscount = () => {
-        return 0;
+        return cartItems.reduce((total, item) => {
+            return total + calculateTotalDiscountForItem(item);
+        }, 0);
     };
+
     const getTotalBuy = () => {    
         const roundedTotal = Number((totalmount()-totalDiscount()).toFixed(2));        
         return roundedTotal;
+    };
+
+            return discountDetail.discount.type_discount === 1 
+                ? total + (discountValue * item.price / 100) * item.quantity
+                : total + discountValue * item.quantity;
+        }, 0);
     };
 
     return (
@@ -121,13 +130,19 @@ const ShoppingCart = ({ onQuantityChange }) => {
                                         </Box>
                                     </Grid>
                                     <Grid item xs={4} container justifyContent="center">
-                                        <Box>
-                                            <Typography>{'$ '}{item.price}</Typography>
-                                            {/* <Typography>{'Descuento:% '}{item.discout}</Typography>   */}
-
-                                        </Box>        
-                                        
-                                    </Grid>
+                    <Box>
+                        <Typography>{'Precio: Bs '}{item.price}</Typography>
+                        {item.discout && item.discout.map((discountDetail, index) => {
+                            const { discount } = discountDetail;
+                            const discountDisplay = discount.type_discount === 1 ? `${discount.value}%` : `Bs${discount.value}`;
+                            return (
+                                <Typography key={index}>
+                                    {discount.discount === 1 ? `Descuento: ${discountDisplay}` : ''}
+                                </Typography>
+                            );
+                        })}
+                    </Box>
+                </Grid>
 
                                     <Grid item xs={2} container justifyContent="center">
                                         <ProductQuantityButtons product={item} onQuantityChange={onQuantityChange} />
@@ -180,18 +195,18 @@ const ShoppingCart = ({ onQuantityChange }) => {
                     </Button>
                 </Grid>
                 <Paper elevation={3} sx={{ padding: 2 }}>
-                    <Typography variant="h6" sx={{ marginBottom: 2 }}>
-                        Resumen de pedido
-                    </Typography>
-                    <Typography variant="body1">
-                        Descuento total: {'$'}{totalDiscount()}
-                    </Typography>      
-                    <Typography variant="body1">
-                        Subtotal: {'$'}{totalmount()}
-                    </Typography>
-                    <Typography variant="body1">
-                        Total de la compra: {'$'}{getTotalBuy()}
-                    </Typography>
+                <Typography variant="h6" sx={{ marginBottom: 2 }}>
+                    Resumen de pedido
+                </Typography>
+                <Typography variant="body1">
+                    Subtotal: {'Bs '}{totalmount()}
+                </Typography>
+                <Typography variant="body1">
+                    Descuento total: {'Bs '}{totalDiscount().toFixed(2)}
+                </Typography>      
+                <Typography variant="body1">
+                    Total de la compra: {'Bs '}{getTotalBuy()}
+                </Typography>
                     <Box sx={{ marginTop: 4 }}>
                     <TextField
                         label="Código del Cupón"
