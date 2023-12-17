@@ -12,12 +12,15 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DiscountController;
 use App\Http\Controllers\PromotionController;
 
+use App\Http\Controllers\ForgotPasswordController;
+
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\OrdersController;
 
 
 use App\Http\Controllers\VerificationController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\EmailController;
 
 
@@ -51,7 +54,12 @@ Route::controller(DiscountController::class)->group(function () {
 
 Route::controller(PromotionController::class)->group(function () {
     Route::get('/promotions/product', 'getProductNames');
-    Route::get('/products/{id}', 'getProductsThisPromotion');
+    Route::get('/promotions/products/{idDiscount}', 'getProductsThisPromotion');
+    Route::get('/promotions/productsSelected/{idDiscount}', 'getProductsThisPromotionWithDetails');
+    Route::post('/promotions/product', 'storePromotionDiscountAndProduct');
+    Route::delete('/promotions/product', 'deletePromotionDiscountAndProduct');
+    Route::delete('/promotions/{idPromotion}', 'destroyPromotion');
+    Route::get('/promotions/productsNotSelected/{idDiscount}', 'getProductsNotThisPromotionWithDetails');
 });
 
 
@@ -118,8 +126,20 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/verify-email', [VerificationController::class, 'verify'])->name('verification.verify');
     Route::get('/resend-email', [VerificationController::class, 'resend'])->name('verification.resend');
 });
+// Route::put('/restore/{id}', [App\Http\Controllers\UserController::class,'recoverPassword']);
 
+Route::post('/forget-password', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('forget.password.post');
+Route::post('/restore', [ForgotPasswordController::class, 'submitResetPasswordForm']);
+
+Route::middleware('auth:sanctum')->group(function(){
+    Route::put('updateProfile', [App\Http\Controllers\UserController::class,'updateProfile']);
+});
+
+Route::prefix('/compra')->group(function () {
+    Route::post('/guardar', [OrderController::class, 'store']);
+    Route::get('/validar/{id}', [OrderController::class, 'validar']);
+    Route::get('/payment/{id}', [OrderController::class, 'payment']);
+});
 Route::controller(EmailController::class)->group(function () {
-
     Route::get('/correoElectronico/{id}', 'index');
 });
