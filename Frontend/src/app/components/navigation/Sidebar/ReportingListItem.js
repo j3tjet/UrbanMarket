@@ -46,7 +46,7 @@ const reportingOptions = [
     },
 ];
 
-const reportingListItem = (open) => {
+const reportingListItem = ({ open }) => {
     const router = useRouter();
     return (
         <>

@@ -82,6 +82,7 @@ export default function Sidebar({ open, handleDrawerState }) {
                         <ListItemText sx={{ opacity: open ? 1 : 0 }} >Soporte al cliente</ListItemText>
                     </ListItemButton>
             </ListItem>
+            <Divider />
             <ReportingListItem open={open}/>
             <Divider />
         </Drawer>
