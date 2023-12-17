@@ -15,7 +15,7 @@ use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\OrdersController;
-
+use App\Http\Controllers\OrderController;
 
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\EmailController;
@@ -122,4 +122,10 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::controller(EmailController::class)->group(function () {
 
     Route::get('/correoElectronico/{id}', 'index');
+});
+
+Route::prefix('/compra')->group(function () {
+    Route::post('/guardar', [OrderController::class, 'store']);
+    Route::get('/validar/{id}', [OrderController::class, 'validar']);
+    Route::get('/payment/{id}', [OrderController::class, 'payment']);
 });
