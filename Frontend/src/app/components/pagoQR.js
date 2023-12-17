@@ -129,6 +129,11 @@ const PagoQR = () => {
     // }
 
   };
+
+  const qrExit = async () => {
+    window.location.href = '/cart';
+  };
+
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const user = JSON.parse(localStorage.getItem("user"));
@@ -202,7 +207,7 @@ const PagoQR = () => {
               }
             }}
             variant="contained"
-            onClick={handleConfirmQR}
+            onClick={qrExit}
           >
             Cancelar
           </Button>
