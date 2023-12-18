@@ -30,7 +30,7 @@ class ReportingController extends Controller
             $data = $typeReport == 'month'
                 ? $this->getEconomicReportForMonth($year)
                 : $this->getEconomicReportForYear();
-            $res = ['success' => true, 'data' => $data, 'total'=> $this->getTotal($data)];
+            $res = ['success' => true, 'data' => $data, 'total' => $this->getTotal($data)];
         } catch (Error $e) {
             $res = ['success' => false, 'error' => $e];
         }
@@ -40,7 +40,7 @@ class ReportingController extends Controller
     private function getTotal($data)
     {
         $total = 0;
-        foreach($data as $d){
+        foreach ($data as $d) {
             $total += $d['total'];
         }
         return $total;
@@ -66,7 +66,7 @@ class ReportingController extends Controller
             ->get();
         return $report;
     }
-    
+
     public function getOrdersYears()
     {
         try {
@@ -74,9 +74,9 @@ class ReportingController extends Controller
                 ->groupBy(DB::raw('YEAR(orders.created_at)'))
                 ->orderBy(DB::raw('YEAR(orders.created_at)'))
                 ->get();
-            return response()->json(['success'=>true,'data' => $years]);
+            return response()->json(['success' => true, 'data' => $years]);
         } catch (Error $e) {
-            return response()->json(['success' => false,'error' => $e]);
+            return response()->json(['success' => false, 'error' => $e]);
         }
     }
 
@@ -96,9 +96,10 @@ class ReportingController extends Controller
 
     public function getInventoryReport($startDate, $endDate)
     {
-        $inventories = Product::with(['inventories', 'selectionDetails.order' => function ($query) use ($startDate, $endDate) {
-            $query->where('payment_status', 1)
-                ->whereBetween('created_at', [$startDate, $endDate]);
+        $inventories = Product::with(['inventories' => function ($query) use ($startDate, $endDate) {
+            $query->whereBetween('buying_date', [$startDate, $endDate]);
+        }, 'selectionDetails.order' => function ($query) {
+            $query->where('payment_status', 1);
         }])->get();
         return response()->json($inventories);
     }
@@ -119,17 +120,17 @@ class ReportingController extends Controller
     }
 
     public function destroyUserRegistred($id)
-{
-    try {
-        $user = User::withTrashed()->find($id);
-        if ($user) {
-            $user->delete();
-            return response()->json(['message' => 'Usuario eliminado exitosamente']);
-        } else {
-            return response()->json(['message' => 'Usuario no encontrado']);
+    {
+        try {
+            $user = User::withTrashed()->find($id);
+            if ($user) {
+                $user->delete();
+                return response()->json(['message' => 'Usuario eliminado exitosamente']);
+            } else {
+                return response()->json(['message' => 'Usuario no encontrado']);
+            }
+        } catch (QueryException $e) {
+            return response()->json(['message' => $e->getMessage()]);
         }
-    } catch (QueryException $e) {
-        return response()->json(['message' => $e->getMessage()]);
     }
-}
 }

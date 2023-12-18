@@ -41,7 +41,7 @@ const Reports = () => {
     const getData = async () => {
         const res = await axiosInterceptorInstance.get( ENDPOINTS.saleReportData + startDate + '/' + endDate);
         if (res.status == 200) {
-            let data = await res.data;         
+            let data = await res.data;      
             data = processData(data);
             setSourceData(data);
             setData(data);
@@ -64,9 +64,8 @@ const Reports = () => {
     const processData = (data) => {
         let processedData = [];
         data.map(orden => {
-            
             processedData.push(
-                getOrdenJSON(orden.id, orden.product.name, orden.order.user.name, orden.product.updated_at.split('T')[0], orden.order.total));
+                getOrdenJSON(orden.id, orden.product.name, orden.order.user.name, orden.order.created_at.split('T')[0], orden.order.total));
         });
         return processedData;
     };
@@ -78,7 +77,7 @@ const Reports = () => {
             ventas: nameProduct,
             cliente: nameUser,
             fecha: updated_at,
-            total: total,
+            total: parseFloat(total),
             
             
         };
