@@ -23,7 +23,8 @@ export const ENDPOINTS = {
     emailResend: '/resend-email',
     discounts:'/discounts',
     discount: '/discount',
-    uploadProfileImage: '/upload-profile-image',
-    profileImage: '/profile-image',
+    uploadProfileImage: '/upload-pimage',
+    deleteProfileImage: '/delete-pimage',
+    verifyAuthUser: '/verify-auth',
     //añadir todos los endpoints que se necesiten
 }

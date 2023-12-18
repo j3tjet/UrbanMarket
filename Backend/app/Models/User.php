@@ -26,7 +26,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'address',
         'phone',
         'is_admin',
-        'verification_code'
+        'verification_code',
+        'profile_image'
     ];
 
     /**

@@ -81,8 +81,9 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::get('/resend-email', [VerificationController::class, 'resend'])->name('verification.resend');
 });
 
-Route::controller(ProfileImageController::class) -> group(function(){
-    Route::post('/upload-profile-image','store');
-    Route::get('/profile-image/{id}','show');
+Route::middleware('auth:sanctum')->group(function(){
+    Route::post('/upload-pimage', [UserController::class, 'saveProfileImage']);
+    Route::post('/delete-pimage', [UserController::class, 'deleteProfileImage']);
+    Route::get('/verify-auth', [UserController::class, 'verifyAuthUser']);
 });
 

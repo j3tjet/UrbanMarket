@@ -7,10 +7,13 @@ import BackdropRegister from "./backdrop";
 import AlertDialogRegister from "./alertDialog";
 import { REGISTER_MESSAGES } from "../../constants/registermessages";
 import { ENDPOINTS } from "../../constants/endpoints";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
+import useVerifyAuth from "@/app/hooks/verifyAuth";
 
 export default function RegisterPage() {
     const router = useRouter();
+    const pathname = usePathname();
+    
     const initialValues = {
         name: '',
         email: '',
@@ -28,7 +31,7 @@ export default function RegisterPage() {
         repeatPassword: false,
         repeatPasswordMessage: ''
     }
-
+    useVerifyAuth(router, pathname);
     const [data, setData] = useState(initialValues);
     const [error, setError] = useState(errorValues);
     const [openDialog, setOpenDialog] = useState(false);

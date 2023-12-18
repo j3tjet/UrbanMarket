@@ -21,43 +21,33 @@ function Profile() {
 	const [imageUrl, setImageUrl] = useState(null);
 
 	useEffect(() => {
-		if (selectedFile!==null) 
+		if (selectedFile !== null)
 			handleUpload();
 	}, [selectedFile]);
 
 	const handleImageUpload = (event) => {
 		const file = event.target.files[0];
 		if (file) {
-			setSelectedFile(file);			
+			setSelectedFile(file);
 		}
 	};
 
 	const handleUpload = async () => {
 		try {
-		  const formData = new FormData();
-		  formData.append('image', selectedFile);
-	  
-		  
-		  const userId = userData.id; 
-		  formData.append('user_id', userId);
-	  
-		  const response = await axiosInterceptorInstance.post(`${ENDPOINTS.uploadProfileImage}`, formData, {
-			headers: {
-			  'Content-Type': 'multipart/form-data',
-			},
-		  });
-	  
-		  const imageId = response.data.imageId;
-		  window.location.reload();		
-		setImageUrl(imageId);
+			const formData = new FormData();
+			formData.append('image', selectedFile);
+			const response = await axiosInterceptorInstance.post(`${ENDPOINTS.uploadProfileImage}`, formData);
+			setSelectedFile(null);
+			setImageUrl(response.data.url);
 		} catch (error) {
-		  console.error('Error al subir la imagen', error);
+			console.error('Error al subir la imagen', error);
 		}
-	  };
+	};
 
 	useEffect(() => {
-		axiosInterceptorInstance.get('/user').then((res) => {
+		axiosInterceptorInstance.get(ENDPOINTS.user).then((res) => {
 			setUserData(res.data);
+			setImageUrl(res.data.profile_image);
 		}).catch((err) => {
 		})
 
@@ -72,13 +62,19 @@ function Profile() {
 		setText('');
 	}
 
-	const handleConfirm = () => {
+	const handleConfirmDeleteAccount = () => {
 		deleteAccount();
 		setOpenDialog(false);
 		setText('');
 		if (text === DELETE_MESSAGES.question) {
 			router.push('/login');
 		}
+	}
+
+	const handleConfirmDeleteImage = () => {
+		deleteImage();
+		setOpenDialog(false);
+		setText('');
 	}
 
 	const deleteAccount = () => {
@@ -94,24 +90,34 @@ function Profile() {
 			});
 	}
 
-	const handleAlert = (event) => {
-		event.preventDefault();
-		setText(DELETE_MESSAGES.question);
-		setOpenDialog(true);
-	}
-	const handleEliminarImagen = (event) => {
-		event.preventDefault();
+	const deleteImage = () => {
 		setText(DELETE_MESSAGES.imageElimination);
+		setOpenDialog(true);
+		axiosInterceptorInstance.post(`${ENDPOINTS.deleteProfileImage}`)
+			.then(() => {
+				setImageUrl(null);
+			})
+			.catch((error) => {
+				setText(error.response.data.errors.email[0]);
+				setOpenDialog(true);
+			})
+	}
+
+	const handleAlert = () => {
+		setText(DELETE_MESSAGES.question);
 		setOpenDialog(true);
 	}
 	return (
 		<Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor: 'white', }}>
 			{userData && (
 				<>
-					<TextAvatar name={userData.name} imageUrl={`http://localhost:8000/api/profile-image/${userData.id}`} />
+					<TextAvatar name={userData.name} imageUrl={imageUrl} />
 					<input type="file" accept="image/*" style={{ display: 'none' }} onChange={handleImageUpload} ref={inputFileRef} />
 					<Button variant="contained" onClick={() => inputFileRef.current.click()} sx={{ backgroundColor: '#42A5F5', '&:hover': { backgroundColor: '#1E88E5' }, marginTop: "2rem" }}>
-						Subir imagen
+						{imageUrl ? 'Cambiar imagen' : 'Subir imagen'}
+					</Button>
+					<Button variant="contained" onClick={deleteImage} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
+					  Eliminar imagen
 					</Button>
 					<Typography sx={{ color: 'black', fontWeight: 600 }}>
 						Nombre:
@@ -133,11 +139,12 @@ function Profile() {
 					{!userData.email_verified_at && <Button sx={{ color: "white", marginTop: "2rem" }} variant='contained' onClick={redirectToVerifyEmail}>
 						Verificar correo
 					</Button>}
-					<AlertDialogDelete handleClose={handleCloseDialog} handleConfirm={handleConfirm} openDialog={openDialog} text={text} />
+					<AlertDialogDelete handleClose={handleCloseDialog} handleConfirm={handleConfirmDeleteAccount} openDialog={openDialog} text={text} title={"Eliminar Cuenta"}/>
+					<AlertDialogDelete handleClose={handleCloseDialog} handleConfirm={handleConfirmDeleteImage} openDialog={openDialog} text={text} title={"Eliminar foto de Perfil"}/>
 					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
 						Eliminar cuenta
 					</Button>
-					
+
 				</>
 			)
 			}
