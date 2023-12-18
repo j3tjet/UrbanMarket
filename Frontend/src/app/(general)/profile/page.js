@@ -84,8 +84,8 @@ function Profile() {
 
 	const redirectToVerifyEmail = () => {
 		router.push('/verifyEmail');
-	}
-
+    }
+  
 	const handleCloseDialog = () => {
 		setOpenDialog(false);
 		setText('');
