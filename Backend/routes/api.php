@@ -21,6 +21,7 @@ use App\Http\Controllers\OrdersController;
 
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\ProfileImageController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\EmailController;
 
 
@@ -40,8 +41,12 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
- 
+
 Route::post('/agregar-stock',[InventoryController::class, "store"]);
+
+Route::controller(OrdersController::class) -> group(function(){
+    Route::get('/points/{id}','getPoints');
+});
 
 
 Route::controller(DiscountController::class)->group(function () {
@@ -54,7 +59,12 @@ Route::controller(DiscountController::class)->group(function () {
 
 Route::controller(PromotionController::class)->group(function () {
     Route::get('/promotions/product', 'getProductNames');
-    Route::get('/products/{id}', 'getProductsThisPromotion');
+    Route::get('/promotions/products/{idDiscount}', 'getProductsThisPromotion');
+    Route::get('/promotions/productsSelected/{idDiscount}', 'getProductsThisPromotionWithDetails');
+    Route::post('/promotions/product', 'storePromotionDiscountAndProduct');
+    Route::delete('/promotions/product', 'deletePromotionDiscountAndProduct');
+    Route::delete('/promotions/{idPromotion}', 'destroyPromotion');
+    Route::get('/promotions/productsNotSelected/{idDiscount}', 'getProductsNotThisPromotionWithDetails');
 });
 
 
@@ -135,6 +145,11 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::get('/verify-auth', [UserController::class, 'verifyAuthUser']);
 });
 
+Route::prefix('/compra')->group(function () {
+    Route::post('/guardar', [OrderController::class, 'store']);
+    Route::get('/validar/{id}', [OrderController::class, 'validar']);
+    Route::get('/payment/{id}', [OrderController::class, 'payment']);
+});
 Route::controller(EmailController::class)->group(function () {
     Route::get('/correoElectronico/{id}', 'index');
 });

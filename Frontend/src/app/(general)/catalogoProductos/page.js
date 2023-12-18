@@ -10,7 +10,10 @@ import { Box,Stack,MenuItem,TextField } from '@mui/material';
 import { useState, useEffect } from "react";
 import axiosInterceptorInstance from "@/app/axios/interceptor";
 import { ENDPOINTS } from "@/app/constants/endpoints";
+import BasicModal from '../marketing/cuponDescuento/page';
 import { PRODUCT_SELECT_OPTIONS } from '@/app/constants/productSelectOptions';
+import IconButton  from '@mui/material/IconButton';
+import SettingsIcon from '@mui/icons-material/Settings';
 
 function ProductsCatalog(){
   const [products, setProducts] =useState([]);
@@ -52,7 +55,12 @@ function ProductsCatalog(){
   }
 
     return (
+      <>
+        <BasicModal />
        <Grid container spacing={3} sx={{width: '70%' , margin: 'auto', marginTop: 12, }}>
+       <IconButton onClick={() =>  router.push('/marketing/gestion')}>
+           <SettingsIcon/>
+        </IconButton>
           <Grid item xs={12}>
             <TextField label="Productos" select variant="filled" fullWidth onChange={(e) => {setSelectValue(e.target.value) }}>
               <MenuItem value={PRODUCT_SELECT_OPTIONS.all}>Todos</MenuItem>
@@ -130,6 +138,7 @@ function ProductsCatalog(){
           </Grid>
           ))}
         </Grid>
+        </>
       );    
 }
 

@@ -1,5 +1,6 @@
 'use client'
-import { useState, useEffect } from ;
+
+import { useState, useEffect } from 'react' ;
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
@@ -31,7 +32,7 @@ import DatosCupon from '@/app/components/modalPromociones/page';
 import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
 
   
-  const TableFilter = () => {
+function TableFilter () {
   const [data, setData] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
@@ -55,14 +56,18 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
     setIde(id);
     setMostrar(!mostrar);
   }
-  
+
+  const abrirCerrarModalProducto = (id) => {
+    router.push(`/marketing/sales?id=${id}`);
+  }
+
+
   const handleEditPromotion = (id) => {
     router.push(`/marketing/editPromotion?id=${id}`);
 
   };
   
 
-    };
 
   const sendNotification = async (id) => { 
     try {
@@ -207,9 +212,9 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
               <TableCell align="center">{row.description }</TableCell>
               <TableCell align="center">{row.cupon===1?("cupón"):("descuento")}</TableCell>
               <TableCell align="center">
-                    <IconButton   onClick={() => abrirCerrarModal(row.id)}>
-                    <AddCircleOutlineIcon/>
-                    </IconButton>
+                <IconButton onClick={() => abrirCerrarModalProducto(row.id)}>
+                  <AddCircleOutlineIcon/>
+                </IconButton>
                </TableCell>
               
               <TableCell aling="center">
@@ -263,6 +268,6 @@ import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
   
     </>
   );
-};
+}
 
 export default TableFilter;

@@ -7,9 +7,9 @@ export default function Template({children}) {
     <html lang="en">
       <body>
         <Navbar />
-        <Footer></Footer>
         {children}
       </body>
+       <Footer></Footer>
     </html>
   );
 }
