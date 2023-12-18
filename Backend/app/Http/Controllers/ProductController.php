@@ -113,18 +113,7 @@ class ProductController extends Controller
     {
         //
     }
-    private function translateProduct($product)
-    {
-        $product->requisitos = $this->stringToArray($evento->requisitos);
-        $product->premios = $this->stringToArray($evento->premios);
-        $product->contactos = $this->stringToArray($evento->contactos);
-
-        if ($evento->afiche == null)
-            return $evento;
-
-        $evento->afiche = $this->getImageURL($evento->id);
-        return $evento;
-    }
+  
     public function getProducts($rowsPerPage,$productsType)
     {
         $query = Product::with(['promotions.discount']);
@@ -135,6 +124,16 @@ class ProductController extends Controller
             $query->doesntHave('promotions');
         }
         $products = $query->paginate($perPage = $rowsPerPage, $columns = ['*'], $pageName = 'products');
+        foreach ($products as $producto) {
+            $rutaImagen = storage_path("app/" . $producto->image);
+            
+            if (file_exists($rutaImagen)) {
+                $imagenBase64 = base64_encode(file_get_contents($rutaImagen));
+                $producto->imagen_base64 = $imagenBase64;
+            } else {
+                $producto->imagen_base64 = $rutaImagen; 
+            }
+        }
 
         return response()->json($products);
     }

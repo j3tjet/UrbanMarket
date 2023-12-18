@@ -21,7 +21,7 @@ function ProductsCatalog(){
     const getProducts = async () => {
       try {
           const response = await axiosInterceptorInstance.get(
-            `${ENDPOINTS.products}/${20}/${selectValue}`
+            `${ENDPOINTS.products}/${30}/${selectValue}`
           );
           setProducts(response.data.data);
       } catch (error) {
@@ -71,7 +71,7 @@ function ProductsCatalog(){
                   component="img"
                   height="200"
                   width='100'
-                  image={product.image}
+                  image={`data:image/${product.image.split('.').pop()};base64, ${product.imagen_base64}`}
                   alt={product.name}
                 />
                 { product.promotions.length > 0 &&
