@@ -44,7 +44,6 @@ const [Categories, setCategories] =useState([]);
           ENDPOINTS.getCategories
         );
         setCategories(response.data);
-        console.log(response.data);
     } catch (error) {
       console.error("Error al obtener las categorias:", error);
     }
@@ -57,20 +56,14 @@ const [Categories, setCategories] =useState([]);
 const handleChange = (e) => {
   const { name, value, files } = e.target;
 
-  // Si es un campo de archivo, actualiza la imagenProducto
-  console.log('Nombre del campo:', name);
-  console.log('Valor actualizado:', value);
 
   if (name === 'image') {
-    console.log('Cambio en la imagen:', files[0]);
     setProduct((prevCategory) => ({
       ...prevCategory,
       image: files[0],
     }));
   } else {
 
-    console.log('Campo diferente de imagen:', name);
-    console.log('Producto actual antes de la actualización:', product);
     // Utiliza el valor actualizado que estás recibiendo como parámetro en validateField
     validateField(name, value);
     console.log('Producto actualizado:', {
@@ -109,22 +102,12 @@ const handleChange = (e) => {
  const handleSubmit = async (e) => {
   e.preventDefault();
   // Aquí puedes realizar la lógica para enviar los datos del producto al servidor
-  console.log('Datos del nuevo producto:', product);
-  // También puedes agregar aquí la lógica para redirigir a la página de detalles del producto, etc.
-
-  console.log('validacion nombre: ', error.name );
-  console.log('validacion descripcion: ', error.description );
-  console.log('validacion precio: ', error.price );
-  console.log('validacion stock', error.stock);
-  console.log('validacion marca' , error.brand);
-  console.log('validacion categoria' , error.category_id);
-
-  console.log("validacion final: " , ((!error.name || !error.description || !error.price || !error.stock || !error.brand) && handleSave() /*!error.image */));
+  
 
   if ((!error.name || !error.description || !error.price || !error.stock || !error.brand) && handleSave() /*!error.image */){
-    console.log("estoy entrando")
+  
     const formData = new FormData();
-    console.log ("formData");
+    
     formData.append('name', product.name);
     formData.append('code', product.code);
     formData.append('description', product.description);
@@ -134,8 +117,6 @@ const handleChange = (e) => {
     formData.append('provider', product.provider);
     formData.append('image', product.image);
     formData.append('category_id', 1);
-    console.log (formData);
-    console.log("Datos del formulario antes de la solicitud:", product);
     await axiosInterceptorInstance.put(`${ENDPOINTS.editProduct}${id}`,
       product
       )
