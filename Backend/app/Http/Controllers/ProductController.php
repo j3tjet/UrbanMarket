@@ -113,7 +113,7 @@ class ProductController extends Controller
     {
         //
     }
-  private function translateProduct($product)
+    private function translateProduct($product)
     {
         $product->requisitos = $this->stringToArray($evento->requisitos);
         $product->premios = $this->stringToArray($evento->premios);
