@@ -36,7 +36,7 @@ const productAdmin = () => {
       }
     };
     getProducts();
-  })
+  }, []);
   const openModal = (id) => {
     setIdStock(id)
     setIsModalOpen(true);
@@ -106,7 +106,7 @@ const productAdmin = () => {
 
                   <Stack direction="row" spacing={1} alignItems="raight" alignContent={'center'}>
 
-                    <Button style={{ backgroundColor: 'blue', color: 'white' }} onClick={() => handleEditProducto(row.id)}>
+                    <Button style={{ backgroundColor: 'blue', color: 'white' }} onClick={() => router.push(`/edicionProducto?id=${row.id}`)}>
                       <EditIcon />
                     </Button>
                   </Stack>
