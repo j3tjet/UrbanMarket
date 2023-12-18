@@ -125,7 +125,11 @@ function ModifyProfile() {
         }}>
             {userData !== null && (
                 <>
+                <Box sx={{ width: 200, display: 'flex', flexDirection: 'column', margin: "2rem" }}>
                     <TextAvatar name={userData.name} />
+                    </Box>
+                    <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gridGap: '1rem' , width: 500 }}>
+                        <Box sx={{paddingTop:'0.6rem'}}>
                     <TextField
                         id="registerName"
                         name="name"
@@ -136,6 +140,15 @@ function ModifyProfile() {
                         error={error.name}
                         value={userData.name}
                         onChange={handleChange}
+                    />
+                    <TextField
+                        disabled
+                        id="points"
+                        name="points"
+                        label="Puntos de fidelidad"
+                        variant="outlined"
+                        margin="normal"
+                        value={userData.points ? userData.points : 0}
                     />
                     <TextField
                         id="registerEmail"
@@ -149,6 +162,8 @@ function ModifyProfile() {
                         error={error.email}
                         value={userData.email}
                     />
+                    </Box>
+                    <Box>
                     <TextField
                         id="registerPassword"
                         name="city"
@@ -185,10 +200,12 @@ function ModifyProfile() {
                         error={error.phone}
                         value={userData.phone}
                     />
-                    <Button variant="contained" type="submit" sx={{ backgroundColor: '#32569B', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
+                    </Box>
+                    </Box>
+                    <Button variant="contained" type="submit" sx={{ backgroundColor: '#32569B', '&:hover': { backgroundColor: '#35478C' }, marginTop: "2rem" }}>
                         Guardar cambios
                     </Button>
-                    <Button variant="contained" onClick={redirectToProfile} sx={{ backgroundColor: '#98436C', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
+                    <Button variant="contained" onClick={redirectToProfile} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
                         Cancelar
                     </Button>
                 </>
