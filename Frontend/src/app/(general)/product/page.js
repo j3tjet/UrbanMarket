@@ -39,8 +39,11 @@ useEffect(() => {
       {Product ? (
         <Container maxWidth="100%" sx={{ padding: 0, marginTop: 12, backgroundColor: '#f0f0f0', textAlign: 'center' }}>
       <Paper sx={{ padding: 0, display: 'flex', gap: 3, margin: 'auto', textAlign: 'center' }}>
-        <img src="https://assets.pokemon.com/assets/cms2/img/pokedex/full/177.png" alt="Imagen del producto" style={{ maxWidth: '45%', flex: '0 0 auto' }} />
-
+      <img
+        src={`data:image/${Product.image.split('.').pop()};base64, ${Product.imagen_base64}`}
+        alt="Imagen del producto"
+        style={{ maxWidth: '45%', flex: '0 0 auto' }}
+      />
         <Box sx={{ flex: '1 1 auto', padding: '3%' }}>
           <Box maxWidth="100%" sx={{padding: '6px' ,backgroundColor: '#D9D9D9', textAlign: 'center', marginBottom:'20px'}}>
             <Typography variant="h4" gutterBottom>

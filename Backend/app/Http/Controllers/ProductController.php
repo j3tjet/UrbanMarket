@@ -67,9 +67,17 @@ class ProductController extends Controller
      * @param  \App\Models\Product  $product
      * @return \Illuminate\Http\Response
      */
-    public function show(Product $product)
+    public function show( $id)
     {
         $product = Product::find($id);
+        $rutaImagen = storage_path("app/" . $product->image);
+            
+            if (file_exists($rutaImagen)) {
+                $imagenBase64 = base64_encode(file_get_contents($rutaImagen));
+                $product->imagen_base64 = $imagenBase64;
+            } else {
+                $product->imagen_base64 = $rutaImagen; 
+            }
         if ($product == null)
         {
             return response()->json([
