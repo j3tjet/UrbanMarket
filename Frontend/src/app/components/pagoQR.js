@@ -26,7 +26,6 @@ const PagoQR = () => {
       };
     
       const result = await emailjs.send('service_dcb11vx', 'template_8wwav66', emailParams, 'K4SUrYtPfHDIG7vqN');
-      console.log("Correo enviado con éxito: " + result.text);
     } catch (error) {
       console.error("Error al enviar el correo:", error);
     }

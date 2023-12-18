@@ -21,7 +21,6 @@ function ProductsCatalog() {
          );
          setProducts(response.data.data);
      } catch (error) {
-       console.error("Error al obtener el producto:", error);
      }
    };
    getProducts()
