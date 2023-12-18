@@ -119,17 +119,18 @@ function Profile() {
 						<Box sx={{ alignSelf: 'center', }}>
 							<TextAvatar name={userData.name} imageUrl={imageUrl} />
 						</Box>
-						<Box sx={{ alignSelf: 'flex-start', width: '100%' }}>
+						<Box sx={{ alignSelf: 'flex-end',}}>
 							<input type="file" accept="image/*" style={{ display: 'none' }} onChange={handleImageUpload} ref={inputFileRef} />
 							<Button variant="contained" onClick={() => inputFileRef.current.click()}
-								sx={{ backgroundColor: '#42A5F5', '&:hover': { backgroundColor: '#1E88E5' }, borderRadius: 5, height: 20, width: 'fit-content', fontSize: 11 }}>
+								sx={{ alignSelf: 'flex-end', backgroundColor: '#C5ABAB', '&:hover': { backgroundColor: '#A67E7E' }, borderRadius: '5px 5px 0px 0px', height: 20, fontSize: 11, padding: '6px 25.5px', }}>
 								{imageUrl ? 'Cambiar imagen' : 'Subir imagen'}
 							</Button>
+						</Box>
+				
 							<Button variant="contained"
-								sx={{ backgroundColor: '#42A5F5', '&:hover': { backgroundColor: '#1E88E5' }, borderRadius: 5, height: 20, marginRight: 0, width: 'fit-content', fontSize: 11 }}>
+								sx={{ alignSelf: 'flex-end', backgroundColor: '#C5ABAB', '&:hover': { backgroundColor: '#A67E7E' }, borderRadius: '0px 0px 5px 5px', height: 20, marginRight: 0, fontSize: 11 }}>
 								Eliminar imagen
 							</Button>
-						</Box>
 					</Box>
 					<Typography sx={{ color: 'black', fontWeight: 600 }}>
 						Nombre:
