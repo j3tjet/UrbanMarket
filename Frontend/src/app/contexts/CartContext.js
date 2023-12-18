@@ -40,6 +40,12 @@ export const CartProvider = ({ children }) => {
         return cartItems.reduce((total, item) => total + item.quantity, 0);
     }, [cartItems]);
 
+    useEffect(() => {
+        if (isCouponApplied) {
+            localStorage.setItem('cartItems', JSON.stringify(cartItems));
+        }
+    }, [cartItems, isCouponApplied]);
+
     const applyCoupon = () => {
         if (isCouponApplied) {
             setSnackbar({ open: true, message: 'Ya se aplicó un cupón' });
@@ -64,16 +70,16 @@ export const CartProvider = ({ children }) => {
             });
             return newItems;
         });
+    
         if (couponApplied) {
             setSnackbar({ open: true, message: 'Cupón aplicado con éxito.' });
             setIsCouponApplied(true);
-            localStorage.setItem('cartItems', JSON.stringify(cartItems));
         } else {
             setSnackbar({ open: true, message: 'Cupón no válido.' });
         }
         setCouponCode('');
     };
-            
+                
     
     const handleCloseSnackbar = (event, reason) => {
         if (reason === 'clickaway') {
@@ -134,7 +140,7 @@ export const CartProvider = ({ children }) => {
     const clearCart = () => {
         setCartItems([]);
         localStorage.removeItem('cartItems');
-        setIsCouponApplied(false);  // Resetear el estado del cupón
+        setIsCouponApplied(false);
     };
 
     const transferToShipping = () => {
