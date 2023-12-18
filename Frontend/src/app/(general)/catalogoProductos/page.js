@@ -14,6 +14,7 @@ import BasicModal from '../marketing/cuponDescuento/page';
 import { PRODUCT_SELECT_OPTIONS } from '@/app/constants/productSelectOptions';
 import IconButton  from '@mui/material/IconButton';
 import SettingsIcon from '@mui/icons-material/Settings';
+import Tooltip from '@mui/material/Tooltip';
 
 function ProductsCatalog(){
   const [products, setProducts] =useState([]);
@@ -58,9 +59,11 @@ function ProductsCatalog(){
       <>
         <BasicModal />
        <Grid container spacing={3} sx={{width: '70%' , margin: 'auto', marginTop: 12, }}>
+       <Tooltip title="Gestionar promocion" arrow>
        <IconButton onClick={() =>  router.push('/marketing/gestion')}>
            <SettingsIcon/>
         </IconButton>
+       </Tooltip>
           <Grid item xs={12}>
             <TextField label="Productos" select variant="filled" fullWidth onChange={(e) => {setSelectValue(e.target.value) }}>
               <MenuItem value={PRODUCT_SELECT_OPTIONS.all}>Todos</MenuItem>
