@@ -150,13 +150,13 @@ function Profile() {
 						<Box sx={{ alignSelf: 'center', }}>
 							<input type="file" accept="image/*" style={{ display: 'none' }} onChange={handleImageUpload} ref={inputFileRef} />
 							<Button variant="contained" onClick={() => inputFileRef.current.click()}
-								sx={{ alignSelf: 'center', backgroundColor: '#C5ABAB', '&:hover': { backgroundColor: '#A67E7E' }, borderRadius: '5px 5px 0px 0px', height: 20, fontSize: 11, padding: '6px 26px', }}>
+								sx={{ alignSelf: 'center', backgroundColor: '#6788C3', '&:hover': { backgroundColor: '#32569B' }, borderRadius: '5px 5px 0px 0px', height: 20, fontSize: 11, padding: '6px 26px', }}>
 								{imageUrl ? 'Cambiar imagen' : 'Subir imagen'}
 							</Button>
 						</Box>
 
 						<Button variant="contained"
-							sx={{ alignSelf: 'center', backgroundColor: '#C5ABAB', '&:hover': { backgroundColor: '#A67E7E' }, borderRadius: '0px 0px 5px 5px', height: 20, marginRight: 0, fontSize: 11 }}>
+							sx={{ alignSelf: 'center', backgroundColor: '#BF6565', '&:hover': { backgroundColor: '#98436C' }, borderRadius: '0px 0px 5px 5px', height: 20, marginRight: 0, fontSize: 11 }}>
 							Eliminar imagen
 						</Button>
 					</Box>
