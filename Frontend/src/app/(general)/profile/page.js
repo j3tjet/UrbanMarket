@@ -39,6 +39,7 @@ function Profile() {
 			const response = await axiosInterceptorInstance.post(`${ENDPOINTS.uploadProfileImage}`, formData);
 			setSelectedFile(null);
 			setImageUrl(response.data.url);
+			window.location.reload();
 		} catch (error) {
 			console.error('Error al subir la imagen', error);
 		}
@@ -90,16 +91,19 @@ function Profile() {
 			});
 	}
 
-	const deleteImage = () => {
+	const handleDeleteImage = () => {
 		setText(DELETE_MESSAGES.imageElimination);
 		setOpenDialog(true);
+	}
+
+	const deleteImage = () => {
 		axiosInterceptorInstance.post(`${ENDPOINTS.deleteProfileImage}`)
 			.then(() => {
 				setImageUrl(null);
+				window.location.reload();
 			})
 			.catch((error) => {
-				setText(error.response.data.errors.email[0]);
-				setOpenDialog(true);
+
 			})
 	}
 
@@ -116,7 +120,7 @@ function Profile() {
 					<Button variant="contained" onClick={() => inputFileRef.current.click()} sx={{ backgroundColor: '#42A5F5', '&:hover': { backgroundColor: '#1E88E5' }, marginTop: "2rem" }}>
 						{imageUrl ? 'Cambiar imagen' : 'Subir imagen'}
 					</Button>
-					<Button variant="contained" onClick={deleteImage} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
+					<Button variant="contained" onClick={handleDeleteImage} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
 					  Eliminar imagen
 					</Button>
 					<Typography sx={{ color: 'black', fontWeight: 600 }}>
