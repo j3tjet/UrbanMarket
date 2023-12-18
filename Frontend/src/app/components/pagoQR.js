@@ -27,7 +27,6 @@ const PagoQR = () => {
     
       const result = await emailjs.send('service_dcb11vx', 'template_8wwav66', emailParams, 'K4SUrYtPfHDIG7vqN');
     } catch (error) {
-      console.error("Error al enviar el correo:", error);
     }
   };
   
@@ -118,13 +117,11 @@ const PagoQR = () => {
       }
       else {
         alert('Se ha realizado correctamente el pago');
-        await sendEmail(); // Suponiendo que sendEmail es una función asíncrona que devuelve una Promesa
-        console.log('Correo enviado');
+        await sendEmail();
         transferToShipping();
         window.location.href = '/cart';
       }
     } catch (error) {
-      console.error('Error al validar el pago:', error);
     }
 
   };
