@@ -115,14 +115,22 @@ function Profile() {
 		<Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', flexDirection: 'column', backgroundColor: 'white', }}>
 			{userData && (
 				<>
-					<TextAvatar name={userData.name} imageUrl={imageUrl} />
-					<input type="file" accept="image/*" style={{ display: 'none' }} onChange={handleImageUpload} ref={inputFileRef} />
-					<Button variant="contained" onClick={() => inputFileRef.current.click()} sx={{ backgroundColor: '#42A5F5', '&:hover': { backgroundColor: '#1E88E5' }, marginTop: "2rem" }}>
-						{imageUrl ? 'Cambiar imagen' : 'Subir imagen'}
-					</Button>
-					<Button variant="contained" onClick={handleDeleteImage} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
-					  Eliminar imagen
-					</Button>
+					<Box sx={{ width: 200, display: 'flex', flexDirection: 'column', margin: "2rem" }}>
+						<Box sx={{ alignSelf: 'center', }}>
+							<TextAvatar name={userData.name} imageUrl={imageUrl} />
+						</Box>
+						<Box sx={{ alignSelf: 'flex-start', width: '100%' }}>
+							<input type="file" accept="image/*" style={{ display: 'none' }} onChange={handleImageUpload} ref={inputFileRef} />
+							<Button variant="contained" onClick={() => inputFileRef.current.click()}
+								sx={{ backgroundColor: '#42A5F5', '&:hover': { backgroundColor: '#1E88E5' }, borderRadius: 5, height: 20, width: 'fit-content', fontSize: 11 }}>
+								{imageUrl ? 'Cambiar imagen' : 'Subir imagen'}
+							</Button>
+							<Button variant="contained"
+								sx={{ backgroundColor: '#42A5F5', '&:hover': { backgroundColor: '#1E88E5' }, borderRadius: 5, height: 20, marginRight: 0, width: 'fit-content', fontSize: 11 }}>
+								Eliminar imagen
+							</Button>
+						</Box>
+					</Box>
 					<Typography sx={{ color: 'black', fontWeight: 600 }}>
 						Nombre:
 					</Typography>
@@ -143,8 +151,8 @@ function Profile() {
 					{!userData.email_verified_at && <Button sx={{ color: "white", marginTop: "2rem" }} variant='contained' onClick={redirectToVerifyEmail}>
 						Verificar correo
 					</Button>}
-					<AlertDialogDelete handleClose={handleCloseDialog} handleConfirm={handleConfirmDeleteAccount} openDialog={openDialog} text={text} title={"Eliminar Cuenta"}/>
-					<AlertDialogDelete handleClose={handleCloseDialog} handleConfirm={handleConfirmDeleteImage} openDialog={openDialog} text={text} title={"Eliminar foto de Perfil"}/>
+					<AlertDialogDelete handleClose={handleCloseDialog} handleConfirm={handleConfirmDeleteAccount} openDialog={openDialog} text={text} title={"Eliminar Cuenta"} />
+					<AlertDialogDelete handleClose={handleCloseDialog} handleConfirm={handleConfirmDeleteImage} openDialog={openDialog} text={text} title={"Eliminar foto de Perfil"} />
 					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
 						Eliminar cuenta
 					</Button>
