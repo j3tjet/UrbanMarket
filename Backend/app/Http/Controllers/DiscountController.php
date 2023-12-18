@@ -22,6 +22,7 @@ class DiscountController extends Controller
         $discount->date_start = $request->date_start;
         $discount->date_end = $request->date_end;
         $discount->use_max = $request->use_max;
+        $discount->discount = $request->discount;
         $discount->cupon = $request->cupon;
         $discount->code = $request->code;
         $discount->save();

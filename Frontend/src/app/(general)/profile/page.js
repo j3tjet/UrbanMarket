@@ -7,15 +7,22 @@ import AlertDialogDelete from './alertDialog';
 import axiosInterceptorInstance from "../../axios/interceptor";
 import { DELETE_MESSAGES } from "../../constants/deletemessages";
 import { ENDPOINTS } from "../../constants/endpoints";
+import EditIcon from '@mui/icons-material/Edit';
+
 
 function Profile() {
 	const router = useRouter();
 	const [userData, setUserData] = useState(null);
 	const [openDialog, setOpenDialog] = useState(false);
 	const [text, setText] = useState();
-	const [editModeCorreo, setEditModeCorreo] = useState(false);
-	const [editModeNombre, setEditModeNombre] = useState(false);
+	const [editModeCorreo, setEditModeName] = useState(userData?.name || '');
+	const [editModeNombre, setEditModeEmail] = useState(userData?.email || '');
 	const userIdToDelete = userData?.id;
+ const [points,setpoints]=useState({});
+
+	const redirectToModify = () => {	
+		router.push('/profile/modifyProfile');
+	}
 	const [selectedFile, setSelectedFile] = useState(null);
 	const inputFileRef = useRef(null);
 	const [imageUrl, setImageUrl] = useState(null);
@@ -53,6 +60,27 @@ function Profile() {
 		})
 
 	}, []);
+	
+	const fetchData = async () => {
+		
+		try {
+		  
+		  const response = await axiosInterceptorInstance.get(`${ENDPOINTS.points}/${userData.id}`);
+		  
+		 setpoints(response.data); 
+		 
+
+		} catch (error) {
+		  console.error('Error al obtener datos:', error);
+		}
+	  };
+	 useEffect(()=>{
+		fetchData();
+	 },[userData]) ; 
+
+
+	   
+	
 
 	const redirectToVerifyEmail = () => {
 		router.push('/verifyEmail');
@@ -143,6 +171,17 @@ function Profile() {
 					<Typography sx={{ color: 'black', fontWeight: 600 }}>
 						Correo electrónico:
 					</Typography>
+
+					<Typography sx={{ color: 'black', paddingBottom: 4 }}>
+						{userData.email}
+					</Typography>
+					<Typography sx={{ color: 'black', fontWeight: 600 }}>
+						Puntos de fidelidad:
+					</Typography>
+					<Typography sx={{ color: 'black', paddingBottom: 4 }}>
+						{points.puntos}
+					</Typography>
+
 					<Box sx={{ height: '1rem', display: "flex", flexDirection: "row" }} >
 						<Typography sx={{ color: 'black', paddingBottom: 4 }}>
 							{userData.email}
@@ -151,6 +190,7 @@ function Profile() {
 							{userData.email_verified_at && 'Verificado'}
 						</Typography>
 					</Box>
+					<EditIcon sx={{ color: '#98436C', marginTop: "2rem" }} onClick={redirectToModify}/>
 					{!userData.email_verified_at && <Button sx={{ color: "white", marginTop: "2rem" }} variant='contained' onClick={redirectToVerifyEmail}>
 						Verificar correo
 					</Button>}
@@ -181,7 +221,6 @@ function Profile() {
 					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
 						Eliminar cuenta
 					</Button>
-					
 
 				</>
 			)

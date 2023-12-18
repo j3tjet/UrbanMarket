@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use App\Notifications\VerifyEmailNotification;
 use App\Services;
 use Carbon\Carbon;
@@ -89,6 +90,22 @@ class UserController extends Controller
         return $user;
     }
 
+    public function updateProfile(Request $request)
+    {
+        $user = auth()->user();
+        $user->name = $request->name;
+        $user->email = $request->email;
+        $user->city = $request->city;
+        $user->address = $request->address;
+        $user->phone = $request->phone;
+        $user->avatar = $request->avatar;
+        $user->is_admin = $request->is_admin;
+        $user->profile_image = $request->profile_image;
+        $user->save();
+        return $user;
+    }
+
+
     /**
      * Remove the specified resource from storage.
      *
@@ -101,6 +118,20 @@ class UserController extends Controller
         return $user;
     }
 
+    public function updatePassword(Request $request, $id)
+    {
+        $user = auth()->user();
+        $user->password = bcrypt($request->password);
+        $user->save();
+        return response()->json(['message' => 'Contraseña actualizada correctamente']);
+    }
+    public function recoverPassword(Request $request, $id)
+    {
+        $user = User::findOrFail($id);
+        $user->password = bcrypt($request->input('password'));
+        $user->save();
+        return response()->json(['message' => 'Contraseña actualizada correctamente']);
+    }
     public function saveProfileImage(Request $request){
         try{
             $request->validate([
@@ -149,4 +180,3 @@ class UserController extends Controller
     }
 
 }
-
