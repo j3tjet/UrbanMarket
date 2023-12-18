@@ -132,6 +132,8 @@ function Profile() {
 								Eliminar imagen
 							</Button>
 					</Box>
+					<Box sx={{  display: 'grid', gridTemplateColumns: '1fr 1fr', gridGap: '1rem' }}>
+					<Box sx={{}}>
 					<Typography sx={{ color: 'black', fontWeight: 600 }}>
 						Nombre:
 					</Typography>
@@ -152,11 +154,34 @@ function Profile() {
 					{!userData.email_verified_at && <Button sx={{ color: "white", marginTop: "2rem" }} variant='contained' onClick={redirectToVerifyEmail}>
 						Verificar correo
 					</Button>}
+					</Box>
+					<Box sx={{}}>
+					<Typography sx={{ color: 'black', fontWeight: 600 }}>
+						Dirección:
+					</Typography>
+					<Typography sx={{ color: 'black', paddingBottom: 4 }}>
+						{userData.address}
+					</Typography>
+					<Typography sx={{ color: 'black', fontWeight: 600 }}>
+						Ciudad:
+					</Typography>
+					<Typography sx={{ color: 'black', paddingBottom: 4 }}>
+						{userData.city}
+					</Typography>
+					<Typography sx={{ color: 'black', fontWeight: 600 }}>
+						Teléfono:
+					</Typography>
+					<Typography sx={{ color: 'black', paddingBottom: 4 }}>
+						{userData.phone}
+					</Typography>
+					</Box>
+					</Box>
 					<AlertDialogDelete handleClose={handleCloseDialog} handleConfirm={handleConfirmDeleteAccount} openDialog={openDialog} text={text} title={"Eliminar Cuenta"} />
 					<AlertDialogDelete handleClose={handleCloseDialog} handleConfirm={handleConfirmDeleteImage} openDialog={openDialog} text={text} title={"Eliminar foto de Perfil"} />
 					<Button variant="contained" onClick={handleAlert} sx={{ backgroundColor: '#D33838', '&:hover': { backgroundColor: '#98436C' }, marginTop: "2rem" }}>
 						Eliminar cuenta
 					</Button>
+					
 
 				</>
 			)
