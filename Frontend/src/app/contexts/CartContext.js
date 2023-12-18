@@ -22,10 +22,8 @@ export const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState([]);
     const [shippingItems, setShippingItems] = useState([]);
     const [couponCode, setCouponCode] = useState('');
-    const [snackbar, setSnackbar] = useState({
-        open: false,
-        message: '',
-    });
+    const [snackbar, setSnackbar] = useState({open: false,message: '',});
+    const [isCouponApplied, setIsCouponApplied] = useState(false);
     
     useEffect(() => {
         const localData = localStorage.getItem('cartItems');
@@ -43,31 +41,39 @@ export const CartProvider = ({ children }) => {
     }, [cartItems]);
 
     const applyCoupon = () => {
-        let isCouponApplied = false;
+        if (isCouponApplied) {
+            setSnackbar({ open: true, message: 'Ya se aplicó un cupón' });
+            return;
+        }
+        let couponApplied = false;
         setCartItems((prevItems) => {
             const newItems = prevItems.map(item => {
-                const discount = item.discout.find(d => d.discount.code === couponCode);
+                const discount = item.discout.find(d => d.discount.code === couponCode && d.discount.cupon === 1);
                 if (discount) {
-                    isCouponApplied = true;
-                    const discountAmount = parseFloat(discount.discount.value);
-                    const newPrice = Math.max(item.price - discountAmount, 0);
-                    return { ...item, price: newPrice };
+                    couponApplied = true;
+                    const discountValue = parseFloat(discount.discount.value);
+                    let newPrice = item.price;
+                    if (discount.discount.type_discount === 1) { // Porcentaje
+                        newPrice -= (discountValue / 100) * item.price;
+                    } else if (discount.discount.type_discount === 0) { // Valor fijo
+                        newPrice -= discountValue;
+                    }
+                    return { ...item, price: Math.max(newPrice, 0) };
                 }
                 return item;
             });
-            if (isCouponApplied) {
-                localStorage.setItem('cartItems', JSON.stringify(newItems));
-            }
             return newItems;
         });
-        if (isCouponApplied) {
+        if (couponApplied) {
             setSnackbar({ open: true, message: 'Cupón aplicado con éxito.' });
+            setIsCouponApplied(true);
+            localStorage.setItem('cartItems', JSON.stringify(cartItems));
         } else {
             setSnackbar({ open: true, message: 'Cupón no válido.' });
         }
         setCouponCode('');
     };
-    
+            
     
     const handleCloseSnackbar = (event, reason) => {
         if (reason === 'clickaway') {
@@ -128,6 +134,7 @@ export const CartProvider = ({ children }) => {
     const clearCart = () => {
         setCartItems([]);
         localStorage.removeItem('cartItems');
+        setIsCouponApplied(false);  // Resetear el estado del cupón
     };
 
     const transferToShipping = () => {
