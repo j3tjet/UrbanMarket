@@ -172,8 +172,8 @@ export default function RegisterPage() {
                 error={error.repeatPassword}
                 value={data.repeatPassword}
             />
-            <Typography variant="body1" sx={{ color: '#E4D8D8', margin: '1rem' }} >Ya tienes una cuenta?
-                <Button variant="text" onClick={redirectToLogin} sx={{ "&:hover": { backgroundColor: 'white' } }}>Click aqui</Button>
+            <Typography variant="body1" sx={{ color: '#E4D8D8', margin: '1rem' }} >¿Ya tienes una cuenta?
+                <Button variant="text" onClick={redirectToLogin} sx={{ "&:hover": { backgroundColor: 'white' } }}>Click aquí</Button>
             </Typography>
             <AlertDialogRegister handleClose={handleCloseDialog} openDialog={openDialog} text={text} />
             <BackdropRegister handleClose={handleCloseBackdrop} open={openBackdrop} />
