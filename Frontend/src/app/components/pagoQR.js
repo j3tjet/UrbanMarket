@@ -22,7 +22,6 @@ const PagoQR = () => {
       };
     
       const result = await emailjs.send('service_dcb11vx', 'template_8wwav66', emailParams, 'K4SUrYtPfHDIG7vqN');
-      console.log("Correo enviado con éxito: " + result.text);
     } catch (error) {
       console.error("Error al enviar el correo:", error);
     }
@@ -93,10 +92,9 @@ const PagoQR = () => {
 
   const handleConfirmQR = async () => {
     try {
-      await sendEmail(); // Suponiendo que sendEmail es una función asíncrona que devuelve una Promesa
-      console.log('Correo enviado');
-      transferToShipping(); // Ejecuta si es asíncrono y devuelve una Promesa
-      window.location.href = '/cart'; // Redirecciona al usuario al carrito
+      await sendEmail();
+      transferToShipping();
+      window.location.href = '/cart';
     } catch (error) {
       console.error('Error al enviar el correo:', error);
     }
