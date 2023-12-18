@@ -20,7 +20,6 @@ use App\Http\Controllers\OrdersController;
 use App\Http\Controllers\OrderController;
 
 use App\Http\Controllers\VerificationController;
-use App\Http\Controllers\OrderController;
 use App\Http\Controllers\EmailController;
 
 
