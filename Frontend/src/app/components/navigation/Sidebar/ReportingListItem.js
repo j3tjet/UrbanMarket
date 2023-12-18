@@ -42,11 +42,11 @@ const reportingOptions = [
     {
         optionName: "Promociones",
         icon: CardGiftcardIcon,
-        route: "/marketing/gestion"
+        route: "/catalogoProductos"
     },
 ];
 
-const reportingListItem = (open) => {
+const reportingListItem = ({ open }) => {
     const router = useRouter();
     return (
         <>

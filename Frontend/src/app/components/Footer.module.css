@@ -1,8 +1,8 @@
 .footer {
     position: fixed; /* O también puedes usar 'absolute' dependiendo del diseño */
     bottom: 0;
-    right: 0;
-    width: calc(100% - 10rem); /* Resta los márgenes de izquierda y derecha del cuerpo */
+    
+    width: 100%; /* Resta los márgenes de izquierda y derecha del cuerpo */
     background-color: #181c3e;
     padding: 1rem 0;
 
@@ -18,7 +18,7 @@
 }
 .navegacion{
     position: relative;
-    left: 9rem;
+    left: 18rem;
     
     display: flex;
     flex-direction: column;

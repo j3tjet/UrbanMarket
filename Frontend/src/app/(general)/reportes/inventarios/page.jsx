@@ -181,7 +181,7 @@ const Reports = () => {
                 value: endDate
             },
         ];
-        const tableHeads = ["Producto", "Cant. Adquirida", "Cant. Vendida", "Fecha de Recepcion", "Cant. Actual"];
+        const tableHeads = ["Producto", "Cant. Adquirida", "Cant. Vendida", "Fecha de Compra", "Cant. Actual"];
         pdf(pdfInfo, filters, tableHeads, data);
     };
 

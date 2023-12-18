@@ -29,7 +29,7 @@ const enhancedTableHead = (props) => {
             id: 'buyDate',
             numeric: true,
             disablePadding: false,
-            label: 'Fecha de Recepcion',
+            label: 'Fecha de Compra',
         },
         {
             id: 'stock',
