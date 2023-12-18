@@ -116,6 +116,8 @@ Route::get('/categories', [CategoryController::class, 'index']);
 Route::get ('/product/{id}', [ProductController::class, 'show']);
 Route::get ('/products', [ProductController::class, 'index']);
 Route::get('/getProducts/{rowsPerPage}/{productsType}', [ProductController::class, 'getProducts']);
+Route::get('/productos/{id}', [ProductController::class, 'getproduct']);
+Route::put('/productos/{id}',[ProductController::class, 'edit']);
 
 
 
