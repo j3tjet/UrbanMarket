@@ -17,7 +17,7 @@ use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\OrdersController;
-
+use App\Http\Controllers\OrderController;
 
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\ProfileImageController;
@@ -117,6 +117,8 @@ Route::get('/categories', [CategoryController::class, 'index']);
 Route::get ('/product/{id}', [ProductController::class, 'show']);
 Route::get ('/products', [ProductController::class, 'index']);
 Route::get('/getProducts/{rowsPerPage}/{productsType}', [ProductController::class, 'getProducts']);
+Route::get('/productos/{id}', [ProductController::class, 'getproduct']);
+Route::put('/productos/{id}',[ProductController::class, 'edit']);
 
 
 
@@ -152,4 +154,10 @@ Route::prefix('/compra')->group(function () {
 });
 Route::controller(EmailController::class)->group(function () {
     Route::get('/correoElectronico/{id}', 'index');
+});
+
+Route::prefix('/compra')->group(function () {
+    Route::post('/guardar', [OrderController::class, 'store']);
+    Route::get('/validar/{id}', [OrderController::class, 'validar']);
+    Route::get('/payment/{id}', [OrderController::class, 'payment']);
 });

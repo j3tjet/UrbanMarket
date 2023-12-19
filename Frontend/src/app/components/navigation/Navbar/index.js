@@ -2,11 +2,15 @@
 import { AppBar, Avatar, Box, IconButton, Toolbar, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 import MenuIcon from '@mui/icons-material/Menu';
+import Promotions from "../promotions";
 import Cart from "../Cart";
 import User from "../User";
 import Sidebar from "../Sidebar";
 import { useRouter, usePathname } from "next/navigation";
 import useVerifyAuth from "@/app/hooks/verifyAuth";
+import Promotions from "../Promotions";
+
+
 export default function Navbar() {
     const [open, setOpen] = useState(true);
     const router = useRouter();
@@ -41,6 +45,7 @@ export default function Navbar() {
 
                     <Box sx={{ flexGrow: 1 }} />
                     <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
+                        <Promotions/>
                         <Cart />
                         <User />
                     </Box>

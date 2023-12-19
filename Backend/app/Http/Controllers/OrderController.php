@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -28,7 +29,18 @@ class OrderController extends Controller
         $order->save();
         $orderId = $order->id;
         foreach ($request->input('details') as $detail) {
-            $order->selectionDetails()->create($detail);
+            $productId = $detail['product_id'];
+            $quantity = $detail['quantity'];
+    
+            $product = Product::find($productId);
+    
+            if ($product && $product->stock >= $quantity) {
+                $order->selectionDetails()->create($detail);
+                $product->stock -= $quantity;
+                $product->save();
+            } else {
+                return response()->json(['error' => 'Product not found or insufficient stock'], 400);
+            }
         }
         
         return response()->json(['message' => 'Order created successfully', 'id' => $orderId], 201);
