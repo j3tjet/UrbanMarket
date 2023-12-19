@@ -16,6 +16,7 @@ function transformProduct(item) {
         categoryId: item.category_id,
         quantity: item.stock,
         discout: item.promotions,
+        imagen_base64: item.imagen_base64,
     };
 }
 
@@ -57,7 +58,7 @@ const handleCardClick = () => {
       <CardMedia
         component="img"
         height="200"
-        image={product.image}
+        image={`data:image/${product.image.split('.').pop()};base64, ${product.imagen_base64}`}
         alt={product.name}
         onClick={handleCardClick}
       />

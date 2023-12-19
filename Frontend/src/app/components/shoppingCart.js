@@ -125,7 +125,7 @@ const ShoppingCart = ({ onQuantityChange }) => {
                                 <Grid container alignItems="center" sx={{ padding: 1.2 }} height="200"> 
                                     <Grid item xs={5}>
                                         <Box display="flex" flexDirection="row" alignItems="center">
-                                            <img src={item.image} alt={item.name} style={{ width: '80px', height: '80px', marginRight:20, borderRadius: '7px'}} />
+                                            <img src={`data:image/${item.image.split('.').pop()};base64, ${item.imagen_base64}`} alt={item.name} style={{ width: '80px', height: '80px', marginRight:20, borderRadius: '7px'}} />
                                             <Box>
                                                 <Typography variant="subtitle1" sx={{ fontWeight: 'bold', color: '#4B4B4B' }}>
                                                     {item.name}
