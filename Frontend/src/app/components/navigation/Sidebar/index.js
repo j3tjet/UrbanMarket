@@ -5,6 +5,7 @@ import SellIcon from '@mui/icons-material/Sell';
 import { useRouter } from 'next/navigation'
 import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined';
 import ReportingListItem from './ReportingListItem'
+import AddBusinessIcon from '@mui/icons-material/AddBusiness';
 
 export default function Sidebar({ open, handleDrawerState }) {
     const drawerWidth = "200px";
@@ -82,6 +83,31 @@ export default function Sidebar({ open, handleDrawerState }) {
                         <ListItemText sx={{ opacity: open ? 1 : 0 }} >Soporte al cliente</ListItemText>
                     </ListItemButton>
             </ListItem>
+            <ListItem disablePadding sx={{ display: 'block' }}>
+                <ListItemButton
+                    sx={{
+                        minHeight: 48,
+                        justifyContent: open ? 'initial' : 'center',
+                        px: 2.5,
+                    }}
+                //Use the onClick to navigate to the page
+                onClick={() => { router.push('/productAdmin') }}
+                >
+
+                    <ListItemIcon
+                        sx={{
+                            minWidth: 0,
+                            mr: open ? 3 : 'auto',
+                            justifyContent: 'center',
+                        }}
+                    >
+                        <AddBusinessIcon />
+                    </ListItemIcon>
+
+                    <ListItemText sx={{ opacity: open ? 1 : 0 }} >Gestion Productos</ListItemText>
+                </ListItemButton>
+            </ListItem>
+            <Divider />
             <Divider />
             <ReportingListItem open={open}/>
             <Divider />
