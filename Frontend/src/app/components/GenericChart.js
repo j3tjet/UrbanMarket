@@ -1,7 +1,10 @@
-import ReactApexChart from 'react-apexcharts';
-import { cyan } from '@mui/material/colors';
 import { Box, Typography } from '@mui/material';
+import dynamic from "next/dynamic";
+const ApexChart = dynamic(() => import("react-apexcharts"), { ssr: false });
+
 const GenericChart = ({ yaxisData, xaxisData, chartName, month, year }) => {
+
+   const COLORS = new Map([["Ventas", "#f44336"], ["Ingresos", "#4caf50"], ["Egresos", "#2196f3"], ["Usuarios", "#ffd301"]]);
 
    const data = [
       {
@@ -20,18 +23,18 @@ const GenericChart = ({ yaxisData, xaxisData, chartName, month, year }) => {
       dataLabels: {
          enabled: true,
          style: {
-            colors: [cyan[600]],
+            colors: [COLORS.get(chartName)],
             opacity: 0.6,
          },
       },
       stroke: {
          curve: 'smooth',
-         colors: [cyan[600]],
+         colors: [COLORS.get(chartName)],
       },
       fill: {
          type: 'solid',
          opacity: [0.35, 1],
-         colors: [cyan[300], 'transparent'],
+         colors: [COLORS.get(chartName), 'transparent'],
       },
       grid: {
          row: {
@@ -61,9 +64,9 @@ const GenericChart = ({ yaxisData, xaxisData, chartName, month, year }) => {
             variant="h6"
             id="dashBoardTitle"
          >
-            Grafica de {chartName} - {month} {year} 
+            Grafica de {chartName} - {month} {year}
          </Typography>
-         <ReactApexChart options={chartOptions} series={data} height={400} />
+         <ApexChart options={chartOptions} series={data} height={400}/>
       </Box>
    )
 }

@@ -67,6 +67,8 @@ const handleCancel = () => {
 useEffect(()=> {
   getAllDiscout();
 },[]);
+
+const [open, setOpen] = useState(true);
   return(
     <Modal open={open}>
       <Box sx={modalStyle}>

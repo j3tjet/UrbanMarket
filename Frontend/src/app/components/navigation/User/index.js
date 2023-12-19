@@ -1,12 +1,16 @@
 'use client'
 import { Avatar, Icon, IconButton, Menu, MenuItem } from "@mui/material"
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Logout from '../../LogoutButton';
 import { useRouter } from "next/navigation";
+import { ENDPOINTS } from "@/app/constants/endpoints";
+import axiosInterceptorInstance from "@/app/axios/interceptor";
 
 export default function User() {
     const [anchorEl, setAnchorEl] = useState(null);
     const router = useRouter();
+    const [imageUrl, setImageUrl] = useState(null);
+
 
     const open = Boolean(anchorEl);
     const handleClick = (event) => {
@@ -20,10 +24,21 @@ export default function User() {
         router.push('/profile');
     };
 
+    
+    useEffect(() => {
+		axiosInterceptorInstance.get(ENDPOINTS.user).then((res) => {
+			setImageUrl(res.data.profile_image);
+		}).catch((err) => {
+		})
+
+	}, []);
+
+
+
     return (
         <>
             <IconButton onClick={handleClick}>
-                <Avatar>
+                <Avatar src={imageUrl}>
                 </Avatar>
             </IconButton>
 

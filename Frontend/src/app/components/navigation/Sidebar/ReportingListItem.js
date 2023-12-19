@@ -39,14 +39,9 @@ const reportingOptions = [
         icon: AttachMoneyIcon,
         route: "/reportes/economicReport"
     },
-    {
-        optionName: "Promociones",
-        icon: CardGiftcardIcon,
-        route: "/catalogoProductos"
-    },
 ];
 
-const reportingListItem = (open) => {
+const reportingListItem = ({ open }) => {
     const router = useRouter();
     return (
         <>

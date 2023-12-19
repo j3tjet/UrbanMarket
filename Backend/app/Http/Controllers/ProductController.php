@@ -67,9 +67,17 @@ class ProductController extends Controller
      * @param  \App\Models\Product  $product
      * @return \Illuminate\Http\Response
      */
-    public function show(Product $product)
+    public function show( $id)
     {
         $product = Product::find($id);
+        $rutaImagen = storage_path("app/" . $product->image);
+            
+            if (file_exists($rutaImagen)) {
+                $imagenBase64 = base64_encode(file_get_contents($rutaImagen));
+                $product->imagen_base64 = $imagenBase64;
+            } else {
+                $product->imagen_base64 = $rutaImagen; 
+            }
         if ($product == null)
         {
             return response()->json([
@@ -86,9 +94,19 @@ class ProductController extends Controller
      * @param  \App\Models\Product  $product
      * @return \Illuminate\Http\Response
      */
-    public function edit(Product $product)
+    public function edit(Request $request,$id)
     {
-        //
+       // Buscar el producto por ID en la base de datos
+      $product = Product::find($id);
+
+      if (!$product) {
+          return response()->json(['message' => 'Producto no encontrado'], 404);
+      }
+
+      // Actualizar solo el nombre y la descripción si se proporcionan en la solicitud
+      $product->fill($request->only(['name', 'description','price','stock','brand','provider']))->save();
+
+      return response()->json($product); 
     }
 
     /**
@@ -98,9 +116,18 @@ class ProductController extends Controller
      * @param  \App\Models\Product  $product
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Product $product)
+    public function update(Request $request, $id)
     {
-        //
+        $product = Product::find($id);
+
+        if (!$product) {
+            return response()->json(['message' => 'Producto no encontrado'], 404);
+        }
+
+        $product->update($request->all());
+
+        return response()->json($product);
+      
     }
 
     /**
@@ -135,7 +162,28 @@ class ProductController extends Controller
             $query->doesntHave('promotions');
         }
         $products = $query->paginate($perPage = $rowsPerPage, $columns = ['*'], $pageName = 'products');
+        foreach ($products as $producto) {
+            $rutaImagen = storage_path("app/" . $producto->image);
+            
+            if (file_exists($rutaImagen)) {
+                $imagenBase64 = base64_encode(file_get_contents($rutaImagen));
+                $producto->imagen_base64 = $imagenBase64;
+            } else {
+                $producto->imagen_base64 = $rutaImagen; 
+            }
+        }
 
         return response()->json($products);
+    }
+    public function getProduct($id)
+    {
+        // Buscar el producto por ID en la base de datos
+        $product = Product::find($id);
+
+        if (!$product) {
+            return response()->json(['message' => 'Producto no encontrado'], 404);
+        }
+
+        return response()->json($product);
     }
 }

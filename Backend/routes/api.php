@@ -20,6 +20,8 @@ use App\Http\Controllers\OrdersController;
 use App\Http\Controllers\OrderController;
 
 use App\Http\Controllers\VerificationController;
+use App\Http\Controllers\ProfileImageController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\EmailController;
 
 
@@ -39,7 +41,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::get ('/hello', [HelloController::class, 'hello']);
- 
+
 Route::post('/agregar-stock',[InventoryController::class, "store"]);
 
 Route::controller(OrdersController::class) -> group(function(){
@@ -115,6 +117,8 @@ Route::get('/categories', [CategoryController::class, 'index']);
 Route::get ('/product/{id}', [ProductController::class, 'show']);
 Route::get ('/products', [ProductController::class, 'index']);
 Route::get('/getProducts/{rowsPerPage}/{productsType}', [ProductController::class, 'getProducts']);
+Route::get('/productos/{id}', [ProductController::class, 'getproduct']);
+Route::put('/productos/{id}',[ProductController::class, 'edit']);
 
 
 
@@ -136,6 +140,11 @@ Route::post('/restore', [ForgotPasswordController::class, 'submitResetPasswordFo
 
 Route::middleware('auth:sanctum')->group(function(){
     Route::put('updateProfile', [App\Http\Controllers\UserController::class,'updateProfile']);
+});
+Route::middleware('auth:sanctum')->group(function(){
+    Route::post('/upload-pimage', [UserController::class, 'saveProfileImage']);
+    Route::post('/delete-pimage', [UserController::class, 'deleteProfileImage']);
+    Route::get('/verify-auth', [UserController::class, 'verifyAuthUser']);
 });
 
 Route::prefix('/compra')->group(function () {

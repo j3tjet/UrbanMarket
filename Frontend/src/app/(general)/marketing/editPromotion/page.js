@@ -15,6 +15,7 @@ import {
 import axiosInterceptorInstance from '@/app/axios/interceptor';
 import { ENDPOINTS } from '@/app/constants/endpoints';
 import { useRouter } from 'next/navigation';
+import { registerPromotion } from '@/app/constants/schemas/promotion';
 
 function MiComponente() {
   const [discountData, setDiscountData] = React.useState(null);
@@ -32,33 +33,68 @@ function MiComponente() {
   },[]);
 
   const [mostrarCodigo, setMostrarCodigo] = useState(false);
-  const [tipoPromocion, setTipoPromocion] = React.useState(null);
-
+  const [selectedType, setSelectedType] = useState('');
   
   const handleTipoPromocionChange = (event) => {
     const selectedValue = event.target.value;
     setTipoPromocion(selectedValue);
     setMostrarCodigo(selectedValue === 'cupon');
   };
-  
-  const [selectedType, setSelectedType] = useState('');
 
-const handleTypeChange = (event) => {
-  const value = event.target.value;
-  setSelectedType(value);
-  setDiscountData((prevDiscountData) => ({
-    ...prevDiscountData,
-    type_discount: value === '%' ? 0 : 1,
-  }));
-};
+  const handleTypeChange = (event) => {
+    const value = event.target.value;
+    setSelectedType(value);
+    setDiscountData((prevDiscountData) => ({
+      ...prevDiscountData,
+      type_discount: value === '%' ? 0 : 1,
+    }));
+  };
+
+
+  const errorValues = {
+    name: false,
+    nameMessage: '',
+    description: false,
+    descriptionMessage: '',
+    value: false,
+    valueMessage: '',
+    use_max: false,
+    use_maxMessage: '',
+    date_start: false,
+    date_startMessage: '',
+    date_end: false,
+    date_endMessage: '',
+    code: false,
+    codeMessage: ''
+  }
+  const [error, setError] = useState(errorValues);
+
+  const validateField = (event) => {
+    const currentData = { ...discountData, [event.target.name]: event.target.value };
+    registerPromotion.validateAt(event.target.name, currentData)
+      .then(() => {
+        setError({
+          ...error,
+          [event.target.name]: false,
+          [event.target.name + 'Message']: ''
+        });
+      })
+      .catch((err) => {
+        setError({
+          ...error,
+          [event.target.name]: true,
+          [event.target.name + 'Message']: err.message
+        });
+      });
+  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    const id = discountData?.id;
-    updatePromotion(id);
+    updatePromotion();
   };
 
   const handleFieldChange = (fieldName, value) => {
+    validateField({ target: { name: fieldName, value: value } });
     setDiscountData((prevDiscountData) => ({
       ...prevDiscountData,
       [fieldName]: value,
@@ -67,7 +103,6 @@ const handleTypeChange = (event) => {
   const updatePromotion = async (id) => {
     try {
       const response = await axiosInterceptorInstance.put(`${ENDPOINTS.discount}/${id}`, discountData);
-      console.log('Promoción actualizada:', response);
       handleCancel();
     } catch (error) {
       console.error('Error al actualizar la promoción:', error);
@@ -94,11 +129,16 @@ const handleTypeChange = (event) => {
               <Typography variant="subtitle1">Nombre:</Typography>
             </Grid>
             <Grid item xs={6}>
-              <TextField 
+            <TextField
               value={discountData?.name || ''}
-              onChange={(event) => handleFieldChange('name', event.target.value)}
+              onChange={(event) => {handleFieldChange('name', event.target.value)}}
               required
-              fullWidth size="small" placeholder="Ingrese nombre"/>
+              fullWidth
+              size="small"
+              placeholder="Ingrese nombre"
+              helperText={error.nameMessage}
+              error={error.name}
+            />
             </Grid>
           </Grid>
 
@@ -115,6 +155,8 @@ const handleTypeChange = (event) => {
                     size="small"
                     placeholder="Ingrese cantidad"
                     type="number"
+                    helperText={error.valueMessage}
+                    error={error.value}
                 />
             </Grid>
             <Grid item xs={1.5}>
@@ -147,6 +189,9 @@ const handleTypeChange = (event) => {
                 InputLabelProps={{
                   shrink: true,
                 }}
+                inputProps={{
+                  min: new Date().toISOString().split('T')[0],
+                }}
               />
             </Grid>
             <Grid item xs={2}>
@@ -163,6 +208,9 @@ const handleTypeChange = (event) => {
                 InputLabelProps={{
                   shrink: true,
                 }}
+                inputProps={{
+                  min: discountData?.date_start || new Date().toISOString().split('T')[0],
+                }}
               />
             </Grid>
           </Grid>
@@ -174,16 +222,18 @@ const handleTypeChange = (event) => {
               <Typography variant="subtitle1">Descripción:</Typography>
             </Grid>
             <Grid item xs={6}>
-              <TextField
-                value={discountData?.description || ''}
-                onChange={(event) => handleFieldChange('description', event.target.value)}
-                required
-                fullWidth
-                size="small"
-                placeholder="Ingrese descripción"
-                multiline
-                rows={5}
-              />
+            <TextField
+              value={discountData?.description || ''}
+              onChange={(event) => handleFieldChange('description', event.target.value)}
+              required
+              fullWidth
+              size="small"
+              placeholder="Ingrese descripción"
+              multiline
+              rows={5}
+              helperText={error.descriptionMessage}
+              error={error.description}
+            />
             </Grid>
           </Grid>
 
@@ -200,6 +250,8 @@ const handleTypeChange = (event) => {
                 size="small"
                 placeholder="Ingrese límite"
                 type="number"
+                helperText={error.use_maxMessage}
+                error={error.use_max}
               />
             </Grid>
           </Grid>
@@ -251,6 +303,8 @@ const handleTypeChange = (event) => {
                   fullWidth
                   size="small"
                   placeholder="Ingrese código de cupón"
+                  helperText={error.codeMessage}
+                  error={error.code}
                 />
               </Grid>
             </Grid>

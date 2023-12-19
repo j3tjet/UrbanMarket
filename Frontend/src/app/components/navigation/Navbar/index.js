@@ -1,15 +1,19 @@
 'use client'
 import { AppBar, Avatar, Box, IconButton, Toolbar, Typography } from "@mui/material";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import MenuIcon from '@mui/icons-material/Menu';
-import Promotions from "../promotions";
 import Cart from "../Cart";
 import User from "../User";
 import Sidebar from "../Sidebar";
+import { useRouter, usePathname } from "next/navigation";
+import useVerifyAuth from "@/app/hooks/verifyAuth";
+import Promotions from "../Promotions";
+
 
 export default function Navbar() {
     const [open, setOpen] = useState(true);
-
+    const router = useRouter();
+    const pathname = usePathname();
     const handleDrawerClose= () => {
         setOpen(false);
     }
@@ -17,6 +21,8 @@ export default function Navbar() {
     const handleDrawerOpen = () => {
         setOpen(true);
     }
+    
+    useVerifyAuth(router, pathname);
 
     return (
         <Box name="NavBar" sx={{ display: 'flex'}}>
