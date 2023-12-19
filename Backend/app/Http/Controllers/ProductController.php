@@ -67,9 +67,17 @@ class ProductController extends Controller
      * @param  \App\Models\Product  $product
      * @return \Illuminate\Http\Response
      */
-    public function show(Product $product)
+    public function show( $id)
     {
         $product = Product::find($id);
+        $rutaImagen = storage_path("app/" . $product->image);
+            
+            if (file_exists($rutaImagen)) {
+                $imagenBase64 = base64_encode(file_get_contents($rutaImagen));
+                $product->imagen_base64 = $imagenBase64;
+            } else {
+                $product->imagen_base64 = $rutaImagen; 
+            }
         if ($product == null)
         {
             return response()->json([
@@ -154,6 +162,16 @@ class ProductController extends Controller
             $query->doesntHave('promotions');
         }
         $products = $query->paginate($perPage = $rowsPerPage, $columns = ['*'], $pageName = 'products');
+        foreach ($products as $producto) {
+            $rutaImagen = storage_path("app/" . $producto->image);
+            
+            if (file_exists($rutaImagen)) {
+                $imagenBase64 = base64_encode(file_get_contents($rutaImagen));
+                $producto->imagen_base64 = $imagenBase64;
+            } else {
+                $producto->imagen_base64 = $rutaImagen; 
+            }
+        }
 
         return response()->json($products);
     }
