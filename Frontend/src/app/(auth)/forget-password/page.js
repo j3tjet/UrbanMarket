@@ -55,7 +55,7 @@ function PasswordRecoveryPage() {
             justifyContent: 'flex-start', backgroundColor: 'white', minHeight: '100vh', paddingTop: '10%',
             minWidth: '100vw'
         }}>
-            <Typography variant="h3" sx={{ color: 'black', marginBottom: '2rem', textAlign: 'center' }}>Recuperar Contreseña</Typography>
+            <Typography variant="h3" sx={{ color: 'black', marginBottom: '2rem', textAlign: 'center' }}>Recuperar Contraseña</Typography>
             <Typography variant='body1' sx={{ color: 'black', marginBottom: '2rem', textAlign: 'center' }}>{message}</Typography>
             <TextField
                 id="recoverEmail"
@@ -68,7 +68,7 @@ function PasswordRecoveryPage() {
                 onChange={handleChange}
                 error={error.email}
                 value={data.email}
-                sx={{ width: '20%', marginBottom: '1rem' }}
+                sx={{ width: '30%', marginBottom: '1rem' }}
             />
             <Button variant="contained" type="submit" sx={{ backgroundColor: '#6788C3', marginTop: '2rem' }}>Continuar</Button>
         </Box>

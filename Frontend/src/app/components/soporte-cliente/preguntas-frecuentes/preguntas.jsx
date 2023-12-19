@@ -24,7 +24,6 @@ const FAQ = ({ faqs,admin }) => {
               const apiUrl = process.env.NEXT_PUBLIC_LARAVEL_API_URL;
               axiosInterceptorInstance.delete(ENDPOINTS.deleteFAQ+faqs.id)
                 .then(response => {
-                    console.log('Pregunta frecuente creada exitosamente:', response.data);
                     window.location.reload();
                 })
                 .catch(error => {
