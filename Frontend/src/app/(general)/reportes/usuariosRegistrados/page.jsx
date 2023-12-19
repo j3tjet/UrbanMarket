@@ -45,7 +45,6 @@ const Reports = () => {
   const getData = async () => {
     const res = await axiosInterceptorInstance.get(ENDPOINTS.userReportData);
     if (res.status == 200) {
-      console.log(res.data);
       let data = await res.data;
       setSourceData(data);
       setData(data);
