@@ -2,6 +2,7 @@
 import { AppBar, Avatar, Box, IconButton, Toolbar, Typography } from "@mui/material";
 import { useState } from "react";
 import MenuIcon from '@mui/icons-material/Menu';
+import Promotions from "../promotions";
 import Cart from "../Cart";
 import User from "../User";
 import Sidebar from "../Sidebar";

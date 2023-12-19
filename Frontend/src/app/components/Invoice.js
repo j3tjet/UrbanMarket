@@ -1,4 +1,5 @@
 'use client'
+import { useEffect, useState } from 'react';
 import { useMemo } from 'react';
 import { useCart } from '../contexts/CartContext';
 import { useUser } from '../contexts/UserContext';
@@ -6,15 +7,52 @@ import { Paper, Table, TableBody, TableCell, TableContainer, Button, TableHead, 
 
 const Invoice = () => {
   const { cartItems } = useCart();
-  const { userInfo } = useUser();
+  const { userInfo, updateUserInfo } = useUser();
+
+  useEffect(() => {
+    const userString = localStorage.getItem('user');
+    if (userString) {
+      const userObject = JSON.parse(userString);
+      const userData = userObject.user;
+      updateUserInfo({
+        name: userData.name,
+        email: userData.email,
+        address: userData.address,
+      });
+    }
+  }, [updateUserInfo]);
+
+  const calculateDiscountForItem = (item) => {
+    const currentDate = new Date();
+    return item.discout.reduce((totalDiscount, discountDetail) => {
+        const { discount } = discountDetail;
+        if (discount.discount === 1 && new Date(discount.date_start) <= currentDate && currentDate <= new Date(discount.date_end)) {
+            const discountValue = parseFloat(discount.value);
+            switch(discount.type_discount) {
+                case 1: // Porcentaje
+                    return { value: totalDiscount.value + (discountValue * item.price / 100) * item.quantity, originalValue: discountValue, type: '%' };
+                case 0: // Valor fijo
+                    return { value: totalDiscount.value + discountValue * item.quantity, type: 'Bs' };
+                default:
+                    return totalDiscount;
+            }
+        }
+        return totalDiscount;
+    }, { value: 0, type: '' });
+};
+
 
   const totalAmount = useMemo(() => {
     return cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
   }, [cartItems]);
 
   const totalDiscount = useMemo(() => {
-    return cartItems.reduce((total, item) => total + (item.price * item.quantity * item.discout / 100), 0);
-  }, [cartItems]);
+    return cartItems.reduce((total, item) => {
+        const discountInfo = calculateDiscountForItem(item);
+        return total + discountInfo.value;
+    }, 0);
+}, [cartItems]);
+
 
   const handleCart = () => {
     window.location.href = '/cart';
@@ -65,7 +103,9 @@ const Invoice = () => {
       <div style={styles.section}>
         <div style={styles.bold}>Información de facturación:</div>
         <div>{userInfo.name}</div>
+        <div>{userInfo.email}</div>
         <div>{userInfo.address}</div>
+        
       </div>
       <TableContainer component={Paper} style={styles.table}>
         <Table>
@@ -79,22 +119,28 @@ const Invoice = () => {
             </TableRow>
           </TableHead>
           <TableBody>
-            {cartItems.map((item, index) => (
-              <TableRow key={index}>
-                <TableCell style={styles.tableCell}>{item.quantity}</TableCell>
-                <TableCell style={styles.tableCell}>{item.name}</TableCell>
-                <TableCell style={styles.tableCell}>{`${item.price.toFixed(2)} $`}</TableCell>
-                <TableCell style={styles.tableCell}>{`${item.discout.toFixed(0)}%`}</TableCell>
-                <TableCell style={styles.tableCell}>{`${(item.price * item.quantity * (1 - item.discout / 100)).toFixed(2)} $`}</TableCell>
-              </TableRow>
-            ))}
+          {cartItems.map((item, index) => {
+              const discountInfo = calculateDiscountForItem(item);
+              const discountDisplay = discountInfo.type === '%' ? `${discountInfo.originalValue}${discountInfo.type}` : `${discountInfo.value.toFixed(2)} Bs`;
+              return (
+                  <TableRow key={index}>
+                      <TableCell style={styles.tableCell}>{item.quantity}</TableCell>
+                      <TableCell style={styles.tableCell}>{item.name}</TableCell>
+                      <TableCell style={styles.tableCell}>{`${item.price.toFixed(2)} Bs`}</TableCell>
+                      <TableCell style={styles.tableCell}>{discountDisplay}</TableCell>
+                      <TableCell style={styles.tableCell}>
+                          {`${(item.price * item.quantity - discountInfo.value).toFixed(2)} Bs`}
+                      </TableCell>
+                  </TableRow>
+              );
+          })}
             <TableRow style={styles.totalsRow}>
               <TableCell colSpan={4} style={styles.tableCell}>Total Descuentos</TableCell>
-              <TableCell style={styles.tableCell}>{`${totalDiscount.toFixed(2)} $`}</TableCell>
-            </TableRow>
+              <TableCell style={styles.tableCell}>{`${totalDiscount.toFixed(2)} Bs`}</TableCell>
+          </TableRow>
             <TableRow style={styles.totalsRow}>
               <TableCell colSpan={4} style={styles.tableCell}>Total Final</TableCell>
-              <TableCell style={styles.tableCell}>{`${totalPrice.toFixed(2)} $`}</TableCell>
+              <TableCell style={styles.tableCell}>{`${totalPrice.toFixed(2)} Bs`}</TableCell>
             </TableRow>
           </TableBody>
         </Table>
