@@ -5,6 +5,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import Cart from "../Cart";
 import User from "../User";
 import Sidebar from "../Sidebar";
+import Promotions from "../Promotions";
 
 export default function Navbar() {
     const [open, setOpen] = useState(true);
@@ -37,6 +38,7 @@ export default function Navbar() {
 
                     <Box sx={{ flexGrow: 1 }} />
                     <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
+                        <Promotions/>
                         <Cart />
                         <User />
                     </Box>
