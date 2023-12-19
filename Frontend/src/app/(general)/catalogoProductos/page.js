@@ -8,12 +8,19 @@ import ProductCard from '../../components/ProductCard';
 import { CartProvider } from "@/app/contexts/CartContext";
 import axiosInterceptorInstance from "@/app/axios/interceptor";
 import { ENDPOINTS } from "@/app/constants/endpoints";
+import { Tooltip, IconButton } from '@mui/material';
+import SettingsIcon from '@mui/icons-material/Settings';
+import { useRouter } from 'next/router';
 
 function ProductsCatalog() {
   const [products, setProducts] = useState([]);
   const [selectValue, setSelectValue] = useState(PRODUCT_SELECT_OPTIONS.all);
 
- useEffect(() => {
+  const navigateToGestion = () => {
+    window.location.href = '/marketing/gestion';
+  };
+
+  useEffect(() => {
    const getProducts = async () => {
      try {
          const response = await axiosInterceptorInstance.get(
@@ -30,6 +37,12 @@ return (
   <CartProvider>
   <Grid container spacing={3} sx={{ width: '70%', margin: 'auto', marginTop: 12}}>
     <Grid item xs={12}>
+      <Tooltip title="Gestionar promoción" arrow>
+        <IconButton onClick={navigateToGestion}>
+          <SettingsIcon />
+        </IconButton>
+      </Tooltip>
+
       <TextField 
         label="Productos" 
         select 

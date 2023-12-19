@@ -1,6 +1,6 @@
-import React from 'react';
 import { Card, CardMedia, CardContent, Typography, Button, Box, Stack } from '@mui/material';
 import { useCart } from '../contexts/CartContext';
+import { useRouter } from 'next/router';
 
 function transformProduct(item) {
     return {
@@ -20,7 +20,7 @@ function transformProduct(item) {
 }
 
 const ProductCard = ({ product }) => {
-    const { addToCart } = useCart();
+  const { addToCart } = useCart();
   const hasPromotion = product.promotions && product.promotions.length > 0;
 
   const handleAddToCart = (product) => {
@@ -28,6 +28,11 @@ const ProductCard = ({ product }) => {
     const productString = JSON.stringify(transformedProduct, null, 2);
     addToCart(transformedProduct);
 };
+
+const handleCardClick = () => {
+  window.location.href = `/product/${product.id}`;
+};
+
   const styleLabel = {
     position: 'absolute',
     top:0,
@@ -54,6 +59,7 @@ const ProductCard = ({ product }) => {
         height="200"
         image={product.image}
         alt={product.name}
+        onClick={handleCardClick}
       />
 
       {hasPromotion && (
