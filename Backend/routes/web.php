@@ -65,6 +65,6 @@ Route::get('/reportes/economicReport', function () {
     return view('reportes/ecomicReport');
 });
 
-Route::get('/{any}', function () {
+/*Route::get('/{any}', function () {
     return view('404');
-})->where('any', '.*');
+})->where('any', '.*');*/

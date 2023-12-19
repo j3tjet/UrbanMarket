@@ -103,7 +103,6 @@ function MiComponente() {
   const updatePromotion = async (id) => {
     try {
       const response = await axiosInterceptorInstance.put(`${ENDPOINTS.discount}/${id}`, discountData);
-      console.log('Promoción actualizada:', response);
       handleCancel();
     } catch (error) {
       console.error('Error al actualizar la promoción:', error);

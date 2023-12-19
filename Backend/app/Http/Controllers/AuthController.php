@@ -42,6 +42,7 @@ class AuthController extends Controller
         return Auth::user();
     }
 
+
     public function logout(){
         auth()->user()->tokens()->delete();
         return [

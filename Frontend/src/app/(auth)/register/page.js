@@ -7,10 +7,13 @@ import BackdropRegister from "./backdrop";
 import AlertDialogRegister from "./alertDialog";
 import { REGISTER_MESSAGES } from "../../constants/registermessages";
 import { ENDPOINTS } from "../../constants/endpoints";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
+import useVerifyAuth from "@/app/hooks/verifyAuth";
 
 export default function RegisterPage() {
     const router = useRouter();
+    const pathname = usePathname();
+    
     const initialValues = {
         name: '',
         email: '',
@@ -28,7 +31,7 @@ export default function RegisterPage() {
         repeatPassword: false,
         repeatPasswordMessage: ''
     }
-
+    useVerifyAuth(router, pathname);
     const [data, setData] = useState(initialValues);
     const [error, setError] = useState(errorValues);
     const [openDialog, setOpenDialog] = useState(false);
@@ -169,8 +172,8 @@ export default function RegisterPage() {
                 error={error.repeatPassword}
                 value={data.repeatPassword}
             />
-            <Typography variant="body1" sx={{ color: '#E4D8D8', margin: '1rem' }} >Ya tienes una cuenta?
-                <Button variant="text" onClick={redirectToLogin} sx={{ "&:hover": { backgroundColor: 'white' } }}>Click aqui</Button>
+            <Typography variant="body1" sx={{ color: '#E4D8D8', margin: '1rem' }} >¿Ya tienes una cuenta?
+                <Button variant="text" onClick={redirectToLogin} sx={{ "&:hover": { backgroundColor: 'white' } }}>Click aquí</Button>
             </Typography>
             <AlertDialogRegister handleClose={handleCloseDialog} openDialog={openDialog} text={text} />
             <BackdropRegister handleClose={handleCloseBackdrop} open={openBackdrop} />

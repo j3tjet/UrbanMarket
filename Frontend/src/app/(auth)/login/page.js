@@ -1,5 +1,5 @@
 'use client'
-import { useState } from "react";
+import { use, useState } from "react";
 import { loginSchema } from "../../constants/schemas/login";
 import { Typography, TextField, Button, Box } from "@mui/material"
 import axiosInterceptorInstance from "../../axios/interceptor";
@@ -7,7 +7,8 @@ import BackdropLogin from "./backdrop";
 import AlertDialogLogin from "./alertDialog";
 import { LOGIN_MESSAGES } from "../../constants/loginmessages"
 import { ENDPOINTS } from "../../constants/endpoints";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
+import useVerifyAuth from "@/app/hooks/verifyAuth";
 export default function LoginPage() {
     const initialValues = {
         email: '',
@@ -20,6 +21,8 @@ export default function LoginPage() {
         passwordMessage: ''
     }
     const router = useRouter();
+    const pathname = usePathname();
+    useVerifyAuth(router, pathname);
     const [data, setData] = useState(initialValues);
     const [error, setError] = useState(errorValues);
     const [openDialog, setOpenDialog] = useState(false);
@@ -81,7 +84,6 @@ export default function LoginPage() {
     const sendData = () => {
         axiosInterceptorInstance.post(ENDPOINTS.login, data).then((response) => {
             handleCloseBackdrop();
-            console.log(response);
             const { token } = response.data;
             localStorage.setItem('token', token);
             localStorage.setItem('user', JSON.stringify(response.data));

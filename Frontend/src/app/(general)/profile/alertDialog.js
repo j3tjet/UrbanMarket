@@ -1,6 +1,6 @@
 import { Button, Dialog, DialogActions, DialogTitle, DialogContent, DialogContentText } from "@mui/material";
 
-export default function AlertDialogDelete({handleClose, handleConfirm, text, openDialog}) {
+export default function AlertDialogDelete({handleClose, handleConfirm, text, openDialog, title}) {
     return (
         <>
             <Dialog
@@ -8,7 +8,7 @@ export default function AlertDialogDelete({handleClose, handleConfirm, text, ope
                 onClose={handleClose}
             >
                 <DialogTitle id="alert-dialog-title">
-                    Eliminar cuenta
+                    {title}
                 </DialogTitle>
                 <DialogContent>
                     <DialogContentText id="alert-dialog-description">

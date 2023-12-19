@@ -25,6 +25,7 @@ class CreateUsersTable extends Migration
             $table->string('verification_code')->nullable();
             $table->string('avatar')->nullable();
             $table->boolean('is_admin')->default(0);
+            $table->text('profile_image')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
