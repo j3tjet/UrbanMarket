@@ -9,7 +9,7 @@ import { ENDPOINTS } from '../../constants/endpoints'
 import styles from './page.module.css'
 
 export default function SupportPage() {
-  const [user, setUser] = useState({ is_admin : 0});
+  const [user, setUser] = useState();
   const [data, setData] = useState([]);
   const [faqs, setFaqs] = useState([]);
   useEffect(() => {
@@ -17,7 +17,8 @@ export default function SupportPage() {
     const fetchFaqs = async () => {
       try {
         const response = await axiosInterceptorInstance.get(ENDPOINTS.FAQS);
-        setUser(JSON.parse(localStorage.getItem('user')));
+        const userData = await axiosInterceptorInstance.get('/user')
+        setUser( userData.data);
         setFaqs(response.data.faqs);
         setData(response.data.faqs);
 
@@ -36,9 +37,9 @@ export default function SupportPage() {
 
   return (
     <Box sx={ {margin: "10rem"  }}>
-      {user.is_admin==1?<BasicModal user_id={user.id}></BasicModal>:""}
+      {user?.is_admin==1?<BasicModal user_id={user.id}></BasicModal>:""}
       <SearchBar faqs={faqs} setFaqs={setFaqs} initialData={data} />
-      <FAQ admin={user.is_admin} faqs={faqs} />
+      <FAQ admin={user?.is_admin} faqs={faqs} />
    </Box>
    
   )
