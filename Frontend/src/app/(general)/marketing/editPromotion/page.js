@@ -33,7 +33,7 @@ function MiComponente() {
   },[]);
 
   const [mostrarCodigo, setMostrarCodigo] = useState(false);
-
+  const [selectedType, setSelectedType] = useState('');
   
   const handleTipoPromocionChange = (event) => {
     const selectedValue = event.target.value;
@@ -99,7 +99,6 @@ function MiComponente() {
       ...prevDiscountData,
       [fieldName]: value,
     }));
-
   };
   const updatePromotion = async (id) => {
     try {
