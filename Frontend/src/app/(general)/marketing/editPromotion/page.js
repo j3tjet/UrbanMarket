@@ -15,7 +15,7 @@ import {
 import axiosInterceptorInstance from '@/app/axios/interceptor';
 import { ENDPOINTS } from '@/app/constants/endpoints';
 import { useRouter } from 'next/navigation';
-import * as yup from 'yup';
+import { registerPromotion } from '@/app/constants/schemas/promotion';
 
 function MiComponente() {
   const [discountData, setDiscountData] = React.useState(null);
@@ -50,46 +50,56 @@ function MiComponente() {
     }));
   };
 
-  const validationSchema = yup.object().shape({
-    name: yup.string().max(50, 'El nombre no debe exceder los 50 caracteres').required('El nombre es obligatorio'),
-    description: yup.string().max(200, 'La descripción no debe exceder los 200 caracteres').required('La descripción es obligatoria'),
-    value: yup.number().min(1, 'El valor debe ser mayor a 1').required('El valor es obligatorio'),
-    use_max: yup.number().min(2, 'El límite de usos debe ser mayor a 2').required('El límite de usos es obligatorio'),
-    date_start: yup.date().min(new Date(), 'La fecha de inicio no puede ser anterior a la fecha actual').required('La fecha de inicio es obligatoria'),
-    date_end: yup.date().min(yup.ref('date_start'), 'La fecha de fin no puede ser anterior a la fecha de inicio').required('La fecha de fin es obligatoria'),
-    code: yup.string().max(10, 'El código no debe exceder los 10 caracteres').required('El código es obligatorio'),
-  });
-  const [errors, setErrors] = useState({});
 
-  const validateForm = async () => {
-    try {
-      await validationSchema.validate(discountData, { abortEarly: false });
-      setErrors({});
-      if (discountData.name.length <= 50 || discountData.description.length <= 200) {
-        const id = discountData?.id;
-        updatePromotion(id);
-        handleSubmit();
-      }
-    } catch (error) {
-      const validationErrors = {};
-      if (error && error.inner) {
-        error.inner.forEach((err) => {
-          validationErrors[err.path] = err.message;
-      });}
-      setErrors(validationErrors);
-    }
+  const errorValues = {
+    name: false,
+    nameMessage: '',
+    description: false,
+    descriptionMessage: '',
+    value: false,
+    valueMessage: '',
+    use_max: false,
+    use_maxMessage: '',
+    date_start: false,
+    date_startMessage: '',
+    date_end: false,
+    date_endMessage: '',
+    code: false,
+    codeMessage: ''
+  }
+  const [error, setError] = useState(errorValues);
+
+  const validateField = (event) => {
+    const currentData = { ...discountData, [event.target.name]: event.target.value };
+    registerPromotion.validateAt(event.target.name, currentData)
+      .then(() => {
+        setError({
+          ...error,
+          [event.target.name]: false,
+          [event.target.name + 'Message']: ''
+        });
+      })
+      .catch((err) => {
+        setError({
+          ...error,
+          [event.target.name]: true,
+          [event.target.name + 'Message']: err.message
+        });
+      });
   };
-  
+
   const handleSubmit = (event) => {
     event.preventDefault();
-    validateForm();
+    updatePromotion();
   };
 
   const handleFieldChange = (fieldName, value) => {
+    validateField({ target: { name: fieldName, value: value } });
     setDiscountData((prevDiscountData) => ({
       ...prevDiscountData,
       [fieldName]: value,
     }));
+
   };
   const updatePromotion = async (id) => {
     try {
@@ -123,13 +133,13 @@ function MiComponente() {
             <Grid item xs={6}>
             <TextField
               value={discountData?.name || ''}
-              onChange={(event) => handleFieldChange('name', event.target.value)}
+              onChange={(event) => {handleFieldChange('name', event.target.value)}}
               required
               fullWidth
               size="small"
               placeholder="Ingrese nombre"
-              error={!!errors.name}
-              helperText={errors.name}
+              helperText={error.nameMessage}
+              error={error.name}
             />
             </Grid>
           </Grid>
@@ -147,8 +157,8 @@ function MiComponente() {
                     size="small"
                     placeholder="Ingrese cantidad"
                     type="number"
-                    error={!!errors.value}
-                    helperText={errors.value}
+                    helperText={error.valueMessage}
+                    error={error.value}
                 />
             </Grid>
             <Grid item xs={1.5}>
@@ -184,8 +194,6 @@ function MiComponente() {
                 inputProps={{
                   min: new Date().toISOString().split('T')[0],
                 }}
-                error={!!errors.date_start}
-                helperText={errors.date_start}
               />
             </Grid>
             <Grid item xs={2}>
@@ -205,8 +213,6 @@ function MiComponente() {
                 inputProps={{
                   min: discountData?.date_start || new Date().toISOString().split('T')[0],
                 }}
-                error={!!errors.date_end}
-                helperText={errors.date_end}
               />
             </Grid>
           </Grid>
@@ -227,8 +233,8 @@ function MiComponente() {
               placeholder="Ingrese descripción"
               multiline
               rows={5}
-              error={!!errors.description}
-              helperText={errors.description}
+              helperText={error.descriptionMessage}
+              error={error.description}
             />
             </Grid>
           </Grid>
@@ -246,8 +252,8 @@ function MiComponente() {
                 size="small"
                 placeholder="Ingrese límite"
                 type="number"
-                error={!!errors.use_max}
-                helperText={errors.use_max}
+                helperText={error.use_maxMessage}
+                error={error.use_max}
               />
             </Grid>
           </Grid>
@@ -299,8 +305,8 @@ function MiComponente() {
                   fullWidth
                   size="small"
                   placeholder="Ingrese código de cupón"
-                  error={!!errors.code}
-                  helperText={errors.code}
+                  helperText={error.codeMessage}
+                  error={error.code}
                 />
               </Grid>
             </Grid>
