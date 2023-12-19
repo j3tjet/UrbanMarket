@@ -10,7 +10,7 @@ import axiosInterceptorInstance from "@/app/axios/interceptor";
 import { ENDPOINTS } from "@/app/constants/endpoints";
 import { Tooltip, IconButton } from '@mui/material';
 import SettingsIcon from '@mui/icons-material/Settings';
-import { useRouter } from 'next/router';
+import BasicModal from "../marketing/cuponDescuento/page";
 
 function ProductsCatalog() {
   const [products, setProducts] = useState([]);
@@ -34,6 +34,8 @@ function ProductsCatalog() {
  }, [selectValue]);
 
 return (
+  <>
+  <BasicModal />
   <CartProvider>
   <Grid container spacing={3} sx={{ width: '70%', margin: 'auto', marginTop: 12}}>
     <Grid item xs={12}>
@@ -64,6 +66,7 @@ return (
     ))}
   </Grid>
   </CartProvider>
+  </>
 );
 }
 
