@@ -37,9 +37,9 @@ export default function SupportPage() {
 
   return (
     <Box sx={ {margin: "10rem"  }}>
-      {user?.is_admin==1?<BasicModal user_id={user.id}></BasicModal>:""}
+      <BasicModal user_id={user.id}></BasicModal>
       <SearchBar faqs={faqs} setFaqs={setFaqs} initialData={data} />
-      <FAQ admin={user?.is_admin} faqs={faqs} />
+      <FAQ admin={true} faqs={faqs} />
    </Box>
    
   )
