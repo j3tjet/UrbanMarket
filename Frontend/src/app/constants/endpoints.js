@@ -21,7 +21,6 @@ export const ENDPOINTS = {
     ordersYear:'reporting/ordersYears',
     economicReport:'reporting/economicReport',
     forget: '/forget-password',
-    restore: '/restore',
     registerInventary:'/agregar-stock',
     points:'/points',
     discount: '/discount',
