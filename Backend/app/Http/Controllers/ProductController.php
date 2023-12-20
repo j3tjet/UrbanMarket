@@ -42,11 +42,11 @@ class ProductController extends Controller
     public function store(Request $request) //POST -> endpoint
     {   
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('images');
-            $productPath = 'images/' . basename($imagePath);
+            $imagePath = $request->file('image')->store('public/images');
+            $productPath = env("APP_URL").Storage::url($imagePath);
         } else {
-            $defaultImagePath = 'images/producto-sin-imagen.png';
-            $productPath = Storage::url($defaultImagePath);
+            $defaultImagePath = '/storage/images/producto-sin-imagen.png';
+            $productPath = env("APP_URL").$defaultImagePath;
         }
         $product = new Product;
         $product -> name = $request -> name;
@@ -162,17 +162,7 @@ class ProductController extends Controller
             $query->doesntHave('promotions');
         }
         $products = $query->paginate($perPage = $rowsPerPage, $columns = ['*'], $pageName = 'products');
-        foreach ($products as $producto) {
-            $rutaImagen = storage_path("app/" . $producto->image);
-            
-            if (file_exists($rutaImagen)) {
-                $imagenBase64 = base64_encode(file_get_contents($rutaImagen));
-                $producto->imagen_base64 = $imagenBase64;
-            } else {
-                $producto->imagen_base64 = $rutaImagen; 
-            }
-        }
-
+        
         return response()->json($products);
     }
     public function getProduct($id)
