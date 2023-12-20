@@ -96,7 +96,7 @@ function ProductRegistration() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if ((!error.name || !error.description || !error.price || !error.stock || !error.brand) && handleSave() /*!error.image */){
+    if ((!error.name || !error.description || !error.price || !error.stock || !error.brand) && handleSave()){
       const formData = new FormData();
       formData.append('name', product.name);
       formData.append('code', product.code);

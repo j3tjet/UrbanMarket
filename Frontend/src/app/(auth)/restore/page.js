@@ -41,7 +41,6 @@ function PasswordRecoveryPage() {
     const handlePasswordRecovery = (event) => {
         event.preventDefault();
         axiosInterceptorInstance.post(ENDPOINTS.restore, data).then((response) => {
-            console.log(response);
         });
         router.push(ENDPOINTS.login);
     };

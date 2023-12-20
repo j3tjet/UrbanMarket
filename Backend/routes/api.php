@@ -133,7 +133,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/verify-email', [VerificationController::class, 'verify'])->name('verification.verify');
     Route::get('/resend-email', [VerificationController::class, 'resend'])->name('verification.resend');
 });
-// Route::put('/restore/{id}', [App\Http\Controllers\UserController::class,'recoverPassword']);
+
 
 Route::post('/forget-password', [ForgotPasswordController::class, 'submitForgetPasswordForm'])->name('forget.password.post');
 Route::post('/restore', [ForgotPasswordController::class, 'submitResetPasswordForm']);
